@@ -7,12 +7,10 @@ interface Props {
   number: number
   title: string
   rows: [label: string, value: ReactNode][]
-  /** A warm badge, for a section that is missing information. */
   attention?: boolean
   edit?: { to: string; label: string }
 }
 
-/** One numbered block of a details card: an arch badge, a title, and label/value rows. */
 export function DetailSection({ number, title, rows, attention = false, edit }: Props) {
   return (
     <div className="detail">

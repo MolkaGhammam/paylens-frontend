@@ -25,7 +25,9 @@ describe('HelloPage', () => {
   it('shows the company read through the API, in English', async () => {
     mockApi()
     render(<HelloPage />)
-    expect(await screen.findByRole('heading', { name: 'Hello, Medina Co. SARL (demo company)' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { name: 'Hello, Medina Co. SARL (demo company)' }),
+    ).toBeInTheDocument()
     expect(screen.getByText('Everything is connected.')).toBeInTheDocument()
     expect(screen.getByText('2,161.884')).toBeInTheDocument()
   })

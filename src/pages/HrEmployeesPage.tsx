@@ -14,7 +14,6 @@ const TONE: Record<ReadinessCode, PillTone> = {
   STARTS_LATER: 'neutral',
 }
 
-/** US-02: every employee, and what blocks the December run. */
 export function HrEmployeesPage() {
   const { t } = useTranslation()
   const toFix = EMPLOYEES.filter((employee) => readiness(employee) === 'FAMILY_MISSING')
@@ -24,7 +23,11 @@ export function HrEmployeesPage() {
       <div className="column">
         <div className="hr__title-bar">
           <h1 className="page-title">
-            <Trans i18nKey="hr.count" values={{ count: EMPLOYEES.length }} components={{ strong: <strong /> }} />
+            <Trans
+              i18nKey="hr.count"
+              values={{ count: EMPLOYEES.length }}
+              components={{ strong: <strong /> }}
+            />
           </h1>
           <Button to="/hr/employees/new">{t('hr.add')}</Button>
         </div>

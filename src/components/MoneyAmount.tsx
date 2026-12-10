@@ -4,7 +4,6 @@ import { useLanguage } from '../i18n/useLanguage'
 import './MoneyAmount.css'
 
 interface Props {
-  /** A decimal string from the API, for example "2161.884". Never a calculated float. */
   amount: string
   /** deduction shows a minus, difference shows a plus or minus by its sign, none shows nothing extra. */
   sign?: 'none' | 'deduction' | 'difference'

@@ -8,7 +8,6 @@ interface Props extends InputHTMLAttributes<HTMLInputElement> {
   large?: boolean
 }
 
-/** A label with an underline input. Every input has a visible label and its error is announced. */
 export function Field({ id, label, error, large = false, className, ...input }: Props) {
   const errorId = `${id}-error`
   return (

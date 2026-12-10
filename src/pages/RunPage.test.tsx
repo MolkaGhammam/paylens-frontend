@@ -49,9 +49,11 @@ describe('Payroll run wizard: the whole flow', () => {
     expect(screen.getByText('Calculate pay for 6 employees with rules 2026.1.')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Next: approve' })).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
-    expect(door()).toHaveTextContent('Total net pay11,433.391TND')
-    const summary = screen.getByText('Total net pay', { selector: 'span' }).closest('.run__summary') as HTMLElement
-    expect(within(summary).getByText('11,433.391')).toBeInTheDocument()
+    expect(door()).toHaveTextContent('Total net pay11,419.432TND')
+    const summary = screen
+      .getByText('Total net pay', { selector: 'span' })
+      .closest('.run__summary') as HTMLElement
+    expect(within(summary).getByText('11,419.432')).toBeInTheDocument()
     expect(summary).toHaveTextContent('Compared with November+104.279')
     expect(summary).toHaveTextContent("Sarra Mejri's raise, 1,700.000 to 1,850.000")
     expect(summary).toHaveTextContent('Employer cost18,614.130')
@@ -69,14 +71,17 @@ describe('Payroll run wizard: the whole flow', () => {
     await checkAndGoToCalculate()
     await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
     await userEvent.click(screen.getByRole('button', { name: 'Next: approve' }))
-    expect(door()).toHaveTextContent('Total net pay11,433.391ready to approve')
+    expect(door()).toHaveTextContent('Total net pay11,419.432ready to approve')
     expect(screen.getByText(/Approving locks the 6 December payslips/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Approve and lock' }))
     expect(door()).toHaveTextContent('December 2026Approvedlocked')
     expect(door().closest('.door')).toHaveClass('door--admin')
     expect(screen.getByText('Approved by Leila Trabelsi, 30 Dec 2026 at 15:20.')).toBeInTheDocument()
     expect(screen.getByText('Amira and 5 others can now read their December payslip.')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'See history' })).toHaveAttribute('href', '/payroll/runs/2026-12/history')
+    expect(screen.getByRole('link', { name: 'See history' })).toHaveAttribute(
+      'href',
+      '/payroll/runs/2026-12/history',
+    )
     for (const item of screen.getAllByRole('listitem')) expect(item).not.toHaveAttribute('aria-current')
   })
 

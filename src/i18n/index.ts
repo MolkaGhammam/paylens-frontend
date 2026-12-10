@@ -7,7 +7,6 @@ import { DEFAULT_LANGUAGE, isLanguage, isRtl, type Language } from './languages'
 
 const STORAGE_KEY = 'paylens.language'
 
-/** Sets <html lang> and <html dir>. This is what mirrors the whole layout for Arabic. */
 export function applyDocumentLanguage(language: Language): void {
   document.documentElement.lang = language
   document.documentElement.dir = isRtl(language) ? 'rtl' : 'ltr'

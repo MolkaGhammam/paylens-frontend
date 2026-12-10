@@ -7,7 +7,9 @@ const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/
 
 function keysOf(value: unknown, prefix = ''): string[] {
   if (typeof value !== 'object' || value === null) return [prefix.replace(PLURAL_SUFFIX, '')]
-  const keys = Object.entries(value).flatMap(([key, child]) => keysOf(child, prefix ? `${prefix}.${key}` : key))
+  const keys = Object.entries(value).flatMap(([key, child]) =>
+    keysOf(child, prefix ? `${prefix}.${key}` : key),
+  )
   return [...new Set(keys)]
 }
 

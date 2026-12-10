@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 
-/** The window width, kept up to date. Used for the phone layout of the payslip. */
 export function useViewportWidth(): number {
   const [width, setWidth] = useState(() => window.innerWidth)
   useEffect(() => {

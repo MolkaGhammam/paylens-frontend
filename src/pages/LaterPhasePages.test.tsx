@@ -13,7 +13,9 @@ describe('My details screen', () => {
     expect(card).toHaveTextContent('Children0')
     expect(card).toHaveTextContent('Monthly gross3,000.000 TND since 1 Nov 2026')
     expect(card).toHaveTextContent('Paid onlast working day of the month')
-    expect(screen.getByText('Family situation changed? It can lower your tax. Tell HR (Karim Haddad).')).toBeInTheDocument()
+    expect(
+      screen.getByText('Family situation changed? It can lower your tax. Tell HR (Karim Haddad).'),
+    ).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Edit' })).not.toBeInTheDocument()
   })
 
@@ -35,12 +37,16 @@ describe('Payroll rules screen', () => {
   it('shows version 2026.1 and its validity dates', () => {
     renderApp('/payroll/rules', 'leila')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Payroll rules')
-    expect(screen.getByText(/in force from/)).toHaveTextContent('Version 2026.1, in force from 1 January to 31 December 2026.')
+    expect(screen.getByText(/in force from/)).toHaveTextContent(
+      'Version 2026.1, in force from 1 January to 31 December 2026.',
+    )
   })
 
   it('lists the six rules with their 2026 values', () => {
     renderApp('/payroll/rules', 'leila')
-    const rows = screen.getAllByText(/CNSS|Professional|Family|Income tax|Solidarity/, { selector: '.rules__label' })
+    const rows = screen.getAllByText(/CNSS|Professional|Family|Income tax|Solidarity/, {
+      selector: '.rules__label',
+    })
     expect(rows).toHaveLength(6)
     const card = rows[0].closest('.card') as HTMLElement
     expect(card).toHaveTextContent('CNSS, employee9.68%')

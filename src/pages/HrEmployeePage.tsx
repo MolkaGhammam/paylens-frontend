@@ -8,7 +8,6 @@ import { formatFullDate } from '../i18n/dates'
 import { NotFoundPage } from './NotFoundPage'
 import './HrEmployeePage.css'
 
-/** One employee. When something blocks the run, the section that needs fixing is warm, not green or red. */
 export function HrEmployeePage() {
   const { t } = useTranslation()
   const { id = '' } = useParams()
@@ -23,7 +22,8 @@ export function HrEmployeePage() {
     <>
       {since ? (
         <>
-          <MoneyAmount amount={amount} /> {t('currency')} {t('employee.since', { date: formatFullDate(t, since) })}
+          <MoneyAmount amount={amount} /> {t('currency')}{' '}
+          {t('employee.since', { date: formatFullDate(t, since) })}
         </>
       ) : (
         <>
@@ -72,7 +72,10 @@ export function HrEmployeePage() {
             rows={[
               [t('employee.monthlyGross'), amountSince(employee.salary.gross, employee.salary.since)],
               ...(employee.salary.previousGross
-                ? ([[t('employee.before'), amountSince(employee.salary.previousGross)]] as [string, React.ReactNode][])
+                ? ([[t('employee.before'), amountSince(employee.salary.previousGross)]] as [
+                    string,
+                    React.ReactNode,
+                  ][])
                 : []),
             ]}
           />

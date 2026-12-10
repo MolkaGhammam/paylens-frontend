@@ -32,7 +32,9 @@ describe('Payslip screen, November', () => {
     const gross = screen.getByRole('button', { name: /Gross salary/ })
     expect(gross).toHaveTextContent('1Gross salarysalaire brut3,000.000')
     expect(screen.getByRole('button', { name: /Social security/ })).toHaveTextContent('CNSS−290.400')
-    expect(screen.getByRole('button', { name: /Taxes withheld/ })).toHaveTextContent('retenue IRPP + CSS−547.716')
+    expect(screen.getByRole('button', { name: /Taxes withheld/ })).toHaveTextContent(
+      'retenue IRPP + CSS−547.716',
+    )
   })
 
   it('opens the taxes step first, and "Why?" changes with the step', async () => {
@@ -42,7 +44,9 @@ describe('Payslip screen, November', () => {
     expect(why).toHaveTextContent('Solidarity contribution, CSS12.715')
     expect(why).toHaveTextContent('On yearly taxable income of30,515.200')
     await userEvent.click(screen.getByRole('button', { name: /Social security/ }))
-    expect(screen.getByRole('region', { name: 'Why these amounts' })).toHaveTextContent('3,000.000 × 9.68%290.400')
+    expect(screen.getByRole('region', { name: 'Why these amounts' })).toHaveTextContent(
+      '3,000.000 × 9.68%290.400',
+    )
     expect(screen.getByRole('button', { name: /Social security/ })).toHaveAttribute('aria-pressed', 'true')
     await userEvent.click(screen.getByRole('button', { name: /Gross salary/ }))
     expect(screen.getByRole('region', { name: 'Why these amounts' })).toHaveTextContent('Full month')
@@ -73,7 +77,9 @@ describe('Payslip screen, December (not approved)', () => {
     expect(screen.getByText('Not ready')).toBeInTheDocument()
     expect(screen.getByText('waiting for approval')).toBeInTheDocument()
     expect(screen.getByText('Not ready yet')).toBeInTheDocument()
-    expect(screen.getByText(/Your December payslip appears here once payroll approves it/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Your December payslip appears here once payroll approves it/),
+    ).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Gross salary/ })).not.toBeInTheDocument()
   })
 })
@@ -107,6 +113,8 @@ describe('Payslip screen, other cases', () => {
     expect(taxes).toHaveAttribute('aria-expanded', 'false')
     await userEvent.click(taxes)
     expect(taxes).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('region', { name: 'Why these amounts' })).toHaveTextContent('Income tax, IRPP535.001')
+    expect(screen.getByRole('region', { name: 'Why these amounts' })).toHaveTextContent(
+      'Income tax, IRPP535.001',
+    )
   })
 })

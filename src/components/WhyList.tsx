@@ -5,10 +5,7 @@ import { useLanguage } from '../i18n/useLanguage'
 import { MoneyAmount } from './MoneyAmount'
 import './WhyList.css'
 
-/**
- * The "Why?" panel: for one payslip step, each input the rule used and its value.
- * The explanation is read from what was stored at calculation time (US-07), never recalculated.
- */
+/** Reads what was stored at calculation time (US-07); nothing is recalculated. */
 export function WhyList({ items, label }: { items: WhyItem[]; label: string }) {
   const { t } = useTranslation()
   const language = useLanguage()

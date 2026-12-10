@@ -5,7 +5,6 @@ import { formatMoney } from '../i18n/formatMoney'
 import { useLanguage } from '../i18n/useLanguage'
 import './HelloPage.css'
 
-/** What GET /api/hello returns. Codes, not sentences. */
 interface HelloResponse {
   companyName: string
   currency: string
@@ -15,7 +14,6 @@ interface HelloResponse {
 
 type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; hello: HelloResponse }
 
-/** Phase 0 check: browser, API and PostgreSQL are connected, in all three languages. */
 export function HelloPage() {
   const { t } = useTranslation()
   const language = useLanguage()

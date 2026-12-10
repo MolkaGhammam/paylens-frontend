@@ -1,24 +1,54 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Navigate } from 'react-router-dom'
-import { HOME_BY_ROLE, type Person, type Role } from '../fixtures/people'
+import { api, token } from '../api'
+import { HOME_BY_ROLE, type Person, type Role } from './types'
 
 interface Session {
   person: Person | null
-  signIn: (person: Person) => void
+  /** False while a saved token is being checked, so a reload does not flash the sign-in page. */
+  ready: boolean
+  signIn: (username: string, password: string) => Promise<Person>
   signOut: () => void
 }
 
 const SessionContext = createContext<Session | null>(null)
 
-/**
- * Phase 0 session: the signed-in person lives in memory only. There is no password check and
- * nothing is stored. Real authentication arrives with US-01 in Phase 1.
- */
-export function SessionProvider({ initial = null, children }: { initial?: Person | null; children: ReactNode }) {
+export function SessionProvider({
+  initial = null,
+  children,
+}: {
+  initial?: Person | null
+  children: ReactNode
+}) {
   const [person, setPerson] = useState<Person | null>(initial)
+  const [ready, setReady] = useState(initial !== null || !token.get())
+
+  useEffect(() => {
+    if (ready) return
+    api<Person>('/api/me')
+      .then(setPerson)
+      .catch(() => token.clear())
+      .finally(() => setReady(true))
+  }, [ready])
+
   const value = useMemo<Session>(
-    () => ({ person, signIn: setPerson, signOut: () => setPerson(null) }),
-    [person],
+    () => ({
+      person,
+      ready,
+      signIn: async (username, password) => {
+        const { token: jwt, user } = await api<{ token: string; user: Person }>('/api/auth/login', {
+          body: { username, password },
+        })
+        token.set(jwt)
+        setPerson(user)
+        return user
+      },
+      signOut: () => {
+        token.clear()
+        setPerson(null)
+      },
+    }),
+    [person, ready],
   )
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }
@@ -30,9 +60,9 @@ export function useSession(): Session {
   return session
 }
 
-/** Lets a route through only for one role. Anyone else is sent to sign in, or to their own home. */
 export function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
-  const { person } = useSession()
+  const { person, ready } = useSession()
+  if (!ready) return null
   if (!person) return <Navigate to="/sign-in" replace />
   if (person.role !== role) return <Navigate to={HOME_BY_ROLE[person.role]} replace />
   return children

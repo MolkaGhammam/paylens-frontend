@@ -5,7 +5,6 @@ import { COMPANY } from '../fixtures/admin'
 import { LANGUAGES } from '../i18n/languages'
 import './AdminCompanyPage.css'
 
-/** Company settings. Read-only in Phase 0: the fields show what is stored, and there is nothing to save. */
 export function AdminCompanyPage() {
   const { t } = useTranslation()
 
@@ -19,7 +18,13 @@ export function AdminCompanyPage() {
           <Field id="company-name" label={t('company.name')} value={COMPANY.name} readOnly />
           <div className="company__pair">
             <div className="company__half">
-              <Field id="company-cnss" label={t('company.cnss')} value={COMPANY.cnssEmployerNumber} dir="ltr" readOnly />
+              <Field
+                id="company-cnss"
+                label={t('company.cnss')}
+                value={COMPANY.cnssEmployerNumber}
+                dir="ltr"
+                readOnly
+              />
             </div>
             <div className="company__half">
               <Field id="company-tax" label={t('company.taxId')} value={COMPANY.taxId} dir="ltr" readOnly />

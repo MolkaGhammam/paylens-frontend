@@ -107,7 +107,9 @@ describe('Add an employee: validation in the user language', () => {
     await toSalaryStep()
     const input = screen.getByLabelText(/Monthly gross salary/)
     await userEvent.type(input, 'abc')
-    expect(screen.getByRole('alert')).toHaveTextContent('Use numbers only, with up to 3 decimals, like 2700.500.')
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Use numbers only, with up to 3 decimals, like 2700.500.',
+    )
     await userEvent.clear(input)
     await userEvent.type(input, '2700.5555')
     expect(screen.getByRole('alert')).toHaveTextContent('Use numbers only')

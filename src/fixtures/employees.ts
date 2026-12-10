@@ -1,12 +1,9 @@
-/** The company's employees, shaped like the future /api/employees response (US-02). */
 export type FamilySituation = 'SINGLE' | 'HEAD_OF_HOUSEHOLD'
 
 export interface Employee {
-  /** The employee number, also used in the URL: /hr/employees/0031. */
   number: string
   fullName: string
   hireDate: string
-  /** A job code such as ACCOUNTANT; the frontend owns the words. */
   job?: string
   /** Null means HR has not entered it yet, which blocks the run. */
   familySituation: FamilySituation | null
@@ -76,7 +73,6 @@ export const EMPLOYEES: Employee[] = [
 
 export type ReadinessCode = 'READY' | 'FAMILY_MISSING' | 'STARTS_LATER'
 
-/** Is this person ready for the December run? Computed from the data, as the API will. */
 export function readiness(employee: Employee, period = '2026-12'): ReadinessCode {
   if (employee.hireDate.slice(0, 7) > period) return 'STARTS_LATER'
   if (employee.familySituation === null || employee.children === null) return 'FAMILY_MISSING'

@@ -5,7 +5,6 @@ import './Door.css'
 interface Props {
   width: number
   height: number
-  /** Distance from the top of the door to the text block. */
   textTop: number
   tone?: 'blue' | 'muted' | 'admin'
   /** The phone payslip uses a slightly tighter stud pattern. */

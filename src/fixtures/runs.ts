@@ -1,6 +1,12 @@
-import { DECEMBER_EMPLOYER_COST, DECEMBER_TOTAL_NET, NOVEMBER_TOTAL_NET, DECEMBER_DIFFERENCE } from './storyline'
+import { difference, periodTotals } from './totals'
 
-/** Payroll runs, shaped like the future /api/payroll-runs response (US-03, US-08). */
+const totals = {
+  '2026-09': periodTotals('2026-09'),
+  '2026-10': periodTotals('2026-10'),
+  '2026-11': periodTotals('2026-11'),
+  '2026-12': periodTotals('2026-12'),
+}
+
 export interface RunRow {
   period: string
   status: 'DRAFT' | 'APPROVED'
@@ -10,19 +16,18 @@ export interface RunRow {
 
 export const RUNS: RunRow[] = [
   { period: '2026-12', status: 'DRAFT' },
-  { period: '2026-11', status: 'APPROVED', approvedOn: '2026-11-27', totalNet: NOVEMBER_TOTAL_NET },
-  { period: '2026-10', status: 'APPROVED', approvedOn: '2026-10-28', totalNet: '11204.856' },
-  { period: '2026-09', status: 'APPROVED', approvedOn: '2026-09-29', totalNet: '11204.856' },
+  { period: '2026-11', status: 'APPROVED', approvedOn: '2026-11-27', totalNet: totals['2026-11'].totalNet },
+  { period: '2026-10', status: 'APPROVED', approvedOn: '2026-10-28', totalNet: totals['2026-10'].totalNet },
+  { period: '2026-09', status: 'APPROVED', approvedOn: '2026-09-29', totalNet: totals['2026-09'].totalNet },
 ]
 
-/** What "Calculate" shows for December, as the API will return it (US-04). */
 export const DECEMBER_RUN = {
   period: '2026-12',
   previousPeriod: '2026-11',
-  employeeCount: 6,
-  totalNet: DECEMBER_TOTAL_NET,
-  difference: DECEMBER_DIFFERENCE,
-  employerCost: DECEMBER_EMPLOYER_COST,
+  employeeCount: totals['2026-12'].employeeCount,
+  totalNet: totals['2026-12'].totalNet,
+  difference: difference(totals['2026-11'].totalNet, totals['2026-12'].totalNet),
+  employerCost: totals['2026-12'].employerCost,
   reason: { code: 'RAISE' as const, employeeName: 'Sarra Mejri', from: '1700.000', to: '1850.000' },
 }
 
@@ -36,7 +41,6 @@ export interface HistoryEvent {
   change?: { employeeName: string; from: string; to: string }
 }
 
-/** The audit trail of each run, newest first (US-08). Nothing here can be edited. */
 export const HISTORY: Record<string, HistoryEvent[]> = {
   '2026-12': [{ code: 'OPENED', by: 'Leila Trabelsi', at: '2026-12-21T09:00:00' }],
   '2026-11': [

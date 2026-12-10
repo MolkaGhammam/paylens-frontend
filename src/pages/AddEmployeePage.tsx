@@ -14,11 +14,6 @@ import './AddEmployeePage.css'
 type Family = 'single' | 'head'
 const MAX_CHILDREN = 10
 
-/**
- * US-02: add an employee in three guided steps. Nothing is saved to a server in Phase 0:
- * saving moves to the confirmation, as in the prototype. The net estimate is a stand-in
- * (see estimate/estimateNet.ts) until the API provides it in Phase 1.
- */
 export function AddEmployeePage() {
   const { t } = useTranslation()
   const language = useLanguage()
@@ -32,7 +27,8 @@ export function AddEmployeePage() {
   const [tried, setTried] = useState(false)
 
   const gross = validateGross(salary)
-  const grossError = gross.error && (gross.error !== 'REQUIRED' || tried) ? t(`addEmployee.errors.${gross.error}`) : undefined
+  const grossError =
+    gross.error && (gross.error !== 'REQUIRED' || tried) ? t(`addEmployee.errors.${gross.error}`) : undefined
   const nameError = tried && step === 1 && !name.trim() ? t('addEmployee.errors.name') : undefined
   const estimate = gross.value
     ? estimateNet({ gross: gross.value, headOfHousehold: family === 'head', children })
@@ -119,7 +115,8 @@ export function AddEmployeePage() {
                 </div>
                 <div className="add__children">
                   <span>
-                    {t('addEmployee.children')} <span className="add__hint">{t('addEmployee.childrenHint')}</span>
+                    {t('addEmployee.children')}{' '}
+                    <span className="add__hint">{t('addEmployee.childrenHint')}</span>
                   </span>
                   <div className="add__counter">
                     <Button
@@ -159,7 +156,9 @@ export function AddEmployeePage() {
                 <div className="add__estimate">
                   <span>
                     {t('addEmployee.estimated')}{' '}
-                    <span className="add__estimate-rule">{t('addEmployee.rules', { version: RULE_VERSION })}</span>
+                    <span className="add__estimate-rule">
+                      {t('addEmployee.rules', { version: RULE_VERSION })}
+                    </span>
                   </span>
                   <span className="add__estimate-value" aria-live="polite">
                     {estimate ? <MoneyAmount amount={estimate} /> : '—'}
@@ -173,7 +172,11 @@ export function AddEmployeePage() {
                 <div className="add__done-text">
                   <Trans
                     i18nKey="addEmployee.firstPayslip"
-                    components={{ amount: <span className="money">{estimate ? formatMoney(estimate, language) : '—'}</span> }}
+                    components={{
+                      amount: (
+                        <span className="money">{estimate ? formatMoney(estimate, language) : '—'}</span>
+                      ),
+                    }}
                   />
                 </div>
               </div>

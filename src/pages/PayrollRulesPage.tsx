@@ -36,7 +36,15 @@ function RuleValue({ item }: { item: RuleItem }) {
         />
       )
     case 'IRPP':
-      return <>{t('rules.value.IRPP', { brackets: item.brackets, from: rate(item.fromRate), to: rate(item.toRate) })}</>
+      return (
+        <>
+          {t('rules.value.IRPP', {
+            brackets: item.brackets,
+            from: rate(item.fromRate),
+            to: rate(item.toRate),
+          })}
+        </>
+      )
     case 'CSS':
       return (
         <Trans
@@ -48,7 +56,6 @@ function RuleValue({ item }: { item: RuleItem }) {
   }
 }
 
-/** The 2026.1 rules in force. Read-only; editing rule versions is a later phase. */
 export function PayrollRulesPage() {
   const { t } = useTranslation()
   const language = useLanguage()

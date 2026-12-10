@@ -10,7 +10,6 @@ import './MyDetailsPage.css'
 
 const MY_NUMBER = '0042'
 
-/** My details: what HR holds about me. Read-only; HR changes it (later phase). */
 export function MyDetailsPage() {
   const { t } = useTranslation()
   const language = useLanguage()
@@ -43,7 +42,10 @@ export function MyDetailsPage() {
             number={2}
             title={t('employee.family')}
             rows={[
-              [t('employee.situation'), me.familySituation ? t(`employee.situations.${me.familySituation}`) : t('employee.missing')],
+              [
+                t('employee.situation'),
+                me.familySituation ? t(`employee.situations.${me.familySituation}`) : t('employee.missing'),
+              ],
               [t('employee.children'), me.children ?? t('employee.missing')],
             ]}
           />
@@ -54,7 +56,8 @@ export function MyDetailsPage() {
               [
                 t('employee.monthlyGross'),
                 <>
-                  <MoneyAmount amount={me.salary.gross} /> {t('currency')} {t('myDetails.since', { date: formatFullDate(t, me.salary.since) })}
+                  <MoneyAmount amount={me.salary.gross} /> {t('currency')}{' '}
+                  {t('myDetails.since', { date: formatFullDate(t, me.salary.since) })}
                 </>,
               ],
               [t('myDetails.paidOn'), t('myDetails.paidOnValue')],

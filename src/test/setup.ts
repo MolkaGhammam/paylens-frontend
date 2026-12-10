@@ -6,5 +6,6 @@ import i18n from '../i18n'
 afterEach(async () => {
   cleanup()
   window.localStorage.clear()
+  window.sessionStorage.clear()
   await i18n.changeLanguage('en')
 })

@@ -10,7 +10,11 @@ export function LanguageSwitch({ roomy = false }: { roomy?: boolean }) {
   const current = useLanguage()
 
   return (
-    <div className={roomy ? 'language-switch language-switch--roomy' : 'language-switch'} role="group" aria-label={t('language.label')}>
+    <div
+      className={roomy ? 'language-switch language-switch--roomy' : 'language-switch'}
+      role="group"
+      aria-label={t('language.label')}
+    >
       {LANGUAGES.map((language) => (
         <button
           key={language}

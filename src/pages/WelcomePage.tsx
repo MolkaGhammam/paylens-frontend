@@ -4,7 +4,7 @@ import { Button } from '../components/Button'
 import { Door } from '../components/Door'
 import { Header } from '../components/Header'
 import { MoneyAmount } from '../components/MoneyAmount'
-import { AMIRA_NOVEMBER_NET } from '../fixtures/storyline'
+import { amiraNet } from '../fixtures/totals'
 import { monthName } from '../i18n/dates'
 import './WelcomePage.css'
 
@@ -38,7 +38,7 @@ export function WelcomePage() {
           <Door width={340} height={460} textTop={156}>
             <div className="door__top">{t('welcome.doorTop', { month: monthName(t, 11) })}</div>
             <div className="door__big welcome__net">
-              <MoneyAmount amount={AMIRA_NOVEMBER_NET} />
+              <MoneyAmount amount={amiraNet('2026-11')} />
             </div>
             <div className="door__sub">{t('welcome.doorSub')}</div>
           </Door>

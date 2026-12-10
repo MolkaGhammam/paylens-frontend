@@ -11,8 +11,8 @@ describe('Payroll runs screen', () => {
     expect(december).toHaveTextContent('—')
     const november = screen.getByRole('link', { name: /November 2026/ })
     expect(november).toHaveTextContent('Approved 27 Nov')
-    expect(november).toHaveTextContent('11,329.112')
-    expect(screen.getByRole('link', { name: /October 2026/ })).toHaveTextContent('11,204.856')
+    expect(november).toHaveTextContent('11,315.153')
+    expect(screen.getByRole('link', { name: /October 2026/ })).toHaveTextContent('11,190.897')
     expect(screen.getByRole('link', { name: /September 2026/ })).toHaveTextContent('Approved 29 Sep')
     expect(screen.getByText(/January 2027 opens once December is approved/)).toBeInTheDocument()
   })
@@ -37,7 +37,9 @@ describe('Payroll runs screen', () => {
   it('reads in French with the right plural, and in Arabic', async () => {
     renderApp('/payroll/runs', 'leila')
     await userEvent.click(screen.getByRole('button', { name: 'Français' }))
-    expect(screen.getByRole('link', { name: /Décembre 2026/ })).toHaveTextContent('Brouillon · 1 employé à corriger')
+    expect(screen.getByRole('link', { name: /Décembre 2026/ })).toHaveTextContent(
+      'Brouillon · 1 employé à corriger',
+    )
     await userEvent.click(screen.getByRole('button', { name: 'العربية' }))
     expect(screen.getByRole('link', { name: /ديسمبر 2026/ })).toHaveTextContent('مسودة · موظف واحد للتصحيح')
     expect(document.documentElement).toHaveAttribute('dir', 'rtl')

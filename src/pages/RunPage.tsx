@@ -17,10 +17,6 @@ import './RunPage.css'
 
 type Step = 1 | 2 | 3 | 4
 
-/**
- * US-03, US-04, US-05: Check, Calculate, Approve. Phase 0 keeps the state in the page and nothing
- * is sent anywhere: each action just moves to the next state, as in the prototype.
- */
 export function RunPage() {
   const { t } = useTranslation()
   const { period = '' } = useParams()
@@ -48,11 +44,19 @@ export function RunPage() {
     }
     if (step === 2) {
       return calculated
-        ? { top: t('run.door.totalNet'), big: <MoneyAmount amount={run.totalNet} />, sub: t('run.door.currency') }
+        ? {
+            top: t('run.door.totalNet'),
+            big: <MoneyAmount amount={run.totalNet} />,
+            sub: t('run.door.currency'),
+          }
         : { top: t('run.door.notCalculated'), big: t('run.door.draft'), sub: t('run.door.yet') }
     }
     if (step === 3) {
-      return { top: t('run.door.totalNet'), big: <MoneyAmount amount={run.totalNet} />, sub: t('run.door.readyToApprove') }
+      return {
+        top: t('run.door.totalNet'),
+        big: <MoneyAmount amount={run.totalNet} />,
+        sub: t('run.door.readyToApprove'),
+      }
     }
     return { top: periodLabel(t, period), big: t('run.door.approved'), sub: t('run.door.locked') }
   }
@@ -110,7 +114,9 @@ export function RunPage() {
                     <span className="run__person-gross">
                       <MoneyAmount amount={employee.salary.gross} />
                     </span>
-                    <StatusPill tone={status === 'READY' ? 'ready' : 'attention'}>{t(`run.status.${status}`)}</StatusPill>
+                    <StatusPill tone={status === 'READY' ? 'ready' : 'attention'}>
+                      {t(`run.status.${status}`)}
+                    </StatusPill>
                   </div>
                 )
               })}
@@ -142,7 +148,9 @@ export function RunPage() {
                     </b>
                   </div>
                   <div className="run__summary-row">
-                    <span>{t('run.comparedWith', { month: previous ? monthName(t, previous.month) : '' })}</span>
+                    <span>
+                      {t('run.comparedWith', { month: previous ? monthName(t, previous.month) : '' })}
+                    </span>
                     <span>
                       <MoneyAmount amount={run.difference} sign="difference" />
                     </span>
@@ -202,7 +210,9 @@ export function RunPage() {
                   time: NOW.split('T')[1].slice(0, 5),
                 })}
               </p>
-              <p className="run__readable">{t('run.readable', { name: 'Amira', count: run.employeeCount - 1 })}</p>
+              <p className="run__readable">
+                {t('run.readable', { name: 'Amira', count: run.employeeCount - 1 })}
+              </p>
             </div>
             <div className="run__actions">
               <Button variant="secondary" onClick={reset}>

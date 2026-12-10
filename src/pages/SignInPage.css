@@ -42,6 +42,12 @@
   margin-block-end: 32px;
 }
 
+.signin__error {
+  margin: 24px 0 0;
+  font-size: 14px;
+  color: var(--error);
+}
+
 .signin__actions {
   margin-block-start: 32px;
 }
@@ -62,4 +68,8 @@
   color: var(--blue);
   text-decoration: underline;
   cursor: pointer;
+}
+
+.signin__demo-link:disabled {
+  cursor: default;
 }

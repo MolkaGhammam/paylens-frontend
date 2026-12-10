@@ -25,17 +25,17 @@ function Note({ payslip }: { payslip: Payslip }) {
       />
     )
   }
-  if (c.code === 'SAME_AS_PREVIOUS') return <>{t('home.sameAs', { month: previousMonthName(t, c.previousPeriod) })}</>
+  if (c.code === 'SAME_AS_PREVIOUS')
+    return <>{t('home.sameAs', { month: previousMonthName(t, c.previousPeriod) })}</>
   return null
 }
 
-/** US-06: my payslips by month. December is not approved, so it shows "Not ready yet". */
 export function EmployeeHomePage() {
   const { t } = useTranslation()
   const language = useLanguage()
   const { person } = useSession()
   const latest = AMIRA_PAYSLIPS.find((p) => p.status === 'APPROVED')
-  const name = person ? (language === 'ar' ? person.firstNameAr : person.firstName) : ''
+  const name = (language === 'ar' ? person?.fullNameAr : person?.fullName)?.split(' ')[0] ?? ''
 
   return (
     <AppShell>

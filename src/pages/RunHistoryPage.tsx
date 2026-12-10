@@ -15,7 +15,10 @@ function EventText({ event }: { event: HistoryEvent }) {
       <Trans
         i18nKey="history.BACK_TO_DRAFT"
         values={{ name: event.change.employeeName }}
-        components={{ from: <MoneyAmount amount={event.change.from} />, to: <MoneyAmount amount={event.change.to} /> }}
+        components={{
+          from: <MoneyAmount amount={event.change.from} />,
+          to: <MoneyAmount amount={event.change.to} />,
+        }}
       />
     )
   }
@@ -23,7 +26,6 @@ function EventText({ event }: { event: HistoryEvent }) {
   return <>{t(`history.${event.code}`)}</>
 }
 
-/** US-08: the audit trail of one run. Every change, who made it and when; read-only. */
 export function RunHistoryPage() {
   const { t } = useTranslation()
   const { period = '' } = useParams()

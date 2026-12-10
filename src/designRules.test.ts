@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-/** The non-negotiable rules from docs/design/INTERFACE.md, checked on the source itself. */
 function files(dir: string, extension: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name)
@@ -11,10 +10,12 @@ function files(dir: string, extension: string): string[] {
 
 const SRC = join(process.cwd(), 'src')
 const css = files(SRC, '.css').map((path) => ({ path, text: readFileSync(path, 'utf8') }))
-const sources = files(SRC, '.tsx').filter((path) => !path.endsWith('.test.tsx')).map((path) => ({
-  path,
-  text: readFileSync(path, 'utf8'),
-}))
+const sources = files(SRC, '.tsx')
+  .filter((path) => !path.endsWith('.test.tsx'))
+  .map((path) => ({
+    path,
+    text: readFileSync(path, 'utf8'),
+  }))
 
 function isGreen(hex: string): boolean {
   const value = hex.length === 4 ? [...hex.slice(1)].map((c) => c + c).join('') : hex.slice(1)
@@ -29,7 +30,9 @@ describe('design rules', () => {
     )
     expect(colours.length).toBeGreaterThan(20)
     expect(colours.filter(({ hex }) => isGreen(hex))).toEqual([])
-    expect(css.filter(({ text }) => /\bgreen\b|rgb\(|hsl\(/i.test(text.replace(/\/\*[\s\S]*?\*\//g, '')))).toEqual([])
+    expect(
+      css.filter(({ text }) => /\bgreen\b|rgb\(|hsl\(/i.test(text.replace(/\/\*[\s\S]*?\*\//g, ''))),
+    ).toEqual([])
   })
 
   it('uses no gradients', () => {
@@ -42,17 +45,29 @@ describe('design rules', () => {
       devDependencies: Record<string, string>
     }
     const names = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies })
-    expect(names.filter((name) => /icon|lucide|fontawesome|material|mui|chakra|antd|bootstrap|tailwind/i.test(name))).toEqual([])
+    expect(
+      names.filter((name) =>
+        /icon|lucide|fontawesome|material|mui|chakra|antd|bootstrap|tailwind/i.test(name),
+      ),
+    ).toEqual([])
   })
 
   it('shows the door only on Welcome, Sign in, Payslip and the payroll run', () => {
-    const withDoor = sources.filter(({ text }) => /<Door\b/.test(text)).map(({ path }) => path.split(/[\\/]/).pop())
+    const withDoor = sources
+      .filter(({ text }) => /<Door\b/.test(text))
+      .map(({ path }) => path.split(/[\\/]/).pop())
     expect(withDoor.sort()).toEqual(['PayslipPage.tsx', 'RunPage.tsx', 'SignInPage.tsx', 'WelcomePage.tsx'])
   })
 
   it('has no emoji in the interface text', () => {
     const emoji = /\p{Extended_Pictographic}/u
-    const texts = [...sources, ...files(join(SRC, 'i18n', 'locales'), '.json').map((path) => ({ path, text: readFileSync(path, 'utf8') }))]
+    const texts = [
+      ...sources,
+      ...files(join(SRC, 'i18n', 'locales'), '.json').map((path) => ({
+        path,
+        text: readFileSync(path, 'utf8'),
+      })),
+    ]
     expect(texts.filter(({ text }) => emoji.test(text)).map(({ path }) => path)).toEqual([])
   })
 
@@ -65,7 +80,11 @@ describe('design rules', () => {
       text
         .replace(/\/\*[\s\S]*?\*\//g, '')
         .split('\n')
-        .filter((line) => /^\s*(margin|padding|border)-(left|right)\b|^\s*(left|right)\s*:|text-align:\s*(left|right)/.test(line))
+        .filter((line) =>
+          /^\s*(margin|padding|border)-(left|right)\b|^\s*(left|right)\s*:|text-align:\s*(left|right)/.test(
+            line,
+          ),
+        )
         .map((line) => `${path.split(/[\\/]/).pop()}: ${line.trim()}`),
     )
     expect(physical).toEqual([])

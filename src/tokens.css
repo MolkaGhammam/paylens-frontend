@@ -1,7 +1,6 @@
 /* Paylens design tokens: Sidi Bou Said. Source: docs/design/INTERFACE.md.
    There is no green anywhere in this palette, on purpose. */
 :root {
-  /* Colour */
   --blue: #1f5fb0;
   --blue-hover: #184c8f;
   --ink: #18204a;
@@ -25,23 +24,19 @@
   --muted-soft: #8b92b8;
   --admin: #2a2f6e;
 
-  /* Type */
   --font: 'Readex Pro', system-ui, sans-serif;
   --text: 15px;
   --leading: 1.5;
 
-  /* Shape */
   --radius-pill: 99px;
   --radius-card: 10px;
   --radius-small: 5px;
   --arch-door: 160px 160px 10px 10px;
   --arch-tile: 22px 22px 4px 4px;
 
-  /* Focus */
   --focus-ring: 3px solid var(--violet);
   --focus-offset: 3px;
 
-  /* Layout */
   --content-max: 1120px;
   --page-gutter: 40px;
 }

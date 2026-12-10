@@ -12,7 +12,6 @@ const TONE: Record<UserRole, PillTone> = {
   EMPLOYEE: 'neutral',
 }
 
-/** Users and their one role each. Read-only in Phase 0; inviting and changing roles is a later phase. */
 export function AdminUsersPage() {
   const { t } = useTranslation()
   const [all, setAll] = useState(false)

@@ -5,31 +5,47 @@ import { Button } from '../components/Button'
 import { Door } from '../components/Door'
 import { Field } from '../components/Field'
 import { LanguageSwitch } from '../components/LanguageSwitch'
-import { HOME_BY_ROLE, PEOPLE, type Person } from '../fixtures/people'
+import { ApiError } from '../api'
 import { useSession } from '../session/SessionContext'
+import { HOME_BY_ROLE } from '../session/types'
 import './SignInPage.css'
 
-/**
- * Phase 0 sign-in: no password is checked. The email picks one of four demo people and the
- * role is kept in memory. Real sign-in is US-01 in Phase 1.
- */
+const DEMO_PEOPLE = ['amira', 'karim', 'leila', 'sami']
+const DEMO_PASSWORD = 'password'
+const ERROR_BY_CODE: Record<string, string> = {
+  INVALID_CREDENTIALS: 'signIn.invalid',
+  ACCOUNT_LOCKED: 'signIn.locked',
+}
+
 export function SignInPage() {
   const { t } = useTranslation()
+  const demo = import.meta.env.DEV
   const { signIn } = useSession()
   const navigate = useNavigate()
-  const [email, setEmail] = useState('amira@medina-co.tn')
-  const [unknown, setUnknown] = useState(false)
+  const [username, setUsername] = useState(demo ? 'amira@medina-co.tn' : '')
+  const [password, setPassword] = useState(demo ? DEMO_PASSWORD : '')
+  const [error, setError] = useState<string>()
+  /** What is signing in right now: the form, or the id of a demo person. */
+  const [busy, setBusy] = useState<string>()
 
-  function enter(person: Person) {
-    signIn(person)
-    navigate(HOME_BY_ROLE[person.role])
+  async function enter(who: string, name: string, secret: string) {
+    if (busy !== undefined) return
+    if (!name.trim()) return setError(t('signIn.enterEmail'))
+    if (!secret) return setError(t('signIn.enterPassword'))
+    setBusy(who)
+    setError(undefined)
+    try {
+      const person = await signIn(name, secret)
+      navigate(HOME_BY_ROLE[person.role])
+    } catch (e) {
+      setError(t(ERROR_BY_CODE[e instanceof ApiError ? e.code : ''] ?? 'signIn.failed'))
+      setBusy(undefined)
+    }
   }
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    const person = PEOPLE.find((p) => p.email === email.trim().toLowerCase())
-    if (person) enter(person)
-    else setUnknown(true)
+    void enter('form', username, password)
   }
 
   return (
@@ -51,12 +67,8 @@ export function SignInPage() {
             type="email"
             dir="ltr"
             autoComplete="username"
-            value={email}
-            error={unknown ? t('signIn.unknown') : undefined}
-            onChange={(event) => {
-              setEmail(event.target.value)
-              setUnknown(false)
-            }}
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
           />
           <Field
             id="password"
@@ -64,23 +76,38 @@ export function SignInPage() {
             type="password"
             dir="ltr"
             autoComplete="current-password"
-            defaultValue="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
           />
         </div>
+        {error && (
+          <p className="signin__error" role="alert">
+            {error}
+          </p>
+        )}
         <div className="signin__actions">
-          <Button type="submit">{t('signIn.submit')}</Button>
+          <Button type="submit" disabled={busy !== undefined}>
+            {t(busy === 'form' ? 'signIn.busy' : 'signIn.submit')}
+          </Button>
         </div>
-        <div className="signin__demo">
-          {t('signIn.demo')}{' '}
-          {PEOPLE.map((person, index) => (
-            <span key={person.id}>
-              {index > 0 && ' · '}
-              <button type="button" className="signin__demo-link" onClick={() => enter(person)}>
-                {t(`signIn.people.${person.id}`)}
-              </button>
-            </span>
-          ))}
-        </div>
+        {demo && (
+          <div className="signin__demo">
+            {t('signIn.demo')}{' '}
+            {DEMO_PEOPLE.map((id, index) => (
+              <span key={id}>
+                {index > 0 && ' · '}
+                <button
+                  type="button"
+                  className="signin__demo-link"
+                  disabled={busy !== undefined}
+                  onClick={() => void enter(id, `${id}@medina-co.tn`, DEMO_PASSWORD)}
+                >
+                  {t(busy === id ? 'signIn.busy' : `signIn.people.${id}`)}
+                </button>
+              </span>
+            ))}
+          </div>
+        )}
       </form>
     </main>
   )

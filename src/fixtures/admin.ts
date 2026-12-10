@@ -1,6 +1,5 @@
 import { COMPANY_NAME, RULE_VERSION } from './storyline'
 
-/** Read-only data for the later-phase screens: users, company and rules. */
 export type UserRole = 'ADMIN' | 'PAYROLL' | 'HR' | 'EMPLOYEE'
 
 export interface UserRow {
@@ -30,7 +29,6 @@ export const COMPANY = {
   defaultLanguage: 'fr' as 'en' | 'fr' | 'ar',
 }
 
-/** One row of the rules table. The frontend owns the wording; the API sends codes and numbers. */
 export type RuleItem =
   | { code: 'CNSS_EMPLOYEE' | 'CNSS_EMPLOYER'; rate: string }
   | { code: 'PROFESSIONAL_EXPENSES'; rate: string; yearlyCap: string }

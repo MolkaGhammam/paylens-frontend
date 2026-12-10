@@ -1,15 +1,6 @@
-/**
- * PHASE 0 STAND-IN. This is the only payroll arithmetic in the frontend.
- *
- * The "add an employee" screen shows a live net-pay estimate, as the prototype does. In Phase 1
- * the payroll engine lives in the backend (US-04) and this file is replaced by an API call; the
- * browser will then only display the result. Rules are 2026.1 (docs/PRODUCT_PLAN.md).
- *
- * All amounts are handled in whole millimes (1 TND = 1000 millimes) and rounded half-up per line.
- */
+/** Stand-in for the payroll engine, used only by the add-employee estimate. Whole millimes, rounded half up per line. */
 
 export interface EstimateInput {
-  /** Monthly gross salary as a decimal string with up to 3 decimals, for example "2700.500". */
   gross: string
   headOfHousehold: boolean
   children: number
@@ -26,12 +17,12 @@ const BRACKETS: [upTo: number, rate: number][] = [
   [Infinity, 0.4],
 ]
 
-function toMillimes(decimal: string): number {
+export function toMillimes(decimal: string): number {
   const [whole, fraction = ''] = decimal.split('.')
   return Number(whole) * 1000 + Number(fraction.padEnd(3, '0').slice(0, 3))
 }
 
-function toDecimal(millimes: number): string {
+export function toDecimal(millimes: number): string {
   const sign = millimes < 0 ? '-' : ''
   const abs = Math.abs(millimes)
   return `${sign}${Math.trunc(abs / 1000)}.${String(abs % 1000).padStart(3, '0')}`
@@ -57,9 +48,13 @@ export function estimateNet({ gross, headOfHousehold, children }: EstimateInput)
   return toDecimal(g - cnss - irpp - css)
 }
 
+export function estimateEmployerCost(gross: string): string {
+  const g = toMillimes(gross)
+  return toDecimal(g + Math.round((g * 1707) / 10_000))
+}
+
 export type GrossError = 'REQUIRED' | 'FORMAT' | 'POSITIVE'
 
-/** Checks the salary text the way the prototype does. Commas are ignored as thousands separators. */
 export function validateGross(text: string): { value: string | null; error: GrossError | null } {
   const raw = text.replace(/,/g, '').trim()
   if (raw === '') return { value: null, error: 'REQUIRED' }

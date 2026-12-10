@@ -69,12 +69,13 @@ function StepLabel({ code }: { code: 'GROSS' | 'CNSS_EMPLOYEE' | 'TAXES' }) {
   return (
     <>
       <span className="payslip__tile-label">{main}</span>
-      {official.toLowerCase() !== main.toLowerCase() && <span className="payslip__tile-official">{official}</span>}
+      {official.toLowerCase() !== main.toLowerCase() && (
+        <span className="payslip__tile-official">{official}</span>
+      )}
     </>
   )
 }
 
-/** Net pay as the door shows it on a phone: big whole part, smaller decimals. */
 function PhoneNet({ amount }: { amount: string }) {
   const language = useLanguage()
   const text = formatMoney(amount, language)
@@ -88,7 +89,6 @@ function PhoneNet({ amount }: { amount: string }) {
   )
 }
 
-/** US-06, US-07, US-09: one payslip, three steps, "Why?" on each, and the comparison. */
 export function PayslipPage() {
   const { t } = useTranslation()
   const { period = '' } = useParams()
@@ -96,7 +96,6 @@ export function PayslipPage() {
   const language = useLanguage()
   const width = useViewportWidth()
   const phone = width <= PHONE_MAX_WIDTH
-  // On a phone every step starts closed; on desktop the taxes step starts open.
   const [selected, setSelected] = useState(() => (window.innerWidth <= PHONE_MAX_WIDTH ? -1 : 2))
   const payslip = payslipFor(period)
   const parts = parsePeriod(period)
@@ -124,7 +123,9 @@ export function PayslipPage() {
   const notReady = (
     <div className="payslip__waiting">
       <p className="payslip__waiting-title">{t('payslip.notReadyTitle')}</p>
-      <p className="payslip__waiting-text">{t('payslip.notReadyText', { month: monthName(t, parts.month) })}</p>
+      <p className="payslip__waiting-text">
+        {t('payslip.notReadyText', { month: monthName(t, parts.month) })}
+      </p>
     </div>
   )
 

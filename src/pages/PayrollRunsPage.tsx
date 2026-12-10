@@ -9,7 +9,6 @@ import { RUNS } from '../fixtures/runs'
 import { formatDayMonth, periodLabel } from '../i18n/dates'
 import './PayrollRunsPage.css'
 
-/** US-03: every run, the open one first. */
 export function PayrollRunsPage() {
   const { t } = useTranslation()
   const toFix = EMPLOYEES.filter((employee) => readiness(employee) === 'FAMILY_MISSING').length
