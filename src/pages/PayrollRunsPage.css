@@ -1,0 +1,32 @@
+.runs__title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-block-end: 24px;
+}
+
+.runs__title-bar .page-title strong {
+  font-weight: 600;
+}
+
+.runs__period {
+  flex: 1 1 auto;
+  font-weight: 400;
+}
+
+.runs__period--open {
+  font-weight: 600;
+}
+
+.runs__net {
+  width: 110px;
+  font-weight: 600;
+}
+
+.runs__note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}

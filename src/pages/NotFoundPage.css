@@ -1,0 +1,11 @@
+.not-found {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 64px var(--page-gutter);
+}
+
+.not-found__title {
+  font-size: 44px;
+  font-weight: 300;
+  margin-block-end: 24px;
+}

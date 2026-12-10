@@ -1,0 +1,43 @@
+.company__title {
+  margin-block-end: 28px;
+}
+
+.company__title strong {
+  font-weight: 600;
+}
+
+.company__pair {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.company__half {
+  flex: 1 1 200px;
+}
+
+.company__language-label {
+  font-size: 14px;
+  color: var(--muted);
+  margin-block-end: 8px;
+}
+
+.company__languages {
+  display: flex;
+  gap: 10px;
+}
+
+.company__language {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 10px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border);
+}
+
+.company__language[aria-checked='true'] {
+  border-color: var(--blue);
+  background: var(--lavender);
+  color: var(--blue);
+  font-weight: 600;
+}

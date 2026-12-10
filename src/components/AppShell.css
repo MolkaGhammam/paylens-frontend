@@ -1,0 +1,51 @@
+.shell {
+  min-height: 100vh;
+}
+
+.shell__main {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 16px var(--page-gutter) 72px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: flex-start;
+}
+
+/* The single-column screens: a centred column of a given width. */
+.column {
+  flex: 1 1 100%;
+  min-width: 0;
+  max-width: 820px;
+  margin-inline: auto;
+  padding-block-start: 8px;
+}
+
+.column--narrow {
+  max-width: 620px;
+}
+
+.column h1,
+.page-title {
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.page-title strong {
+  font-weight: 600;
+}
+
+.crumb {
+  font-size: 14px;
+  margin-block-end: 6px;
+}
+
+.crumb a {
+  color: var(--muted);
+}
+
+.lede {
+  font-size: 16px;
+  color: var(--muted);
+}

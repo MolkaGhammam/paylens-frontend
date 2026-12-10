@@ -1,0 +1,31 @@
+.rules__title {
+  margin-block-end: 6px;
+}
+
+.rules__title strong {
+  font-weight: 600;
+}
+
+.rules__in-force {
+  margin-block-end: 24px;
+}
+
+.rules__version {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.rules__label {
+  flex: 1 1 auto;
+}
+
+.rules__value {
+  font-weight: 600;
+  text-align: end;
+}
+
+.rules__source {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}

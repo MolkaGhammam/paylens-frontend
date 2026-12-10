@@ -1,0 +1,13 @@
+.employee__name {
+  margin-block-end: 24px;
+}
+
+.employee__name strong {
+  font-weight: 600;
+}
+
+.employee__warning {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--attention-fg);
+}

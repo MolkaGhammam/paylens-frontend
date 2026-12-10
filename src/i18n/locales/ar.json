@@ -1,0 +1,371 @@
+{
+  "brand": "Paylens",
+  "language": {
+    "label": "اللغة",
+    "en": "English",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "currency": "د.ت",
+  "hello": {
+    "title": "مرحباً، {{company}}",
+    "source": "تمت قراءة هذا الاسم من قاعدة البيانات.",
+    "amountLabel": "مبلغ تجريبي",
+    "error": "تعذّر الاتصال بالخادم.",
+    "loading": "جارٍ التحميل"
+  },
+  "api": {
+    "HELLO": "كل شيء متصل."
+  },
+  "nav": {
+    "label": "القائمة الرئيسية",
+    "myPayslips": "كشوف أجري",
+    "myDetails": "معطياتي",
+    "employees": "الموظفون",
+    "runs": "دورات الأجور",
+    "history": "السجل",
+    "rules": "القواعد",
+    "users": "المستخدمون",
+    "company": "الشركة",
+    "signOut": "تسجيل الخروج",
+    "signIn": "تسجيل الدخول"
+  },
+  "welcome": {
+    "titleLine1": "أجرك،",
+    "titleLine2": "بكلّ وضوح.",
+    "intro": "رواتب تونسية يُظهر فيها كل دينار في كشف الأجر القاعدة التي أنتجته.",
+    "doorTop": "الأجر الصافي، {{month}}",
+    "doorSub": "الخام − الضمان الاجتماعي − الضرائب",
+    "cards": {
+      "hr": {
+        "title": "الموارد البشرية",
+        "text": "تُبقي الجميع جاهزًا"
+      },
+      "payroll": {
+        "title": "الأجور",
+        "text": "تتحقق، تحتسب، تعتمد"
+      },
+      "employees": {
+        "title": "الموظفون",
+        "text": "يفهمون كل سطر"
+      }
+    },
+    "footer": "English · Français · العربية · قواعد 2026: CNSS, IRPP, CSS · شركة تجريبية، بيانات وهمية"
+  },
+  "signIn": {
+    "welcomeTo": "مرحباً بك في",
+    "tagline": "أجرك، بكلّ وضوح.",
+    "title": "تسجيل الدخول",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة السرّ",
+    "submit": "دخول",
+    "unknown": "استعمل أحد الأشخاص التجريبيين أدناه.",
+    "demo": "تجربة: الدخول بصفة",
+    "people": {
+      "amira": "أميرة",
+      "karim": "كريم (موارد بشرية)",
+      "leila": "ليلى (أجور)",
+      "sami": "سامي (مدير)"
+    }
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "back": "العودة إلى البداية"
+  },
+  "month": {
+    "long": {
+      "1": "جانفي",
+      "2": "فيفري",
+      "3": "مارس",
+      "4": "أفريل",
+      "5": "ماي",
+      "6": "جوان",
+      "7": "جويلية",
+      "8": "أوت",
+      "9": "سبتمبر",
+      "10": "أكتوبر",
+      "11": "نوفمبر",
+      "12": "ديسمبر"
+    },
+    "short": {
+      "1": "جانفي",
+      "2": "فيفري",
+      "3": "مارس",
+      "4": "أفريل",
+      "5": "ماي",
+      "6": "جوان",
+      "7": "جويلية",
+      "8": "أوت",
+      "9": "سبتمبر",
+      "10": "أكتوبر",
+      "11": "نوفمبر",
+      "12": "ديسمبر"
+    }
+  },
+  "date": {
+    "dayMonth": "{{day}} {{month}}",
+    "dayMonthTime": "{{day}} {{month}}، {{time}}",
+    "full": "{{day}} {{month}} {{year}}"
+  },
+  "home": {
+    "hello": "مرحباً، <strong>{{name}}</strong>",
+    "latest": "آخر كشف أجر لك هو كشف {{month}}. تلقيت <more><amount/> زيادة</more> مقارنة ب{{previous}}.",
+    "listTitle": "كشوف أجري · الأجر الصافي بالدينار",
+    "afterApproval": "بعد اعتماد الأجور",
+    "notReady": "غير جاهز بعد",
+    "vs": "<diff/> مقابل {{month}}",
+    "sameAs": "مثل {{month}}",
+    "open": "فتح"
+  },
+  "payslip": {
+    "steps": {
+      "GROSS": "الأجر الخام",
+      "CNSS_EMPLOYEE": "الضمان الاجتماعي",
+      "TAXES": "الضرائب المقتطعة"
+    },
+    "official": {
+      "GROSS": "salaire brut",
+      "CNSS_EMPLOYEE": "CNSS",
+      "TAXES": "IRPP + CSS"
+    },
+    "doorTop": "أجرك الصافي، {{currency}}",
+    "paid": "دُفع يوم {{date}}",
+    "notReadyDoor": "غير جاهز",
+    "waiting": "في انتظار الاعتماد",
+    "notReadyTitle": "غير جاهز بعد",
+    "notReadyText": "يظهر كشف أجر {{month}} هنا بعد أن يعتمده قسم الأجور، عادةً في آخر يوم عمل.",
+    "compare": {
+      "SALARY_RAISE": "<diff/> مقارنة ب{{month}}: ارتفع أجرك من <from/> إلى <to/> منذ {{since}}.",
+      "SAME_AS_PREVIOUS": "مثل {{month}}."
+    },
+    "comparePhone": {
+      "SALARY_RAISE": "<diff/> مقارنة ب{{month}}: زيادتك منذ {{since}}."
+    },
+    "rule": "قواعد {{version}} · احتُسب يوم {{date}} على الساعة {{time}} · محفوظ ولا يُعاد احتسابه",
+    "tapHint": "المس خطوة لعرض التفاصيل · قواعد {{version}}",
+    "details": "سبب هذه المبالغ",
+    "months": "الشهر",
+    "doorTopPhone": "{{period}} · الأجر الصافي، {{currency}}"
+  },
+  "why": {
+    "MONTHLY_SALARY": "الأجر الشهري في عقدك",
+    "DAYS_WORKED": "أيام العمل",
+    "CNSS_CALC": "<base/> × <rate/>٪",
+    "CNSS_COVERS": "التقاعد، الصحة، البطالة",
+    "IRPP": "الضريبة على الدخل",
+    "CSS": "المساهمة الاجتماعية التضامنية",
+    "ANNUAL_TAXABLE": "على دخل سنوي خاضع للضريبة قدره",
+    "value": {
+      "FULL_MONTH": "شهر كامل"
+    }
+  },
+  "hr": {
+    "count": "{{count}} <strong>موظفين</strong>",
+    "add": "إضافة موظف",
+    "toFix": "<strong>{{count}} للتصحيح قبل أجور ديسمبر:</strong> {{name}} ليست لديها وضعية عائلية.",
+    "fixIt": "تصحيح",
+    "status": {
+      "READY": "جاهز",
+      "FAMILY_MISSING": "الوضعية العائلية ناقصة",
+      "STARTS_LATER": "يبدأ في {{date}}"
+    }
+  },
+  "employee": {
+    "crumb": "الموظفون",
+    "person": "الشخص",
+    "family": "العائلة",
+    "salary": "الأجر",
+    "edit": "تعديل",
+    "employeeNo": "رقم الموظف",
+    "hireDate": "تاريخ التوظيف",
+    "situation": "الوضعية",
+    "children": "الأبناء",
+    "missing": "ناقصة",
+    "monthlyGross": "الأجر الخام الشهري",
+    "before": "قبل ذلك",
+    "waiting": "الوضعية العائلية ضرورية لاحتساب ضريبتها. أجور ديسمبر في انتظارها.",
+    "situations": {
+      "SINGLE": "أعزب",
+      "HEAD_OF_HOUSEHOLD": "رب أسرة"
+    },
+    "since": "منذ {{date}}"
+  },
+  "addEmployee": {
+    "title": "إضافة <strong>موظف</strong>",
+    "steps": {
+      "person": "الشخص",
+      "family": "العائلة",
+      "salary": "الأجر"
+    },
+    "fullName": "الاسم الكامل",
+    "employeeNo": "رقم الموظف",
+    "startDate": "تاريخ البدء",
+    "children": "الأبناء المكفولون",
+    "childrenHint": "(يُحتسب 4 على الأكثر للضريبة)",
+    "lessChildren": "طفل أقل",
+    "moreChildren": "طفل أكثر",
+    "grossLabel": "الأجر الخام الشهري، د.ت",
+    "grossPlaceholder": "مثال 2700.000",
+    "estimated": "الأجر الصافي التقديري",
+    "rules": "· قواعد {{version}}",
+    "added": "تمت إضافة {{name}}",
+    "firstPayslip": "أول كشف أجر: جانفي 2027 · حوالي <amount/> د.ت صافي",
+    "back": "رجوع",
+    "next": "التالي",
+    "save": "حفظ",
+    "addAnother": "إضافة آخر",
+    "errors": {
+      "name": "أدخل الاسم الكامل.",
+      "REQUIRED": "أدخل الأجر الخام الشهري.",
+      "FORMAT": "استعمل أرقاماً فقط، مع 3 فواصل عشرية على الأكثر، مثل 2700.500.",
+      "POSITIVE": "يجب أن يكون الأجر أكبر من 0."
+    }
+  },
+  "runs": {
+    "draftToFix_zero": "مسودة · لا موظفين للتصحيح",
+    "draftToFix_one": "مسودة · موظف واحد للتصحيح",
+    "draftToFix_two": "مسودة · موظفان للتصحيح",
+    "draftToFix_few": "مسودة · {{count}} موظفين للتصحيح",
+    "draftToFix_many": "مسودة · {{count}} موظفاً للتصحيح",
+    "draftToFix_other": "مسودة · {{count}} موظف للتصحيح",
+    "title": "دورات <strong>الأجور</strong>",
+    "continue": "متابعة ديسمبر",
+    "approved": "اعتُمدت في {{date}}",
+    "draftNet": "—",
+    "note": "مجموع الأجور الصافية بالدينار. يُفتح جانفي 2027 بعد اعتماد ديسمبر."
+  },
+  "run": {
+    "toFix_zero": "<strong>لا موظفين للتصحيح.</strong> تم إعلام الموارد البشرية.",
+    "toFix_one": "<strong>موظف واحد للتصحيح.</strong> تم إعلام الموارد البشرية.",
+    "toFix_two": "<strong>موظفان للتصحيح.</strong> تم إعلام الموارد البشرية.",
+    "toFix_few": "<strong>{{count}} موظفين للتصحيح.</strong> تم إعلام الموارد البشرية.",
+    "toFix_many": "<strong>{{count}} موظفاً للتصحيح.</strong> تم إعلام الموارد البشرية.",
+    "toFix_other": "<strong>{{count}} موظف للتصحيح.</strong> تم إعلام الموارد البشرية.",
+    "calculatePrompt_zero": "احتساب أجر لا موظفين بحسب القواعد {{version}}.",
+    "calculatePrompt_one": "احتساب أجر موظف واحد بحسب القواعد {{version}}.",
+    "calculatePrompt_two": "احتساب أجر موظفان بحسب القواعد {{version}}.",
+    "calculatePrompt_few": "احتساب أجر {{count}} موظفين بحسب القواعد {{version}}.",
+    "calculatePrompt_many": "احتساب أجر {{count}} موظفاً بحسب القواعد {{version}}.",
+    "calculatePrompt_other": "احتساب أجر {{count}} موظف بحسب القواعد {{version}}.",
+    "approvePrompt_zero": "الاعتماد يقفل كشوف أجر ديسمبر. يراها الموظفون فوراً. لا شيء في ديسمبر يمكن تغييره بعد ذلك.",
+    "approvePrompt_one": "الاعتماد يقفل كشوف أجر ديسمبر. يراها الموظفون فوراً. لا شيء في ديسمبر يمكن تغييره بعد ذلك.",
+    "approvePrompt_two": "الاعتماد يقفل كشوف أجر ديسمبر. يراها الموظفون فوراً. لا شيء في ديسمبر يمكن تغييره بعد ذلك.",
+    "approvePrompt_few": "الاعتماد يقفل كشوف أجر ديسمبر. يراها الموظفون فوراً. لا شيء في ديسمبر يمكن تغييره بعد ذلك.",
+    "approvePrompt_many": "الاعتماد يقفل كشوف أجر ديسمبر. يراها الموظفون فوراً. لا شيء في ديسمبر يمكن تغييره بعد ذلك.",
+    "approvePrompt_other": "الاعتماد يقفل كشوف أجر ديسمبر. يراها الموظفون فوراً. لا شيء في ديسمبر يمكن تغييره بعد ذلك.",
+    "readable_zero": "{{name}} يمكنه الآن قراءة كشف أجر ديسمبر.",
+    "readable_one": "{{name}} وموظف آخر يمكنهم الآن قراءة كشف أجر ديسمبر.",
+    "readable_two": "{{name}} وموظفان آخران يمكنهم الآن قراءة كشف أجر ديسمبر.",
+    "readable_few": "{{name}} و{{count}} موظفين آخرين يمكنهم الآن قراءة كشف أجر ديسمبر.",
+    "readable_many": "{{name}} و{{count}} موظفاً آخر يمكنهم الآن قراءة كشف أجر ديسمبر.",
+    "readable_other": "{{name}} و{{count}} موظف آخر يمكنهم الآن قراءة كشف أجر ديسمبر.",
+    "crumb": "دورات الأجور",
+    "steps": {
+      "check": "تحقق",
+      "calculate": "احتساب",
+      "approve": "اعتماد"
+    },
+    "checkAgain": "تحقق مجدداً",
+    "next": "التالي: الاحتساب",
+    "nextApprove": "التالي: الاعتماد",
+    "back": "رجوع",
+    "calculate": "احتساب",
+    "approve": "اعتماد وقفل",
+    "replay": "إعادة",
+    "seeHistory": "عرض السجل",
+    "totalNet": "مجموع الأجور الصافية",
+    "comparedWith": "مقارنة ب{{month}}",
+    "why": "السبب",
+    "employerCost": "كلفة المؤجّر",
+    "whyRaise": "زيادة {{name}}، من <from/> إلى <to/>",
+    "approvedBy": "اعتمدها {{name}}، يوم {{date}} على الساعة {{time}}.",
+    "door": {
+      "employees": "الموظفون",
+      "ofTotal": "{{ready}} من {{total}}",
+      "ready": "جاهزون",
+      "notCalculated": "غير محتسبة",
+      "draft": "مسودة",
+      "yet": "بعد",
+      "totalNet": "مجموع الأجور الصافية",
+      "currency": "د.ت",
+      "readyToApprove": "جاهزة للاعتماد",
+      "approved": "معتمدة",
+      "locked": "مقفلة"
+    },
+    "status": {
+      "READY": "جاهز",
+      "FAMILY_MISSING": "الوضعية العائلية ناقصة"
+    }
+  },
+  "history": {
+    "CALCULATED_zero": "تم الاحتساب، لا موظفين",
+    "CALCULATED_one": "تم الاحتساب، موظف واحد",
+    "CALCULATED_two": "تم الاحتساب، موظفان",
+    "CALCULATED_few": "تم الاحتساب، {{count}} موظفين",
+    "CALCULATED_many": "تم الاحتساب، {{count}} موظفاً",
+    "CALCULATED_other": "تم الاحتساب، {{count}} موظف",
+    "CALCULATED_AGAIN_zero": "أُعيد الاحتساب، لا موظفين",
+    "CALCULATED_AGAIN_one": "أُعيد الاحتساب، موظف واحد",
+    "CALCULATED_AGAIN_two": "أُعيد الاحتساب، موظفان",
+    "CALCULATED_AGAIN_few": "أُعيد الاحتساب، {{count}} موظفين",
+    "CALCULATED_AGAIN_many": "أُعيد الاحتساب، {{count}} موظفاً",
+    "CALCULATED_AGAIN_other": "أُعيد الاحتساب، {{count}} موظف",
+    "title": "سجل <strong>{{month}}</strong>",
+    "intro": "كل تغيير، ومن أجراه ومتى. لا يمكن تعديل أي شيء هنا.",
+    "OPENED": "فُتحت",
+    "APPROVED": "اعتُمدت",
+    "BACK_TO_DRAFT": "عودة إلى المسودة: أجر {{name}} من <from/> إلى <to/>",
+    "list": "التغييرات"
+  },
+  "myDetails": {
+    "title": "<strong>معطياتي</strong>",
+    "me": "أنا",
+    "job": "الوظيفة",
+    "jobSince": "{{job}}، منذ {{date}}",
+    "since": "منذ {{date}}",
+    "paidOn": "يُدفع في",
+    "paidOnValue": "آخر يوم عمل من الشهر",
+    "note": "تغيّرت وضعيتك العائلية؟ قد يخفّض ذلك ضريبتك. أعلم الموارد البشرية ({{name}}).",
+    "jobs": {
+      "ACCOUNTANT": "محاسبة"
+    }
+  },
+  "rules": {
+    "title": "قواعد <strong>الأجور</strong>",
+    "inForce": "الإصدار <strong>{{version}}</strong>، ساري المفعول من {{from}} إلى {{to}}.",
+    "source": "المصدر: قانون المالية 2026 (الرائد الرسمي) ونسب الصندوق الوطني للضمان الاجتماعي. يبدأ الإصدار {{next}} في {{date}}، مع المساهمة التضامنية بنسبة {{cssRate}}٪.",
+    "label": {
+      "CNSS_EMPLOYEE": "CNSS، الأجير",
+      "CNSS_EMPLOYER": "CNSS، المؤجّر",
+      "PROFESSIONAL_EXPENSES": "المصاريف المهنية",
+      "FAMILY_DEDUCTIONS": "الطرح العائلي",
+      "IRPP": "الضريبة على الدخل",
+      "CSS": "التضامن، CSS"
+    },
+    "value": {
+      "RATE": "{{rate}}٪",
+      "PROFESSIONAL_EXPENSES": "{{rate}}٪، بحد أقصى <cap/> في السنة",
+      "FAMILY_DEDUCTIONS": "<head/> رب أسرة، <child/> لكل طفل (حتى {{max}})",
+      "IRPP": "{{brackets}} شرائح، من {{from}}٪ إلى {{to}}٪",
+      "CSS": "{{rate}}٪ إذا تجاوز الدخل السنوي <threshold/>"
+    }
+  },
+  "users": {
+    "title": "{{count}} <strong>أشخاص</strong>",
+    "showMore": "عرض {{count}} أخرى",
+    "note": "دور واحد لكل شخص. الموارد البشرية تعدّل الأجور والأجور تعتمدها: ليس الشخص نفسه أبداً.",
+    "role": {
+      "ADMIN": "مدير",
+      "PAYROLL": "الأجور",
+      "HR": "موارد بشرية",
+      "EMPLOYEE": "موظف"
+    }
+  },
+  "company": {
+    "title": "إعدادات <strong>الشركة</strong>",
+    "name": "اسم الشركة",
+    "cnss": "رقم المؤجّر في CNSS",
+    "taxId": "المعرّف الجبائي (matricule fiscal)",
+    "language": "اللغة الافتراضية للمستخدمين الجدد"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "brand": "Paylens",
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "currency": "TND",
+  "hello": {
+    "title": "Hello, {{company}}",
+    "source": "This name was read from the database.",
+    "amountLabel": "Sample amount",
+    "error": "The server cannot be reached.",
+    "loading": "Loading"
+  },
+  "api": {
+    "HELLO": "Everything is connected."
+  },
+  "nav": {
+    "label": "Main",
+    "myPayslips": "My payslips",
+    "myDetails": "My details",
+    "employees": "Employees",
+    "runs": "Payroll runs",
+    "history": "History",
+    "rules": "Rules",
+    "users": "Users",
+    "company": "Company",
+    "signOut": "Sign out",
+    "signIn": "Sign in"
+  },
+  "welcome": {
+    "titleLine1": "Your pay,",
+    "titleLine2": "explained.",
+    "intro": "Tunisian payroll where every dinar on a payslip shows the rule that produced it.",
+    "doorTop": "Net pay, {{month}}",
+    "doorSub": "gross − CNSS − taxes",
+    "cards": {
+      "hr": {
+        "title": "HR",
+        "text": "keeps everyone ready"
+      },
+      "payroll": {
+        "title": "Payroll",
+        "text": "checks, calculates, approves"
+      },
+      "employees": {
+        "title": "Employees",
+        "text": "understand every line"
+      }
+    },
+    "footer": "English · Français · العربية · Rules 2026: CNSS, IRPP, CSS · Demo company, fictional data"
+  },
+  "signIn": {
+    "welcomeTo": "Welcome to",
+    "tagline": "Your pay, explained.",
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "unknown": "Use one of the demo people below.",
+    "demo": "Demo: sign in as",
+    "people": {
+      "amira": "Amira",
+      "karim": "Karim (HR)",
+      "leila": "Leila (payroll)",
+      "sami": "Sami (admin)"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to the start"
+  },
+  "month": {
+    "long": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    },
+    "short": {
+      "1": "Jan",
+      "2": "Feb",
+      "3": "Mar",
+      "4": "Apr",
+      "5": "May",
+      "6": "Jun",
+      "7": "Jul",
+      "8": "Aug",
+      "9": "Sep",
+      "10": "Oct",
+      "11": "Nov",
+      "12": "Dec"
+    }
+  },
+  "date": {
+    "dayMonth": "{{day}} {{month}}",
+    "dayMonthTime": "{{day}} {{month}}, {{time}}",
+    "full": "{{day}} {{month}} {{year}}"
+  },
+  "home": {
+    "hello": "Hello, <strong>{{name}}</strong>",
+    "latest": "Your latest payslip is {{month}}. You received <more><amount/> more</more> than in {{previous}}.",
+    "listTitle": "My payslips · net pay in TND",
+    "afterApproval": "after payroll approval",
+    "notReady": "Not ready yet",
+    "vs": "<diff/> vs {{month}}",
+    "sameAs": "same as {{month}}",
+    "open": "Open"
+  },
+  "payslip": {
+    "steps": {
+      "GROSS": "Gross salary",
+      "CNSS_EMPLOYEE": "Social security",
+      "TAXES": "Taxes withheld"
+    },
+    "official": {
+      "GROSS": "salaire brut",
+      "CNSS_EMPLOYEE": "CNSS",
+      "TAXES": "retenue IRPP + CSS"
+    },
+    "doorTop": "Your net pay, {{currency}}",
+    "paid": "Paid {{date}}",
+    "notReadyDoor": "Not ready",
+    "waiting": "waiting for approval",
+    "notReadyTitle": "Not ready yet",
+    "notReadyText": "Your {{month}} payslip appears here once payroll approves it, usually on the last working day.",
+    "compare": {
+      "SALARY_RAISE": "<diff/> compared with {{month}}: your salary went from <from/> to <to/> on {{since}}.",
+      "SAME_AS_PREVIOUS": "Same as {{month}}."
+    },
+    "comparePhone": {
+      "SALARY_RAISE": "<diff/> compared with {{month}}: your raise from {{since}}."
+    },
+    "rule": "Rules {{version}} · calculated {{date}} at {{time}} · saved, never recalculated",
+    "tapHint": "Tap a step for details · rules {{version}}",
+    "details": "Why these amounts",
+    "months": "Month",
+    "doorTopPhone": "{{period}} · net pay, {{currency}}"
+  },
+  "why": {
+    "MONTHLY_SALARY": "Monthly salary in your contract",
+    "DAYS_WORKED": "Days worked",
+    "CNSS_CALC": "<base/> × <rate/>%",
+    "CNSS_COVERS": "Pension, health, unemployment",
+    "IRPP": "Income tax, IRPP",
+    "CSS": "Solidarity contribution, CSS",
+    "ANNUAL_TAXABLE": "On yearly taxable income of",
+    "value": {
+      "FULL_MONTH": "Full month"
+    }
+  },
+  "hr": {
+    "count": "{{count}} <strong>employees</strong>",
+    "add": "Add an employee",
+    "toFix": "<strong>{{count}} to fix before December payroll:</strong> {{name}} has no family situation.",
+    "fixIt": "Fix it",
+    "status": {
+      "READY": "Ready",
+      "FAMILY_MISSING": "Family situation missing",
+      "STARTS_LATER": "Starts {{date}}"
+    }
+  },
+  "employee": {
+    "crumb": "Employees",
+    "person": "Person",
+    "family": "Family",
+    "salary": "Salary",
+    "edit": "Edit",
+    "employeeNo": "Employee no.",
+    "hireDate": "Hire date",
+    "situation": "Situation",
+    "children": "Children",
+    "missing": "Missing",
+    "monthlyGross": "Monthly gross",
+    "before": "Before",
+    "waiting": "Family situation is needed to calculate her tax. December payroll is waiting for it.",
+    "situations": {
+      "SINGLE": "Single",
+      "HEAD_OF_HOUSEHOLD": "Head of household"
+    },
+    "since": "from {{date}}"
+  },
+  "addEmployee": {
+    "title": "Add an <strong>employee</strong>",
+    "steps": {
+      "person": "Person",
+      "family": "Family",
+      "salary": "Salary"
+    },
+    "fullName": "Full name",
+    "employeeNo": "Employee no.",
+    "startDate": "Start date",
+    "children": "Dependent children",
+    "childrenHint": "(up to 4 count for tax)",
+    "lessChildren": "One less child",
+    "moreChildren": "One more child",
+    "grossLabel": "Monthly gross salary (salaire brut), TND",
+    "grossPlaceholder": "e.g. 2700.000",
+    "estimated": "Estimated net pay",
+    "rules": "· rules {{version}}",
+    "added": "{{name}} is added",
+    "firstPayslip": "First payslip: January 2027 · about <amount/> TND net",
+    "back": "Back",
+    "next": "Next",
+    "save": "Save",
+    "addAnother": "Add another",
+    "errors": {
+      "name": "Enter the full name.",
+      "REQUIRED": "Enter the monthly gross salary.",
+      "FORMAT": "Use numbers only, with up to 3 decimals, like 2700.500.",
+      "POSITIVE": "Salary must be more than 0."
+    }
+  },
+  "runs": {
+    "draftToFix_one": "Draft · {{count}} employee to fix",
+    "draftToFix_other": "Draft · {{count}} employees to fix",
+    "title": "Payroll <strong>runs</strong>",
+    "continue": "Continue December",
+    "approved": "Approved {{date}}",
+    "draftNet": "—",
+    "note": "Total net pay in TND. January 2027 opens once December is approved."
+  },
+  "run": {
+    "toFix_one": "<strong>{{count}} employee to fix.</strong> HR has been told.",
+    "toFix_other": "<strong>{{count}} employees to fix.</strong> HR has been told.",
+    "calculatePrompt_one": "Calculate pay for {{count}} employee with rules {{version}}.",
+    "calculatePrompt_other": "Calculate pay for {{count}} employees with rules {{version}}.",
+    "approvePrompt_one": "Approving locks the December payslip. The employee sees it right away. Nothing in December can change after this.",
+    "approvePrompt_other": "Approving locks the {{count}} December payslips. Employees see them right away. Nothing in December can change after this.",
+    "readable_one": "{{name}} and {{count}} other can now read their December payslip.",
+    "readable_other": "{{name}} and {{count}} others can now read their December payslip.",
+    "crumb": "Payroll runs",
+    "steps": {
+      "check": "Check",
+      "calculate": "Calculate",
+      "approve": "Approve"
+    },
+    "checkAgain": "Check again",
+    "next": "Next: calculate",
+    "nextApprove": "Next: approve",
+    "back": "Back",
+    "calculate": "Calculate",
+    "approve": "Approve and lock",
+    "replay": "Replay",
+    "seeHistory": "See history",
+    "totalNet": "Total net pay",
+    "comparedWith": "Compared with {{month}}",
+    "why": "Why",
+    "employerCost": "Employer cost",
+    "whyRaise": "{{name}}'s raise, <from/> to <to/>",
+    "approvedBy": "Approved by {{name}}, {{date}} at {{time}}.",
+    "door": {
+      "employees": "Employees",
+      "ofTotal": "{{ready}} of {{total}}",
+      "ready": "ready",
+      "notCalculated": "Not calculated",
+      "draft": "Draft",
+      "yet": "yet",
+      "totalNet": "Total net pay",
+      "currency": "TND",
+      "readyToApprove": "ready to approve",
+      "approved": "Approved",
+      "locked": "locked"
+    },
+    "status": {
+      "READY": "Ready",
+      "FAMILY_MISSING": "Family situation missing"
+    }
+  },
+  "history": {
+    "CALCULATED_one": "Calculated, {{count}} employee",
+    "CALCULATED_other": "Calculated, {{count}} employees",
+    "CALCULATED_AGAIN_one": "Calculated again, {{count}} employee",
+    "CALCULATED_AGAIN_other": "Calculated again, {{count}} employees",
+    "title": "{{month}} <strong>history</strong>",
+    "intro": "Every change, who made it and when. Nothing here can be edited.",
+    "OPENED": "Opened",
+    "APPROVED": "Approved",
+    "BACK_TO_DRAFT": "Back to draft: {{name}} salary <from/> to <to/>",
+    "list": "Changes"
+  },
+  "myDetails": {
+    "title": "My <strong>details</strong>",
+    "me": "Me",
+    "job": "Job",
+    "jobSince": "{{job}}, since {{date}}",
+    "since": "since {{date}}",
+    "paidOn": "Paid on",
+    "paidOnValue": "last working day of the month",
+    "note": "Family situation changed? It can lower your tax. Tell HR ({{name}}).",
+    "jobs": {
+      "ACCOUNTANT": "Accountant"
+    }
+  },
+  "rules": {
+    "title": "Payroll <strong>rules</strong>",
+    "inForce": "Version <strong>{{version}}</strong>, in force from {{from}} to {{to}}.",
+    "source": "Source: Loi de finances 2026 (JORT) and CNSS rates. Version {{next}} starts {{date}}, with CSS at {{cssRate}}%.",
+    "label": {
+      "CNSS_EMPLOYEE": "CNSS, employee",
+      "CNSS_EMPLOYER": "CNSS, employer",
+      "PROFESSIONAL_EXPENSES": "Professional expenses",
+      "FAMILY_DEDUCTIONS": "Family deductions",
+      "IRPP": "Income tax, IRPP",
+      "CSS": "Solidarity, CSS"
+    },
+    "value": {
+      "RATE": "{{rate}}%",
+      "PROFESSIONAL_EXPENSES": "{{rate}}%, max <cap/> a year",
+      "FAMILY_DEDUCTIONS": "<head/> head of household, <child/> per child (max {{max}})",
+      "IRPP": "{{brackets}} brackets, {{from}}% to {{to}}%",
+      "CSS": "{{rate}}% if yearly income above <threshold/>"
+    }
+  },
+  "users": {
+    "title": "{{count}} <strong>people</strong>",
+    "showMore": "Show {{count}} more",
+    "note": "One role per person. HR edits salaries, Payroll approves them: never the same person.",
+    "role": {
+      "ADMIN": "Admin",
+      "PAYROLL": "Payroll",
+      "HR": "HR",
+      "EMPLOYEE": "Employee"
+    }
+  },
+  "company": {
+    "title": "Company <strong>settings</strong>",
+    "name": "Company name",
+    "cnss": "CNSS employer no.",
+    "taxId": "Tax ID (matricule fiscal)",
+    "language": "Default language for new users"
+  }
+}

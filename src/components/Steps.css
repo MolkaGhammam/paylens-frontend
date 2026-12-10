@@ -1,0 +1,41 @@
+.steps {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.steps__item {
+  padding: 16px 10px 10px;
+  text-align: center;
+  background: transparent;
+  color: var(--step-todo);
+}
+
+.steps__item--active {
+  background: var(--blue);
+  color: #fff;
+}
+
+.steps__item--done {
+  background: var(--lavender);
+  color: var(--blue);
+}
+
+.steps__number {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.steps__label {
+  font-size: 14px;
+  margin-block-start: 4px;
+  font-weight: 400;
+}
+
+.steps__item--active .steps__label {
+  font-weight: 600;
+}

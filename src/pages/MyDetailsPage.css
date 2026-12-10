@@ -1,0 +1,13 @@
+.details__title {
+  margin-block-end: 24px;
+}
+
+.details__title strong {
+  font-weight: 600;
+}
+
+.details__note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}

@@ -1,0 +1,51 @@
+.hello {
+  min-height: 100vh;
+}
+
+.hello__header {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 18px var(--page-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hello__brand {
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--blue);
+}
+
+.hello__main {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 64px var(--page-gutter);
+}
+
+.hello__title {
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-block-end: 16px;
+}
+
+.hello__line {
+  margin-block-end: 8px;
+}
+
+.hello__muted {
+  color: var(--muted);
+}
+
+.hello__amount {
+  margin-block-start: 32px;
+}
+
+/* Numbers always read left to right, even inside Arabic text. */
+.hello__number {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-weight: 600;
+  font-size: 22px;
+}

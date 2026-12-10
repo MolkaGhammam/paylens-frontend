@@ -1,0 +1,73 @@
+.history__title {
+  margin-block-end: 6px;
+}
+
+.history__title strong {
+  font-weight: 600;
+}
+
+.history__intro {
+  margin-block-end: 24px;
+}
+
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 24px 24px 4px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  position: relative;
+}
+
+/* The dotted line that joins the markers. */
+.history::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 32px;
+  top: 40px;
+  bottom: 44px;
+  border-inline-start: 2px dotted var(--guide);
+}
+
+.history__item {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  padding-block-end: 20px;
+}
+
+.history__marker {
+  flex: 0 0 18px;
+  height: 22px;
+  background: var(--lavender);
+  margin-block-start: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.history__marker--latest {
+  background: var(--blue);
+}
+
+.history__body {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.history__what {
+  font-weight: 400;
+}
+
+.history__what--latest {
+  font-weight: 600;
+}
+
+.history__who,
+.history__when {
+  font-size: 14px;
+  color: var(--muted);
+}

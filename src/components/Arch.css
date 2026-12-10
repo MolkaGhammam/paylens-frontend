@@ -1,0 +1,19 @@
+.arch--card {
+  border-radius: 120px 120px 8px 8px;
+}
+
+.arch--tile {
+  border-radius: 90px 90px 8px 8px;
+}
+
+.arch--step {
+  border-radius: 60px 60px 6px 6px;
+}
+
+.arch--badge {
+  border-radius: var(--arch-tile);
+}
+
+.arch--mini {
+  border-radius: 9px 9px 2px 2px;
+}

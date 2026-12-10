@@ -1,0 +1,36 @@
+.field label {
+  display: block;
+  font-size: 14px;
+  margin-block-end: 6px;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  font: inherit;
+  font-size: 17px;
+  padding: 10px 2px;
+  border: 0;
+  border-block-end: 2px solid var(--border);
+  background: transparent;
+  color: var(--ink);
+}
+
+.field input:focus {
+  border-block-end-color: var(--blue);
+}
+
+.field .field__input--large {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.field .field__input--error {
+  border-block-end-color: var(--error);
+}
+
+.field__error {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--error);
+}

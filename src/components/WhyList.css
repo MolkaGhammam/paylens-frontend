@@ -1,0 +1,23 @@
+.why {
+  margin-block-start: 14px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+html[lang='ar'] .why {
+  font-size: 15px;
+}
+
+.why__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.why__row--quiet {
+  color: var(--muted);
+}

@@ -1,0 +1,5 @@
+.money {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}

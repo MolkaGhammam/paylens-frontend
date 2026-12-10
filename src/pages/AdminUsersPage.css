@@ -1,0 +1,43 @@
+.users__title {
+  margin-block-end: 24px;
+}
+
+.users__title strong {
+  font-weight: 600;
+}
+
+.users__who {
+  flex: 1 1 auto;
+}
+
+.users__email {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: start;
+}
+
+html[dir='rtl'] .users__email {
+  text-align: end;
+}
+
+.users__more {
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+.users__more-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--blue);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.users__note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}

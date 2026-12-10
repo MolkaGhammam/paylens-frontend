@@ -1,0 +1,24 @@
+.language-switch {
+  display: flex;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.language-switch__option {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.language-switch__option[aria-pressed='true'] {
+  background: var(--lavender);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.language-switch--roomy .language-switch__option {
+  padding: 4px 10px;
+}

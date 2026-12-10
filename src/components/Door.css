@@ -1,0 +1,56 @@
+.door {
+  position: relative;
+  flex: 0 0 auto;
+  max-width: 100%;
+  color: #fff;
+  overflow: hidden;
+}
+
+.door--blue {
+  background: var(--blue);
+}
+
+.door--muted {
+  background: var(--muted-soft);
+}
+
+.door--admin {
+  background: var(--admin);
+}
+
+.door__studs {
+  position: absolute;
+  inset: 0;
+  fill: #fff;
+  opacity: 0.28;
+}
+
+.door__text {
+  position: absolute;
+  inset-inline: 24px;
+  text-align: center;
+}
+
+.door__small {
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.door__top {
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+.door__big {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-block-start: 8px;
+}
+
+.door__sub {
+  font-size: 14px;
+  font-weight: 300;
+  margin-block-start: 6px;
+}

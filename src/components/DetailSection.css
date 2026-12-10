@@ -1,0 +1,52 @@
+.detail {
+  display: flex;
+  gap: 18px;
+  padding: 18px 20px;
+  border-block-end: 1px solid var(--line);
+}
+
+.detail__badge {
+  flex: 0 0 44px;
+  height: 52px;
+  background: var(--lavender);
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail__badge--attention {
+  background: var(--attention-bg);
+  color: var(--attention-fg);
+}
+
+.detail__body {
+  flex: 1 1 auto;
+}
+
+.detail__head {
+  display: flex;
+  justify-content: space-between;
+  margin-block-end: 4px;
+}
+
+.detail__head a {
+  font-size: 14px;
+}
+
+.detail__head b {
+  font-weight: 600;
+}
+
+.detail__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.detail__label {
+  color: var(--muted);
+}
