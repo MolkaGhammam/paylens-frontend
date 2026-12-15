@@ -234,7 +234,8 @@
     "approved": "Approved {{date}}",
     "draftNet": "—",
     "note": "Total net pay in TND. January 2027 opens once December is approved.",
-    "draft": "Draft"
+    "draft": "Draft",
+    "calculated": "Calculated"
   },
   "run": {
     "toFix_one": "<strong>{{count}} employee to fix.</strong> HR has been told.",

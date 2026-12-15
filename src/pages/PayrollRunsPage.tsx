@@ -45,7 +45,9 @@ function RunLink({ run }: { run: RunRow }) {
       </span>
       {open ? (
         <StatusPill tone={run.toFix > 0 ? 'attention' : 'neutral'}>
-          {run.toFix > 0 ? t('runs.draftToFix', { count: run.toFix }) : t('runs.draft')}
+          {run.toFix > 0
+            ? t('runs.draftToFix', { count: run.toFix })
+            : t(run.status === 'CALCULATED' ? 'runs.calculated' : 'runs.draft')}
         </StatusPill>
       ) : (
         <StatusPill tone="ready">
