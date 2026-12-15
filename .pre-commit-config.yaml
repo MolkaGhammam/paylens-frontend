@@ -1,0 +1,34 @@
+# The design reference is copied as is from the original repository and must not be rewritten.
+exclude: ^docs/design/
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: \.md$
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+  - repo: local
+    hooks:
+      # Uses the installed gitleaks binary, so no Go toolchain is needed.
+      - id: gitleaks
+        name: gitleaks (staged changes)
+        entry: gitleaks git --pre-commit --staged --redact --no-banner
+        language: system
+        pass_filenames: false
+      - id: prettier
+        name: prettier
+        entry: npx --no-install prettier --write --ignore-unknown
+        language: system
+        types: [text]
+      - id: oxlint
+        name: oxlint
+        entry: npx --no-install oxlint
+        language: system
+        files: \.(ts|tsx|js|jsx|mjs|cjs)$

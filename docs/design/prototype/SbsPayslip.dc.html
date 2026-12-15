@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My payslip</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF7}
+a{color:#1F5FB0}
+.b1{font:inherit;font-weight:500;font-size:15px;background:#1F5FB0;color:#fff;border:2px solid #1F5FB0;border-radius:99px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:hover{background:#184C8F;color:#fff}
+.b2{font:inherit;font-weight:500;font-size:15px;background:transparent;color:#18204A;border:2px solid #D9D5EC;border-radius:99px;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:focus-visible,.b2:focus-visible,a:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #F0EEF6;color:#18204A;text-decoration:none}
+a.row:hover{background:#F6F5FC}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.arch{font:inherit;color:inherit;cursor:default;border-radius:90px 90px 8px 8px;padding:30px 14px 18px;text-align:center;width:100%}
+button.arch{cursor:pointer}
+.arch:focus-visible,.mo:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.mo{font:inherit;font-size:14px;background:none;border:0;padding:6px 14px;border-radius:99px;cursor:pointer;color:#5A5F7E}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FBFAF7; color: #18204A; font-family: 'Readex Pro', system-ui, sans-serif; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums">
+  
+  <header style="max-width: 1120px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap">
+    <div style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 22px; color: #1F5FB0">Paylens</div>
+    <nav style="display: flex; gap: 24px; flex: 1 1 auto"><a href="SbsEmpHome.dc.html" style="color: #5A5F7E; text-decoration: none">My payslips</a><a href="SbsEmpProfile.dc.html" style="color: #5A5F7E; text-decoration: none">My details</a></nav>
+    <div style="display: flex; gap: 2px; font-size: 13px"><span style="padding: 4px 8px; border-radius: 5px; background: #E8E5F6; color: #1F5FB0; font-weight: 600">EN</span><a href="#" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">FR</a><a href="SbsPayslipArabic.dc.html" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">ع</a></div>
+    <div style="font-size: 14px">Amira Ben Salah · <a href="SbsLogin.dc.html" style="color: #5A5F7E">Sign out</a></div>
+  </header>
+  <main style="max-width: 1120px; margin: 0 auto; padding: 16px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 0 0 320px; position: relative; height: 440px; background: {{ doorBg }}; border-radius: 160px 160px 10px 10px; color: #FFFFFF; overflow: hidden">
+      <svg aria-hidden="true" width="320" height="440" viewBox="0 0 320 440" style="position: absolute; inset: 0" fill="#FFFFFF" opacity="0.28"><circle cx="24.0" cy="170.0" r="4"></circle><circle cx="26.6" cy="143.5" r="4"></circle><circle cx="34.4" cy="118.0" r="4"></circle><circle cx="46.9" cy="94.4" r="4"></circle><circle cx="63.8" cy="73.8" r="4"></circle><circle cx="84.4" cy="56.9" r="4"></circle><circle cx="108.0" cy="44.4" r="4"></circle><circle cx="133.5" cy="36.6" r="4"></circle><circle cx="160.0" cy="34.0" r="4"></circle><circle cx="186.5" cy="36.6" r="4"></circle><circle cx="212.0" cy="44.4" r="4"></circle><circle cx="235.6" cy="56.9" r="4"></circle><circle cx="256.2" cy="73.8" r="4"></circle><circle cx="273.1" cy="94.4" r="4"></circle><circle cx="285.6" cy="118.0" r="4"></circle><circle cx="293.4" cy="143.5" r="4"></circle><circle cx="296.0" cy="170.0" r="4"></circle><circle cx="24.0" cy="200.0" r="4"></circle><circle cx="296.0" cy="200.0" r="4"></circle><circle cx="24.0" cy="230.0" r="4"></circle><circle cx="296.0" cy="230.0" r="4"></circle><circle cx="24.0" cy="260.0" r="4"></circle><circle cx="296.0" cy="260.0" r="4"></circle><circle cx="24.0" cy="290.0" r="4"></circle><circle cx="296.0" cy="290.0" r="4"></circle><circle cx="24.0" cy="320.0" r="4"></circle><circle cx="296.0" cy="320.0" r="4"></circle><circle cx="24.0" cy="350.0" r="4"></circle><circle cx="296.0" cy="350.0" r="4"></circle><circle cx="24.0" cy="380.0" r="4"></circle><circle cx="296.0" cy="380.0" r="4"></circle><circle cx="24.0" cy="410.0" r="4"></circle><circle cx="296.0" cy="410.0" r="4"></circle></svg>
+      <div style="position: absolute; left: 24px; right: 24px; top: 150px; text-align: center">
+        <div style="font-size: 14px; font-weight: 300; letter-spacing: 0.04em">{{ doorTop }}</div>
+        <div style="font-size: {{ doorSize }}; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-top: 8px">{{ doorBig }}</div>
+        <div style="font-size: 14px; font-weight: 300; margin-top: 6px">{{ doorSub }}</div>
+      </div>
+    </div>
+    <div style="flex: 1 1 500px; min-width: 0; padding-top: 4px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <h1 style="margin: 0; font-size: 44px; font-weight: 300; letter-spacing: -0.02em">{{ monthName }} <span style="font-weight: 600">2026</span></h1>
+        <div style="display: flex; gap: 2px; background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 99px; padding: 3px">
+          <sc-for list="{{ months }}" as="m" hint-placeholder-count="3"><button class="mo" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="background: {{ m.bg }}; color: {{ m.fg }}">{{ m.label }}</button></sc-for>
+        </div>
+      </div>
+      <sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+        <p style="margin: 10px 0 24px; font-size: 15px; background: #E8E5F6; border-radius: 8px; padding: 10px 14px">{{ compare }}</p>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+            <button class="arch" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="background: {{ s.bg }}; border: 2px solid {{ s.bd }}">
+              <span style="display: block; font-size: 36px; font-weight: 600; color: #1F5FB0; line-height: 1">{{ s.n }}</span>
+              <span style="display: block; margin-top: 12px; font-size: 14px">{{ s.label }}</span>
+              <span style="display: block; font-size: 12px; color: #5A5F7E">{{ s.fr }}</span>
+              <span style="display: block; font-size: 19px; font-weight: 600; margin-top: 4px">{{ s.amount }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="margin-top: 14px; background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 8px; padding: 12px 20px; font-size: 14px">
+          <sc-for list="{{ lines }}" as="d" hint-placeholder-count="2">
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; color: {{ d.c }}"><span>{{ d.l }}</span><span>{{ d.v }}</span></div>
+          </sc-for>
+        </div>
+        <p style="margin: 16px 0 0; font-size: 13px; color: #5A5F7E">{{ rule }}</p>
+      </sc-if>
+      <sc-if value="{{ notReady }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 24px; border: 2px dashed #C9C3E8; border-radius: 12px; padding: 32px 28px">
+          <p style="margin: 0 0 6px; font-size: 18px; font-weight: 600">Not ready yet</p>
+          <p style="margin: 0; color: #5A5F7E">Your December payslip appears here once payroll approves it, usually on the last working day.</p>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":740}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { m: 'nov', sel: 3 }; }
+  renderVals() {
+    const D = {
+      oct: { name: 'October', net: '2,037', dec: '.628', paid: 'Paid 31 October', compare: 'Same as September.', rule: 'Rules 2026.1 · calculated 27 Oct at 15:05 · saved, never recalculated',
+        steps: [['Gross salary', 'salaire brut', '2,800.000', [['Monthly salary in your contract', '2,800.000'], ['Days worked', 'Full month']]], ['Social security', 'CNSS', '−271.040', [['2,800.000 × 9.68%', '271.040'], ['Pension, health, unemployment', '']]], ['Taxes withheld', 'retenue IRPP + CSS', '−491.332', [['Income tax, IRPP', '479.521'], ['Solidarity contribution, CSS', '11.811'], ['On yearly taxable income of', '28,347.520']]]] },
+      nov: { name: 'November', net: '2,161', dec: '.884', paid: 'Paid 30 November', compare: '+124.256 compared with October: your salary went from 2,800.000 to 3,000.000 on 1 November.', rule: 'Rules 2026.1 · calculated 26 Nov at 11:30 · saved, never recalculated',
+        steps: [['Gross salary', 'salaire brut', '3,000.000', [['Monthly salary in your contract', '3,000.000'], ['Days worked', 'Full month']]], ['Social security', 'CNSS', '−290.400', [['3,000.000 × 9.68%', '290.400'], ['Pension, health, unemployment', '']]], ['Taxes withheld', 'retenue IRPP + CSS', '−547.716', [['Income tax, IRPP', '535.001'], ['Solidarity contribution, CSS', '12.715'], ['On yearly taxable income of', '30,515.200']]]] }
+    };
+    const m = this.state.m, sel = this.state.sel, d = D[m];
+    const months = [['oct', 'Oct'], ['nov', 'Nov'], ['dec', 'Dec']].map(([id, label]) => ({ label, on: id === m, bg: id === m ? '#1F5FB0' : 'transparent', fg: id === m ? '#FFFFFF' : '#5A5F7E', pick: () => this.setState({ m: id }) }));
+    if (!d) return { months, ready: false, notReady: true, monthName: 'December', doorTop: 'December 2026', doorBig: 'Not ready', doorSub: 'waiting for approval', doorBg: '#8B92B8', doorSize: '34px', steps: [], lines: [], compare: '', rule: '' };
+    const steps = d.steps.map((s, i) => ({ n: i + 1, label: s[0], fr: s[1], amount: s[2], on: sel === i + 1, bg: sel === i + 1 ? '#FFFFFF' : '#E8E5F6', bd: sel === i + 1 ? '#1F5FB0' : '#E8E5F6', pick: () => this.setState({ sel: i + 1 }) }));
+    const lines = d.steps[sel - 1][3].map(([l, v], i) => ({ l, v, c: i === 2 ? '#5A5F7E' : '#18204A' }));
+    return { months, ready: true, notReady: false, monthName: d.name, doorTop: 'Your net pay, TND', doorBig: d.net + d.dec, doorSub: d.paid, doorBg: '#1F5FB0', doorSize: '46px', steps, lines, compare: d.compare, rule: d.rule };
+  }
+}
+</script>
+</body>
+</html>
+

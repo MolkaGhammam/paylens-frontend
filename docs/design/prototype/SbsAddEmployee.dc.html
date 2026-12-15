@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add an employee</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF7}
+a{color:#1F5FB0}
+.b1{font:inherit;font-weight:500;font-size:15px;background:#1F5FB0;color:#fff;border:2px solid #1F5FB0;border-radius:99px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:hover{background:#184C8F;color:#fff}
+.b2{font:inherit;font-weight:500;font-size:15px;background:transparent;color:#18204A;border:2px solid #D9D5EC;border-radius:99px;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:focus-visible,.b2:focus-visible,a:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #F0EEF6;color:#18204A;text-decoration:none}
+a.row:hover{background:#F6F5FC}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap}
+label{display:block;font-size:14px;margin-bottom:6px;color:#5A5F7E}
+input{box-sizing:border-box;width:100%;font:inherit;font-size:17px;padding:10px 2px;border:0;border-bottom:2px solid #D9D5EC;background:transparent;color:#18204A}
+input:focus{outline:none;border-bottom-color:#1F5FB0}
+.opt{font:inherit;font-size:15px;padding:11px 18px;border-radius:99px;cursor:pointer;flex:1 1 0}
+.opt:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FBFAF7; color: #18204A; font-family: 'Readex Pro', system-ui, sans-serif; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums">
+  
+  <header style="max-width: 1120px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap">
+    <div style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 22px; color: #1F5FB0">Paylens</div>
+    <nav style="display: flex; gap: 24px; flex: 1 1 auto"><a href="SbsHrEmployees.dc.html" style="color: #5A5F7E; text-decoration: none">Employees</a></nav>
+    <div style="display: flex; gap: 2px; font-size: 13px"><span style="padding: 4px 8px; border-radius: 5px; background: #E8E5F6; color: #1F5FB0; font-weight: 600">EN</span><a href="#" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">FR</a><a href="#" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">ع</a></div>
+    <div style="font-size: 14px">Karim Haddad · <a href="SbsLogin.dc.html" style="color: #5A5F7E">Sign out</a></div>
+  </header>
+  <main style="max-width: 1120px; margin: 0 auto; padding: 16px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 1 1 100%; min-width: 0; max-width: 620px; margin: 0 auto; padding-top: 8px">
+      <h1 style="margin: 0 0 24px; font-size: 44px; font-weight: 300; letter-spacing: -0.02em">Add an <span style="font-weight: 600">employee</span></h1>
+      <ol style="list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{ stepper }}" as="t" hint-placeholder-count="3">
+          <li style="border-radius: 60px 60px 6px 6px; padding: 16px 10px 10px; text-align: center; background: {{ t.bg }}; color: {{ t.fg }}">
+            <div style="font-size: 24px; font-weight: 600; line-height: 1">{{ t.n }}</div>
+            <div style="font-size: 14px; margin-top: 4px; font-weight: {{ t.w }}">{{ t.label }}</div>
+          </li>
+        </sc-for>
+      </ol>
+      <div style="display: flex; flex-direction: column; gap: 24px; min-height: 170px">
+        <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+          <div><label for="nm">Full name</label><input id="nm" value="{{ name }}" onChange="{{ setName }}"><sc-if value="{{ nameErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 14px; color: #B42318">Enter the full name.</p></sc-if></div>
+          <div style="display: flex; gap: 24px; flex-wrap: wrap">
+            <div style="flex: 1 1 160px"><label for="no">Employee no.</label><input id="no" defaultValue="0062"></div>
+            <div style="flex: 1 1 160px"><label for="hd">Start date</label><input id="hd" type="date" defaultValue="2027-01-01"></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 10px">
+            <sc-for list="{{ fams }}" as="f" hint-placeholder-count="2">
+              <button class="opt" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="background: {{ f.bg }}; color: {{ f.fg }}; border: 2px solid {{ f.bd }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+            <span>Dependent children <span style="color: #5A5F7E; font-size: 13px">(up to 4 count for tax)</span></span>
+            <div style="display: flex; align-items: center; gap: 14px">
+              <button class="b2" onClick="{{ minus }}" aria-label="One less child" style="padding: 8px 18px">−</button>
+              <span style="min-width: 28px; text-align: center; font-size: 22px; font-weight: 600">{{ kids }}</span>
+              <button class="b2" onClick="{{ plus }}" aria-label="One more child" style="padding: 8px 18px">+</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+          <div><label for="gs">Monthly gross salary (salaire brut), TND</label><input id="gs" inputMode="decimal" placeholder="e.g. 2700.000" value="{{ sal }}" onChange="{{ setSal }}" style="font-size: 28px; font-weight: 600; border-bottom-color: {{ salLine }}">
+            <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 14px; color: #B42318">{{ err }}</p></sc-if>
+          </div>
+          <div style="background: #E8E5F6; border-radius: 10px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+            <span>Estimated net pay <span style="font-size: 13px; color: #5A5F7E">· rules 2026.1</span></span><span style="font-size: 24px; font-weight: 600">{{ est }}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius: 120px 120px 10px 10px; background: #1F5FB0; color: #FFFFFF; text-align: center; padding: 48px 24px 28px">
+            <div style="font-size: 26px; font-weight: 600">{{ name }} is added</div>
+            <div style="font-weight: 300; margin-top: 4px">First payslip: January 2027 · about {{ est }} TND net</div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-top: 28px">
+        <button class="b2" onClick="{{ back }}" style="visibility: {{ backVis }}">Back</button>
+        <button class="b1" onClick="{{ next }}">{{ nextLabel }}</button>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":760}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 1, fam: 'single', kids: 0, name: 'Ines Bouzid', sal: '', tried: false }; }
+  net(g, head, kids) {
+    const r = (x) => Math.round(x * 1000) / 1000;
+    const br = [[5000, 0], [10000, .15], [20000, .25], [30000, .30], [40000, .33], [50000, .36], [70000, .38], [Infinity, .40]];
+    const cn = r(g * 0.0968), ann = (g - cn) * 12, pe = Math.min(ann * 0.1, 2000), fam = (head ? 300 : 0) + 100 * Math.min(kids, 4), t = ann - pe - fam;
+    let tax = 0, lo = 0; for (const [hi, rt] of br) { if (t > lo) tax += (Math.min(t, hi) - lo) * rt; lo = hi; }
+    return r(g - cn - r(tax / 12) - (t <= 5000 ? 0 : r(t * 0.005 / 12)));
+  }
+  renderVals() {
+    const { step: st, kids, fam, name, sal, tried } = this.state, head = fam === 'head';
+    const raw = sal.replace(/,/g, '').trim();
+    let err = '';
+    if (raw === '') err = tried ? 'Enter the monthly gross salary.' : '';
+    else if (!/^\d+(\.\d{1,3})?$/.test(raw)) err = 'Use numbers only, with up to 3 decimals, like 2700.500.';
+    else if (Number(raw) <= 0) err = 'Salary must be more than 0.';
+    const ok = raw !== '' && !err;
+    const fmt = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    const est = ok ? fmt(this.net(Number(raw), head, kids)) : '—';
+    const stepper = ['Person', 'Family', 'Salary'].map((label, i) => {
+      const n = i + 1, active = st === n, done = st > n;
+      return { n, label, w: active ? 600 : 400, bg: active ? '#1F5FB0' : done ? '#E8E5F6' : 'transparent', fg: active ? '#FFFFFF' : done ? '#1F5FB0' : '#8A8EA8' };
+    });
+    const fams = [['single', 'Single'], ['head', 'Head of household']].map(([id, label]) => {
+      const on = fam === id;
+      return { label, on, bg: on ? '#E8E5F6' : 'transparent', fg: on ? '#1F5FB0' : '#18204A', bd: on ? '#1F5FB0' : '#D9D5EC', pick: () => this.setState({ fam: id }) };
+    });
+    const next = () => {
+      if (st === 1 && !name.trim()) return this.setState({ tried: true });
+      if (st === 3 && !ok) return this.setState({ tried: true });
+      if (st === 4) return this.setState({ step: 1, sal: '', tried: false, name: '' });
+      this.setState({ step: st + 1, tried: false });
+    };
+    return { stepper, fams, kids, name, sal, est, err, hasErr: !!err, salLine: err ? '#B42318' : '#D9D5EC',
+      nameErr: tried && st === 1 && !name.trim(),
+      s1: st === 1, s2: st === 2, s3: st === 3, s4: st === 4,
+      backVis: st > 1 && st < 4 ? 'visible' : 'hidden', nextLabel: { 1: 'Next', 2: 'Next', 3: 'Save', 4: 'Add another' }[st],
+      setName: (e) => this.setState({ name: e.target.value }), setSal: (e) => this.setState({ sal: e.target.value }),
+      minus: () => this.setState({ kids: Math.max(0, kids - 1) }), plus: () => this.setState({ kids: Math.min(10, kids + 1) }),
+      back: () => this.setState({ step: st - 1, tried: false }), next };
+  }
+}
+</script>
+</body>
+</html>
+

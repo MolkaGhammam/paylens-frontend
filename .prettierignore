@@ -2,3 +2,6 @@ dist
 node_modules
 package-lock.json
 tsconfig.tsbuildinfo
+
+# Design reference copied as is from the original repository
+docs/

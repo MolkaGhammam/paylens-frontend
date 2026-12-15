@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Company settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF7}
+a{color:#1F5FB0}
+.b1{font:inherit;font-weight:500;font-size:15px;background:#1F5FB0;color:#fff;border:2px solid #1F5FB0;border-radius:99px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:hover{background:#184C8F;color:#fff}
+.b2{font:inherit;font-weight:500;font-size:15px;background:transparent;color:#18204A;border:2px solid #D9D5EC;border-radius:99px;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:focus-visible,.b2:focus-visible,a:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #F0EEF6;color:#18204A;text-decoration:none}
+a.row:hover{background:#F6F5FC}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap}
+label{display:block;font-size:14px;margin-bottom:6px;color:#5A5F7E}
+input{box-sizing:border-box;width:100%;font:inherit;font-size:17px;padding:10px 2px;border:0;border-bottom:2px solid #D9D5EC;background:transparent;color:#18204A}
+input:focus{outline:none;border-bottom-color:#1F5FB0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FBFAF7; color: #18204A; font-family: 'Readex Pro', system-ui, sans-serif; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums">
+  
+  <header style="max-width: 1120px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap">
+    <div style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 22px; color: #1F5FB0">Paylens</div>
+    <nav style="display: flex; gap: 24px; flex: 1 1 auto"><a href="SbsSysUsers.dc.html" style="color: #5A5F7E; text-decoration: none">Users</a><span style="color: #18204A; font-weight: 500; border-bottom: 2px solid #1F5FB0">Company</span></nav>
+    <div style="display: flex; gap: 2px; font-size: 13px"><span style="padding: 4px 8px; border-radius: 5px; background: #E8E5F6; color: #1F5FB0; font-weight: 600">EN</span><a href="#" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">FR</a><a href="#" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">ع</a></div>
+    <div style="font-size: 14px">Sami Mansour · <a href="SbsLogin.dc.html" style="color: #5A5F7E">Sign out</a></div>
+  </header>
+  <main style="max-width: 1120px; margin: 0 auto; padding: 16px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 1 1 100%; min-width: 0; max-width: 620px; margin: 0 auto; padding-top: 8px">
+      <h1 style="margin: 0 0 28px; font-size: 44px; font-weight: 300; letter-spacing: -0.02em">Company <span style="font-weight: 600">settings</span></h1>
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div><label for="cn">Company name</label><input id="cn" defaultValue="Medina Co. SARL (demo company)"></div>
+        <div style="display: flex; gap: 24px; flex-wrap: wrap">
+          <div style="flex: 1 1 200px"><label for="cs">CNSS employer no.</label><input id="cs" defaultValue="0000000-00"></div>
+          <div style="flex: 1 1 200px"><label for="mf">Tax ID (matricule fiscal)</label><input id="mf" defaultValue="0000000/A/M/000"></div>
+        </div>
+        <div>
+          <div style="font-size: 14px; color: #5A5F7E; margin-bottom: 8px">Default language for new users</div>
+          <div style="display: flex; gap: 10px">
+            <span style="flex: 1 1 0; text-align: center; padding: 10px; border-radius: 99px; border: 2px solid #D9D5EC">English</span>
+            <span style="flex: 1 1 0; text-align: center; padding: 10px; border-radius: 99px; border: 2px solid #1F5FB0; background: #E8E5F6; color: #1F5FB0; font-weight: 600">Français</span>
+            <span style="flex: 1 1 0; text-align: center; padding: 10px; border-radius: 99px; border: 2px solid #D9D5EC">العربية</span>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 32px"><a href="#" class="b1">Save</a></div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":680}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>
+

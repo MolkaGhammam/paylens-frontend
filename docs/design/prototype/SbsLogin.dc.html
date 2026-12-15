@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in to Paylens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF7}
+a{color:#1F5FB0}
+.b1{font:inherit;font-weight:500;font-size:15px;background:#1F5FB0;color:#fff;border:2px solid #1F5FB0;border-radius:99px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:hover{background:#184C8F;color:#fff}
+.b2{font:inherit;font-weight:500;font-size:15px;background:transparent;color:#18204A;border:2px solid #D9D5EC;border-radius:99px;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:focus-visible,.b2:focus-visible,a:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #F0EEF6;color:#18204A;text-decoration:none}
+a.row:hover{background:#F6F5FC}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap}
+label{display:block;font-size:14px;margin-bottom:6px;color:#5A5F7E}
+input{box-sizing:border-box;width:100%;font:inherit;font-size:17px;padding:10px 2px;border:0;border-bottom:2px solid #D9D5EC;background:transparent;color:#18204A}
+input:focus{outline:none;border-bottom-color:#1F5FB0}
+.lg{font:inherit;font-size:13px;border:0;background:none;padding:4px 10px;border-radius:5px;cursor:pointer}
+</style>
+</helmet>
+<div dir="{{ dir }}" style="min-height: 100vh; background: #FBFAF7; color: #18204A; font-family: 'Readex Pro', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+  <main style="max-width: 1040px; margin: 0 auto; padding: 64px 40px 72px; display: flex; flex-wrap: wrap; gap: 80px; align-items: center; justify-content: center">
+    <div style="flex: 0 0 340px; position: relative; height: 480px; background: #1F5FB0; border-radius: 170px 170px 10px 10px; color: #FFFFFF; overflow: hidden">
+      <svg aria-hidden="true" width="340" height="480" viewBox="0 0 340 480" style="position: absolute; inset: 0" fill="#FFFFFF" opacity="0.28"><circle cx="24.0" cy="180.0" r="4"></circle><circle cx="26.8" cy="151.5" r="4"></circle><circle cx="35.1" cy="124.1" r="4"></circle><circle cx="48.6" cy="98.9" r="4"></circle><circle cx="66.8" cy="76.8" r="4"></circle><circle cx="88.9" cy="58.6" r="4"></circle><circle cx="114.1" cy="45.1" r="4"></circle><circle cx="141.5" cy="36.8" r="4"></circle><circle cx="170.0" cy="34.0" r="4"></circle><circle cx="198.5" cy="36.8" r="4"></circle><circle cx="225.9" cy="45.1" r="4"></circle><circle cx="251.1" cy="58.6" r="4"></circle><circle cx="273.2" cy="76.8" r="4"></circle><circle cx="291.4" cy="98.9" r="4"></circle><circle cx="304.9" cy="124.1" r="4"></circle><circle cx="313.2" cy="151.5" r="4"></circle><circle cx="316.0" cy="180.0" r="4"></circle><circle cx="24.0" cy="210.0" r="4"></circle><circle cx="316.0" cy="210.0" r="4"></circle><circle cx="24.0" cy="240.0" r="4"></circle><circle cx="316.0" cy="240.0" r="4"></circle><circle cx="24.0" cy="270.0" r="4"></circle><circle cx="316.0" cy="270.0" r="4"></circle><circle cx="24.0" cy="300.0" r="4"></circle><circle cx="316.0" cy="300.0" r="4"></circle><circle cx="24.0" cy="330.0" r="4"></circle><circle cx="316.0" cy="330.0" r="4"></circle><circle cx="24.0" cy="360.0" r="4"></circle><circle cx="316.0" cy="360.0" r="4"></circle><circle cx="24.0" cy="390.0" r="4"></circle><circle cx="316.0" cy="390.0" r="4"></circle><circle cx="24.0" cy="420.0" r="4"></circle><circle cx="316.0" cy="420.0" r="4"></circle><circle cx="24.0" cy="450.0" r="4"></circle><circle cx="316.0" cy="450.0" r="4"></circle></svg>
+      <div style="position: absolute; left: 24px; right: 24px; top: 170px; text-align: center">
+        <div style="font-size: 15px; font-weight: 300">{{ t.welcome }}</div>
+        <div style="font-family: 'Readex Pro', sans-serif; font-size: 48px; font-weight: 600; letter-spacing: -0.02em; margin-top: 6px">Paylens</div>
+        <div style="font-size: 15px; font-weight: 300; margin-top: 4px">{{ t.tag }}</div>
+      </div>
+    </div>
+    <div style="flex: 1 1 360px; min-width: 0; max-width: 420px">
+      <div style="display: flex; gap: 2px; margin-bottom: 40px">
+        <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3"><button class="lg" onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="background: {{ l.bg }}; color: {{ l.fg }}; font-weight: {{ l.w }}">{{ l.label }}</button></sc-for>
+      </div>
+      <h1 style="margin: 0 0 32px; font-size: 40px; font-weight: 600">{{ t.title }}</h1>
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div><label for="em">{{ t.email }}</label><input id="em" type="email" dir="ltr" defaultValue="amira@medina-co.tn"></div>
+        <div><label for="pw">{{ t.pw }}</label><input id="pw" type="password" dir="ltr" defaultValue="password"></div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; flex-wrap: wrap">
+        <a href="SbsEmpHome.dc.html" class="b1">{{ t.go }}</a>
+        <a href="#" style="font-size: 14px">{{ t.forgot }}</a>
+      </div>
+      <div dir="ltr" style="margin-top: 48px; padding-top: 18px; border-top: 1px dashed #D9D5EC; font-size: 14px; color: #5A5F7E">Prototype, sign in as:
+        <a href="SbsEmpHome.dc.html">Amira</a> · <a href="SbsHrEmployees.dc.html">Karim (HR)</a> · <a href="SbsAdminRuns.dc.html">Leila (payroll)</a> · <a href="SbsSysUsers.dc.html">Sami (admin)</a></div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'en' }; }
+  renderVals() {
+    const T = {
+      en: { welcome: 'Welcome to', tag: 'Your pay, explained.', title: 'Sign in', email: 'Email', pw: 'Password', go: 'Sign in', forgot: 'Forgot password?' },
+      fr: { welcome: 'Bienvenue sur', tag: 'Votre paie, expliquée.', title: 'Connexion', email: 'E-mail', pw: 'Mot de passe', go: 'Se connecter', forgot: 'Mot de passe oublié ?' },
+      ar: { welcome: 'مرحباً بك في', tag: 'أجرك، بكلّ وضوح.', title: 'تسجيل الدخول', email: 'البريد الإلكتروني', pw: 'كلمة السرّ', go: 'دخول', forgot: 'نسيت كلمة السرّ؟' }
+    };
+    const lang = this.state.lang;
+    const langs = [['en', 'EN'], ['fr', 'FR'], ['ar', 'ع']].map(([id, label]) => ({ label, on: id === lang, bg: id === lang ? '#E8E5F6' : 'transparent', fg: id === lang ? '#1F5FB0' : '#5A5F7E', w: id === lang ? 600 : 400, pick: () => this.setState({ lang: id }) }));
+    return { t: T[lang], langs, dir: lang === 'ar' ? 'rtl' : 'ltr' };
+  }
+}
+</script>
+</body>
+</html>
+
