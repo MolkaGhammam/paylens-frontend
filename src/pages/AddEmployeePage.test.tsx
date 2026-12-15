@@ -1,6 +1,18 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
+import { stubApi } from '../test/stubApi'
+
+let created: unknown[] = []
+beforeEach(() => {
+  created = []
+  stubApi({
+    'POST /api/employees': (body) => {
+      created.push(body)
+      return { status: 201, body }
+    },
+  })
+})
 
 async function toSalaryStep() {
   await userEvent.click(screen.getByRole('button', { name: 'Next' }))
@@ -30,8 +42,18 @@ describe('Add an employee: the three steps', () => {
     expect(screen.getByLabelText(/Monthly gross salary/)).toBeInTheDocument()
     await userEvent.type(screen.getByLabelText(/Monthly gross salary/), '3000')
     await userEvent.click(screen.getByRole('button', { name: 'Save' }))
-    expect(screen.getByText('Ines Bouzid is added')).toBeInTheDocument()
+    expect(await screen.findByText('Ines Bouzid is added')).toBeInTheDocument()
     expect(screen.getByText(/First payslip: January 2027/)).toHaveTextContent('about 2,161.884 TND net')
+    expect(created).toEqual([
+      {
+        fullName: 'Ines Bouzid',
+        number: '0062',
+        hireDate: '2027-01-01',
+        familySituation: 'SINGLE',
+        children: 0,
+        monthlyGross: '3000',
+      },
+    ])
   })
 
   it('goes back a step, and "Add another" starts again with an empty name', async () => {
@@ -42,7 +64,7 @@ describe('Add an employee: the three steps', () => {
     await toSalaryStep()
     await userEvent.type(screen.getByLabelText(/Monthly gross salary/), '2700.500')
     await userEvent.click(screen.getByRole('button', { name: 'Save' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Add another' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Add another' }))
     expect(screen.getByLabelText('Full name')).toHaveValue('')
   })
 })
@@ -137,5 +159,19 @@ describe('Add an employee: validation in the user language', () => {
     await userEvent.click(screen.getByRole('button', { name: 'العربية' }))
     expect(screen.getByRole('alert')).toHaveTextContent('يجب أن يكون الأجر أكبر من 0.')
     expect(document.documentElement).toHaveAttribute('dir', 'rtl')
+  })
+})
+
+describe('Add an employee: refusals from the server', () => {
+  it('says the employee number is taken, in the user language', async () => {
+    stubApi({ 'POST /api/employees': { status: 409, body: { code: 'EMPLOYEE_NUMBER_TAKEN' } } })
+    renderApp('/hr/employees/new', 'karim')
+    await toSalaryStep()
+    await userEvent.type(screen.getByLabelText(/Monthly gross salary/), '3000')
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('This employee number is already used.')
+    await userEvent.click(screen.getByRole('button', { name: 'Français' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('Ce matricule est déjà utilisé.')
+    expect(screen.queryByText(/is added/)).not.toBeInTheDocument()
   })
 })

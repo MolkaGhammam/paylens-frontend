@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { AddEmployeePage } from './pages/AddEmployeePage'
 import { AdminCompanyPage } from './pages/AdminCompanyPage'
 import { AdminUsersPage } from './pages/AdminUsersPage'
+import { EditEmployeePage } from './pages/EditEmployeePage'
 import { EmployeeHomePage } from './pages/EmployeeHomePage'
 import { HelloPage } from './pages/HelloPage'
 import { HrEmployeePage } from './pages/HrEmployeePage'
@@ -67,6 +68,14 @@ export function AppRoutes() {
         element={
           <RequireRole role="HR">
             <HrEmployeePage />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/hr/employees/:id/edit"
+        element={
+          <RequireRole role="HR">
+            <EditEmployeePage />
           </RequireRole>
         }
       />
