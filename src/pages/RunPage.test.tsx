@@ -1,12 +1,19 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
+import { stubRuns } from '../test/stubRuns'
 
 const door = () => screen.getByTestId('door-top').parentElement as HTMLElement
 
+async function renderDecember() {
+  stubRuns()
+  renderApp('/payroll/runs/2026-12', 'leila')
+  await screen.findByText('Sarra Mejri')
+}
+
 describe('Payroll run wizard: step 1, Check', () => {
-  it('shows 5 of 6 ready and who blocks the run', () => {
-    renderApp('/payroll/runs/2026-12', 'leila')
+  it('shows 5 of 6 ready and who blocks the run', async () => {
+    await renderDecember()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('December 2026')
     expect(door()).toHaveTextContent('Employees5 of 6ready')
     expect(screen.getByText(/1 employee to fix\./)).toBeInTheDocument()
@@ -17,7 +24,7 @@ describe('Payroll run wizard: step 1, Check', () => {
   })
 
   it('does not let you go on while someone is blocked', async () => {
-    renderApp('/payroll/runs/2026-12', 'leila')
+    await renderDecember()
     const next = screen.getByRole('button', { name: 'Next: calculate' })
     expect(next).toHaveAttribute('aria-disabled', 'true')
     await userEvent.click(next)
@@ -26,9 +33,9 @@ describe('Payroll run wizard: step 1, Check', () => {
   })
 
   it('"Check again" clears the warning and the door says 6 of 6', async () => {
-    renderApp('/payroll/runs/2026-12', 'leila')
+    await renderDecember()
     await userEvent.click(screen.getByRole('button', { name: 'Check again' }))
-    expect(door()).toHaveTextContent('Employees6 of 6ready')
+    await waitFor(() => expect(door()).toHaveTextContent('Employees6 of 6ready'))
     expect(screen.queryByText(/employee to fix/)).not.toBeInTheDocument()
     expect(screen.getAllByText('Ready')).toHaveLength(6)
     expect(screen.getByRole('button', { name: 'Next: calculate' })).not.toHaveAttribute('aria-disabled')
@@ -38,11 +45,12 @@ describe('Payroll run wizard: step 1, Check', () => {
 describe('Payroll run wizard: the whole flow', () => {
   async function checkAndGoToCalculate() {
     await userEvent.click(screen.getByRole('button', { name: 'Check again' }))
+    await waitFor(() => expect(door()).toHaveTextContent('6 of 6'))
     await userEvent.click(screen.getByRole('button', { name: 'Next: calculate' }))
   }
 
   it('Calculate shows the total net pay, the change and the employer cost', async () => {
-    renderApp('/payroll/runs/2026-12', 'leila')
+    await renderDecember()
     await checkAndGoToCalculate()
     expect(screen.getAllByRole('listitem')[1]).toHaveAttribute('aria-current', 'step')
     expect(door()).toHaveTextContent('Not calculatedDraftyet')
@@ -60,14 +68,14 @@ describe('Payroll run wizard: the whole flow', () => {
   })
 
   it('goes back from Calculate to Check', async () => {
-    renderApp('/payroll/runs/2026-12', 'leila')
+    await renderDecember()
     await checkAndGoToCalculate()
     await userEvent.click(screen.getByRole('button', { name: 'Back' }))
     expect(screen.getAllByRole('listitem')[0]).toHaveAttribute('aria-current', 'step')
   })
 
   it('Approve locks the run, names who approved, and the door turns admin blue', async () => {
-    renderApp('/payroll/runs/2026-12', 'leila')
+    await renderDecember()
     await checkAndGoToCalculate()
     await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
     await userEvent.click(screen.getByRole('button', { name: 'Next: approve' }))
@@ -86,17 +94,17 @@ describe('Payroll run wizard: the whole flow', () => {
   })
 
   it('Replay starts again from Check', async () => {
-    renderApp('/payroll/runs/2026-12', 'leila')
+    await renderDecember()
     await checkAndGoToCalculate()
     await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
     await userEvent.click(screen.getByRole('button', { name: 'Next: approve' }))
     await userEvent.click(screen.getByRole('button', { name: 'Approve and lock' }))
     await userEvent.click(screen.getByRole('button', { name: 'Replay' }))
-    expect(door()).toHaveTextContent('Employees5 of 6ready')
+    expect(door()).toHaveTextContent('Employees6 of 6ready')
   })
 
   it('works in French and Arabic', async () => {
-    renderApp('/payroll/runs/2026-12', 'leila')
+    await renderDecember()
     await userEvent.click(screen.getByRole('button', { name: 'Français' }))
     expect(screen.getByText(/1 employé à corriger\./)).toBeInTheDocument()
     expect(door()).toHaveTextContent('Employés5 sur 6prêts')
@@ -105,8 +113,9 @@ describe('Payroll run wizard: the whole flow', () => {
     expect(document.documentElement).toHaveAttribute('dir', 'rtl')
   })
 
-  it('shows not found for another month', () => {
+  it('shows not found for a month with no run', async () => {
+    stubRuns()
     renderApp('/payroll/runs/2026-10', 'leila')
-    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
   })
 })

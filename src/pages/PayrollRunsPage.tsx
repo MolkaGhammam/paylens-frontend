@@ -2,17 +2,17 @@ import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { Button } from '../components/Button'
+import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
 import { StatusPill } from '../components/StatusPill'
-import { readiness } from '../employees/employees'
-import { EMPLOYEES } from '../fixtures/employees'
-import { RUNS } from '../fixtures/runs'
 import { formatDayMonth, periodLabel } from '../i18n/dates'
+import { useRuns, type RunRow } from '../runs/runs'
 import './PayrollRunsPage.css'
 
 export function PayrollRunsPage() {
   const { t } = useTranslation()
-  const toFix = EMPLOYEES.filter((employee) => readiness(employee) === 'FAMILY_MISSING').length
+  const { data: runs = [], error } = useRuns()
+  const current = runs.find((run) => run.status !== 'APPROVED')
 
   return (
     <AppShell>
@@ -21,36 +21,40 @@ export function PayrollRunsPage() {
           <h1 className="page-title">
             <Trans i18nKey="runs.title" components={{ strong: <strong /> }} />
           </h1>
-          <Button to="/payroll/runs/2026-12">{t('runs.continue')}</Button>
+          {current && <Button to={`/payroll/runs/${current.period}`}>{t('runs.continue')}</Button>}
         </div>
+        {error && <ErrorLine code={error.code} />}
         <div className="card">
-          {RUNS.map((run) => {
-            const open = run.status === 'DRAFT'
-            return (
-              <Link
-                key={run.period}
-                to={open ? `/payroll/runs/${run.period}` : `/payroll/runs/${run.period}/history`}
-                className="row"
-              >
-                <span className={open ? 'runs__period runs__period--open' : 'runs__period'}>
-                  {periodLabel(t, run.period)}
-                </span>
-                {open ? (
-                  <StatusPill tone="attention">{t('runs.draftToFix', { count: toFix })}</StatusPill>
-                ) : (
-                  <StatusPill tone="ready">
-                    {t('runs.approved', { date: formatDayMonth(t, run.approvedOn ?? '') })}
-                  </StatusPill>
-                )}
-                <span className="runs__net numeric-end">
-                  {run.totalNet ? <MoneyAmount amount={run.totalNet} /> : t('runs.draftNet')}
-                </span>
-              </Link>
-            )
-          })}
+          {runs.map((run) => (
+            <RunLink key={run.period} run={run} />
+          ))}
         </div>
         <p className="runs__note">{t('runs.note')}</p>
       </div>
     </AppShell>
+  )
+}
+
+function RunLink({ run }: { run: RunRow }) {
+  const { t } = useTranslation()
+  const open = run.status !== 'APPROVED'
+  return (
+    <Link to={open ? `/payroll/runs/${run.period}` : `/payroll/runs/${run.period}/history`} className="row">
+      <span className={open ? 'runs__period runs__period--open' : 'runs__period'}>
+        {periodLabel(t, run.period)}
+      </span>
+      {open ? (
+        <StatusPill tone={run.toFix > 0 ? 'attention' : 'neutral'}>
+          {run.toFix > 0 ? t('runs.draftToFix', { count: run.toFix }) : t('runs.draft')}
+        </StatusPill>
+      ) : (
+        <StatusPill tone="ready">
+          {t('runs.approved', { date: formatDayMonth(t, (run.approvedAt ?? '').slice(0, 10)) })}
+        </StatusPill>
+      )}
+      <span className="runs__net numeric-end">
+        {run.totalNet ? <MoneyAmount amount={run.totalNet} /> : t('runs.draftNet')}
+      </span>
+    </Link>
   )
 }

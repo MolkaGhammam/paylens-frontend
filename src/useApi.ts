@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { api, ApiError } from './api'
 
 interface Loaded<T> {
@@ -7,9 +7,13 @@ interface Loaded<T> {
   error?: ApiError
 }
 
-/** Reads one resource. Until it arrives both fields are undefined, so screens keep their layout. */
-export function useApi<T>(path: string): { data?: T; error?: ApiError } {
+/**
+ * Reads one resource. Until it arrives both fields are undefined, so screens keep their layout;
+ * on reload the last data stays on screen until the new data arrives.
+ */
+export function useApi<T>(path: string): { data?: T; error?: ApiError; reload: () => void } {
   const [loaded, setLoaded] = useState<Loaded<T>>({ path: '' })
+  const [version, setVersion] = useState(0)
   useEffect(() => {
     let current = true
     api<T>(path).then(
@@ -20,6 +24,7 @@ export function useApi<T>(path: string): { data?: T; error?: ApiError } {
     return () => {
       current = false
     }
-  }, [path])
-  return loaded.path === path ? loaded : {}
+  }, [path, version])
+  const reload = useCallback(() => setVersion((v) => v + 1), [])
+  return loaded.path === path ? { ...loaded, reload } : { reload }
 }
