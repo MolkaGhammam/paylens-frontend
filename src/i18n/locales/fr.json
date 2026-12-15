@@ -351,5 +351,12 @@
     "cnss": "N° employeur CNSS",
     "taxId": "Identifiant fiscal (matricule fiscal)",
     "language": "Langue par défaut des nouveaux utilisateurs"
+  },
+  "errors": {
+    "UNKNOWN": "Une erreur est survenue. Réessayez.",
+    "EMPLOYEE_NUMBER_TAKEN": "Ce matricule est déjà utilisé.",
+    "PERIOD_LOCKED": "Cette date tombe dans un mois approuvé. Choisissez une date plus tardive.",
+    "VALIDATION_FAILED": "Certaines informations manquent ou ne sont pas valides.",
+    "GROSS_INVALID": "Utilisez uniquement des chiffres, avec 3 décimales au plus, comme 2700.500."
   }
 }

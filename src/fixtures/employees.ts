@@ -71,14 +71,6 @@ export const EMPLOYEES: Employee[] = [
   },
 ]
 
-export type ReadinessCode = 'READY' | 'FAMILY_MISSING' | 'STARTS_LATER'
-
-export function readiness(employee: Employee, period = '2026-12'): ReadinessCode {
-  if (employee.hireDate.slice(0, 7) > period) return 'STARTS_LATER'
-  if (employee.familySituation === null || employee.children === null) return 'FAMILY_MISSING'
-  return 'READY'
-}
-
 export function employeeByNumber(number: string): Employee | undefined {
   return EMPLOYEES.find((employee) => employee.number === number)
 }

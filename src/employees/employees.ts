@@ -1,0 +1,47 @@
+import { api } from '../api'
+import { TODAY } from '../fixtures/storyline'
+import { useApi } from '../useApi'
+
+export type FamilySituation = 'SINGLE' | 'HEAD_OF_HOUSEHOLD'
+
+export interface Employee {
+  number: string
+  fullName: string
+  hireDate: string
+  endDate: string | null
+  /** Null means HR has not entered it yet, which blocks the run. */
+  familySituation: FamilySituation | null
+  children: number | null
+  salary: { gross: string; since: string; previousGross: string | null } | null
+}
+
+export interface EmployeeDetails {
+  fullName: string
+  hireDate: string
+  familySituation: FamilySituation | null
+  children: number | null
+}
+
+export type ReadinessCode = 'READY' | 'FAMILY_MISSING' | 'STARTS_LATER'
+
+type Readable = Pick<Employee, 'hireDate' | 'familySituation' | 'children'>
+
+export function readiness(employee: Readable, period = TODAY.slice(0, 7)): ReadinessCode {
+  if (employee.hireDate.slice(0, 7) > period) return 'STARTS_LATER'
+  if (employee.familySituation === null || employee.children === null) return 'FAMILY_MISSING'
+  return 'READY'
+}
+
+export const useEmployees = () => useApi<Employee[]>('/api/employees')
+
+export const useEmployee = (number: string) =>
+  useApi<Employee>(`/api/employees/${encodeURIComponent(number)}`)
+
+export const createEmployee = (details: EmployeeDetails & { number: string; monthlyGross: string }) =>
+  api<Employee>('/api/employees', { body: details })
+
+export const updateEmployee = (number: string, details: EmployeeDetails) =>
+  api<Employee>(`/api/employees/${encodeURIComponent(number)}`, { method: 'PUT', body: details })
+
+export const changeSalary = (number: string, monthlyGross: string) =>
+  api<Employee>(`/api/employees/${encodeURIComponent(number)}/salaries`, { body: { monthlyGross } })

@@ -344,5 +344,12 @@
     "cnss": "CNSS employer no.",
     "taxId": "Tax ID (matricule fiscal)",
     "language": "Default language for new users"
+  },
+  "errors": {
+    "UNKNOWN": "Something went wrong. Try again.",
+    "EMPLOYEE_NUMBER_TAKEN": "This employee number is already used.",
+    "PERIOD_LOCKED": "This date falls in an approved month. Choose a later date.",
+    "VALIDATION_FAILED": "Some details are missing or not valid.",
+    "GROSS_INVALID": "Use numbers only, with up to 3 decimals, like 2700.500."
   }
 }

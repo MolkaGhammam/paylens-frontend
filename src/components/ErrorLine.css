@@ -1,0 +1,8 @@
+.error-line {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--attention-border);
+  border-radius: 8px;
+  background: var(--attention-bg);
+  color: var(--attention-fg);
+}

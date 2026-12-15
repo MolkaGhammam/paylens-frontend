@@ -1,5 +1,6 @@
 import { estimateEmployerCost, estimateNet, toDecimal, toMillimes } from '../estimate/estimateNet'
-import { EMPLOYEES, employeeByNumber, readiness, type Employee } from './employees'
+import { readiness } from '../employees/employees'
+import { EMPLOYEES, employeeByNumber, type Employee } from './employees'
 
 /** The salary in force on the first day of the period, or null when the person is not paid yet. */
 function grossOn(employee: Employee, period: string): string | null {
