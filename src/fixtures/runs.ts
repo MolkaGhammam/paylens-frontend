@@ -1,25 +1,9 @@
 import { difference, periodTotals } from './totals'
 
 const totals = {
-  '2026-09': periodTotals('2026-09'),
-  '2026-10': periodTotals('2026-10'),
   '2026-11': periodTotals('2026-11'),
   '2026-12': periodTotals('2026-12'),
 }
-
-export interface RunRow {
-  period: string
-  status: 'DRAFT' | 'APPROVED'
-  approvedOn?: string
-  totalNet?: string
-}
-
-export const RUNS: RunRow[] = [
-  { period: '2026-12', status: 'DRAFT' },
-  { period: '2026-11', status: 'APPROVED', approvedOn: '2026-11-27', totalNet: totals['2026-11'].totalNet },
-  { period: '2026-10', status: 'APPROVED', approvedOn: '2026-10-28', totalNet: totals['2026-10'].totalNet },
-  { period: '2026-09', status: 'APPROVED', approvedOn: '2026-09-29', totalNet: totals['2026-09'].totalNet },
-]
 
 export const DECEMBER_RUN = {
   period: '2026-12',
