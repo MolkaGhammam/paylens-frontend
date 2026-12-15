@@ -5,7 +5,7 @@ import { Button } from '../components/Button'
 import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
 import { StatusPill } from '../components/StatusPill'
-import { formatDayMonth, periodLabel } from '../i18n/dates'
+import { formatDayMonth, localTime, periodLabel } from '../i18n/dates'
 import { useRuns, type RunRow } from '../runs/runs'
 import './PayrollRunsPage.css'
 
@@ -51,7 +51,7 @@ function RunLink({ run }: { run: RunRow }) {
         </StatusPill>
       ) : (
         <StatusPill tone="ready">
-          {t('runs.approved', { date: formatDayMonth(t, (run.approvedAt ?? '').slice(0, 10)) })}
+          {t('runs.approved', { date: formatDayMonth(t, localTime(run.approvedAt ?? '')) })}
         </StatusPill>
       )}
       <span className="runs__net numeric-end">
