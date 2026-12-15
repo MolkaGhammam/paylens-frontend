@@ -18,15 +18,18 @@ const DECEMBER_TOTALS: RunTotals = {
 }
 
 /** December 2026 as GET /api/runs/2026-12 returns it, before or after HR fixes Sarra. */
-export function decemberRun(sarraFixed = false, calculated = false): Run {
+export function decemberRun(sarraFixed = false, calculated = false, approved = false): Run {
   return {
     period: '2026-12',
-    status: calculated ? 'CALCULATED' : 'DRAFT',
+    status: approved ? 'APPROVED' : calculated ? 'CALCULATED' : 'DRAFT',
     ruleVersion: '2026.1',
     readyCount: sarraFixed ? 6 : 5,
     total: 6,
     employees: people(sarraFixed),
     totals: calculated ? DECEMBER_TOTALS : null,
+    approval: approved
+      ? { fullName: 'Leila Trabelsi', fullNameAr: 'ليلى الطرابلسي', at: '2026-12-30T14:20:00Z' }
+      : null,
   }
 }
 
@@ -50,18 +53,24 @@ export const RUN_ROWS: RunRow[] = [
 
 /**
  * The first read shows Sarra blocked; every later read ("Check again") shows her fixed. Calculate
- * answers with notReady when given, as the API does while someone blocks the run.
+ * answers with notReady when given, as the API does while someone blocks the run. With approved,
+ * December is already approved when the page opens.
  */
-export function stubRuns({ notReady = false } = {}) {
-  let reads = 0
-  let calculated = false
+export function stubRuns({ notReady = false, approved = false } = {}) {
+  let reads = approved ? 1 : 0
+  let calculated = approved
   return stubApi({
     'GET /api/runs': { body: RUN_ROWS },
-    'GET /api/runs/2026-12': () => ({ body: decemberRun(reads++ > 0, calculated) }),
+    'GET /api/runs/2026-12': () => ({ body: decemberRun(reads++ > 0, calculated, approved) }),
     'POST /api/runs/2026-12/calculate': () => {
       if (notReady) return { status: 409, body: { code: 'RUN_NOT_READY' } }
       calculated = true
       return { body: decemberRun(true, true) }
+    },
+    'POST /api/runs/2026-12/approve': () => {
+      if (!calculated) return { status: 409, body: { code: 'RUN_NOT_CALCULATED' } }
+      approved = true
+      return { body: decemberRun(true, true, true) }
     },
     'GET /api/runs/2026-10': { status: 404, body: { code: 'RUN_NOT_FOUND' } },
   })

@@ -29,6 +29,14 @@ export interface Run {
   employees: RunPerson[]
   /** Null until the run is calculated. */
   totals: RunTotals | null
+  /** Null until the run is approved. */
+  approval: RunApproval | null
+}
+
+export interface RunApproval {
+  fullName: string
+  fullNameAr: string
+  at: string
 }
 
 export interface RunTotals {
@@ -44,3 +52,6 @@ export const useRun = (period: string) => useApi<Run>(`/api/runs/${encodeURIComp
 
 export const calculateRun = (period: string) =>
   api<Run>(`/api/runs/${encodeURIComponent(period)}/calculate`, { method: 'POST' })
+
+export const approveRun = (period: string) =>
+  api<Run>(`/api/runs/${encodeURIComponent(period)}/approve`, { method: 'POST' })

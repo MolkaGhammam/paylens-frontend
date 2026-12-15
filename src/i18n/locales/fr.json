@@ -263,7 +263,6 @@
     "back": "Retour",
     "calculate": "Calculer",
     "approve": "Approuver et verrouiller",
-    "replay": "Rejouer",
     "seeHistory": "Voir l'historique",
     "totalNet": "Total net à payer",
     "comparedWith": "Par rapport à {{month}}",
@@ -361,6 +360,8 @@
     "PERIOD_LOCKED": "Cette date tombe dans un mois approuvé. Choisissez une date plus tardive.",
     "VALIDATION_FAILED": "Certaines informations manquent ou ne sont pas valides.",
     "GROSS_INVALID": "Utilisez uniquement des chiffres, avec 3 décimales au plus, comme 2700.500.",
-    "RUN_NOT_READY": "Un employé n'est pas encore prêt. Vérifiez à nouveau d'abord."
+    "RUN_NOT_READY": "Un employé n'est pas encore prêt. Vérifiez à nouveau d'abord.",
+    "RUN_NOT_CALCULATED": "Calculez la paie avant de l'approuver.",
+    "RUN_APPROVED": "Cette paie est déjà approuvée. Elle ne peut plus changer."
   }
 }

@@ -258,7 +258,6 @@
     "back": "Back",
     "calculate": "Calculate",
     "approve": "Approve and lock",
-    "replay": "Replay",
     "seeHistory": "See history",
     "totalNet": "Total net pay",
     "comparedWith": "Compared with {{month}}",
@@ -354,6 +353,8 @@
     "PERIOD_LOCKED": "This date falls in an approved month. Choose a later date.",
     "VALIDATION_FAILED": "Some details are missing or not valid.",
     "GROSS_INVALID": "Use numbers only, with up to 3 decimals, like 2700.500.",
-    "RUN_NOT_READY": "Someone is not ready yet. Check again first."
+    "RUN_NOT_READY": "Someone is not ready yet. Check again first.",
+    "RUN_NOT_CALCULATED": "Calculate the run before approving it.",
+    "RUN_APPROVED": "This run is already approved. It can no longer change."
   }
 }
