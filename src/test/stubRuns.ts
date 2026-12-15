@@ -1,4 +1,4 @@
-import type { Run, RunPerson, RunRow } from '../runs/runs'
+import type { Run, RunPerson, RunRow, RunTotals } from '../runs/runs'
 import { stubApi } from './stubApi'
 import { API_EMPLOYEES } from './stubEmployees'
 
@@ -10,15 +10,23 @@ const people = (sarraFixed: boolean): RunPerson[] =>
     status: e.familySituation || sarraFixed ? 'READY' : 'FAMILY_SITUATION_MISSING',
   }))
 
+const DECEMBER_TOTALS: RunTotals = {
+  headcount: 6,
+  gross: '15900.000',
+  net: '11419.432',
+  employerCost: '18614.130',
+}
+
 /** December 2026 as GET /api/runs/2026-12 returns it, before or after HR fixes Sarra. */
-export function decemberRun(sarraFixed = false): Run {
+export function decemberRun(sarraFixed = false, calculated = false): Run {
   return {
     period: '2026-12',
-    status: 'DRAFT',
+    status: calculated ? 'CALCULATED' : 'DRAFT',
     ruleVersion: '2026.1',
     readyCount: sarraFixed ? 6 : 5,
     total: 6,
     employees: people(sarraFixed),
+    totals: calculated ? DECEMBER_TOTALS : null,
   }
 }
 
@@ -40,12 +48,21 @@ export const RUN_ROWS: RunRow[] = [
   },
 ]
 
-/** The first read shows Sarra blocked; every later read ("Check again") shows her fixed. */
-export function stubRuns() {
+/**
+ * The first read shows Sarra blocked; every later read ("Check again") shows her fixed. Calculate
+ * answers with notReady when given, as the API does while someone blocks the run.
+ */
+export function stubRuns({ notReady = false } = {}) {
   let reads = 0
+  let calculated = false
   return stubApi({
     'GET /api/runs': { body: RUN_ROWS },
-    'GET /api/runs/2026-12': () => ({ body: decemberRun(reads++ > 0) }),
+    'GET /api/runs/2026-12': () => ({ body: decemberRun(reads++ > 0, calculated) }),
+    'POST /api/runs/2026-12/calculate': () => {
+      if (notReady) return { status: 409, body: { code: 'RUN_NOT_READY' } }
+      calculated = true
+      return { body: decemberRun(true, true) }
+    },
     'GET /api/runs/2026-10': { status: 404, body: { code: 'RUN_NOT_FOUND' } },
   })
 }
