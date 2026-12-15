@@ -11,7 +11,8 @@ import { DECEMBER_RUN } from '../fixtures/runs'
 import { NOW } from '../fixtures/storyline'
 import { capitalize, formatFullDate, monthName, parsePeriod, periodLabel } from '../i18n/dates'
 import { CheckStep } from '../runs/CheckStep'
-import { useRun } from '../runs/runs'
+import { calculateRun, useRun } from '../runs/runs'
+import { ApiError } from '../api'
 import { useSession } from '../session/SessionContext'
 import { NotFoundPage } from './NotFoundPage'
 import './RunPage.css'
@@ -23,7 +24,8 @@ export function RunPage() {
   const { period = '' } = useParams()
   const { person } = useSession()
   const [step, setStep] = useState<Step>(1)
-  const [calculated, setCalculated] = useState(false)
+  const [calculating, setCalculating] = useState(false)
+  const [calculateError, setCalculateError] = useState<string>()
   const { data: live, error, reload } = useRun(period)
 
   const parts = parsePeriod(period)
@@ -31,6 +33,20 @@ export function RunPage() {
 
   const run = DECEMBER_RUN
   const previous = parsePeriod(run.previousPeriod)
+  const totals = live?.totals ?? null
+
+  async function calculate() {
+    setCalculating(true)
+    setCalculateError(undefined)
+    try {
+      await calculateRun(period)
+      reload()
+    } catch (e) {
+      setCalculateError(e instanceof ApiError ? e.code : 'UNKNOWN')
+    } finally {
+      setCalculating(false)
+    }
+  }
 
   function door() {
     if (step === 1) {
@@ -41,10 +57,10 @@ export function RunPage() {
       }
     }
     if (step === 2) {
-      return calculated
+      return totals
         ? {
             top: t('run.door.totalNet'),
-            big: <MoneyAmount amount={run.totalNet} />,
+            big: <MoneyAmount amount={totals.net} />,
             sub: t('run.door.currency'),
           }
         : { top: t('run.door.notCalculated'), big: t('run.door.draft'), sub: t('run.door.yet') }
@@ -52,18 +68,13 @@ export function RunPage() {
     if (step === 3) {
       return {
         top: t('run.door.totalNet'),
-        big: <MoneyAmount amount={run.totalNet} />,
+        big: totals ? <MoneyAmount amount={totals.net} /> : '',
         sub: t('run.door.readyToApprove'),
       }
     }
     return { top: periodLabel(t, period), big: t('run.door.approved'), sub: t('run.door.locked') }
   }
   const doorText = door()
-
-  function reset() {
-    setStep(1)
-    setCalculated(false)
-  }
 
   return (
     <AppShell>
@@ -96,19 +107,22 @@ export function RunPage() {
         {step === 2 && (
           <>
             <div className="card run__panel">
-              {!calculated ? (
+              {!totals ? (
                 <>
                   <p className="run__prompt">
                     {t('run.calculatePrompt', { count: live?.total ?? 0, version: live?.ruleVersion ?? '' })}
                   </p>
-                  <Button onClick={() => setCalculated(true)}>{t('run.calculate')}</Button>
+                  <Button onClick={calculate} disabled={calculating}>
+                    {t('run.calculate')}
+                  </Button>
+                  {calculateError && <ErrorLine code={calculateError} />}
                 </>
               ) : (
                 <div className="run__summary">
                   <div className="run__summary-row">
                     <span>{t('run.totalNet')}</span>
                     <b>
-                      <MoneyAmount amount={run.totalNet} />
+                      <MoneyAmount amount={totals.net} />
                     </b>
                   </div>
                   <div className="run__summary-row">
@@ -135,7 +149,7 @@ export function RunPage() {
                   <div className="run__summary-row">
                     <span>{t('run.employerCost')}</span>
                     <span>
-                      <MoneyAmount amount={run.employerCost} />
+                      <MoneyAmount amount={totals.employerCost} />
                     </span>
                   </div>
                 </div>
@@ -145,7 +159,7 @@ export function RunPage() {
               <Button variant="secondary" onClick={() => setStep(1)}>
                 {t('run.back')}
               </Button>
-              {calculated && <Button onClick={() => setStep(3)}>{t('run.nextApprove')}</Button>}
+              {totals && <Button onClick={() => setStep(3)}>{t('run.nextApprove')}</Button>}
             </div>
           </>
         )}
@@ -153,7 +167,7 @@ export function RunPage() {
         {step === 3 && (
           <>
             <div className="card run__panel">
-              <p className="run__prompt">{t('run.approvePrompt', { count: run.employeeCount })}</p>
+              <p className="run__prompt">{t('run.approvePrompt', { count: totals?.headcount ?? 0 })}</p>
             </div>
             <div className="run__actions">
               <Button variant="secondary" onClick={() => setStep(2)}>
@@ -175,11 +189,11 @@ export function RunPage() {
                 })}
               </p>
               <p className="run__readable">
-                {t('run.readable', { name: 'Amira', count: run.employeeCount - 1 })}
+                {t('run.readable', { name: 'Amira', count: (totals?.headcount ?? 1) - 1 })}
               </p>
             </div>
             <div className="run__actions">
-              <Button variant="secondary" onClick={reset}>
+              <Button variant="secondary" onClick={() => setStep(1)}>
                 {t('run.replay')}
               </Button>
               <Button to={`/payroll/runs/${period}/history`}>{t('run.seeHistory')}</Button>

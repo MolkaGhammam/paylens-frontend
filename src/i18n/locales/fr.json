@@ -235,7 +235,8 @@
     "approved": "Approuvée le {{date}}",
     "draftNet": "—",
     "note": "Total du net à payer en TND. Janvier 2027 s'ouvre une fois décembre approuvé.",
-    "draft": "Brouillon"
+    "draft": "Brouillon",
+    "calculated": "Calculé"
   },
   "run": {
     "toFix_one": "<strong>{{count}} employé à corriger.</strong> Les RH sont prévenues.",
@@ -359,6 +360,7 @@
     "EMPLOYEE_NUMBER_TAKEN": "Ce matricule est déjà utilisé.",
     "PERIOD_LOCKED": "Cette date tombe dans un mois approuvé. Choisissez une date plus tardive.",
     "VALIDATION_FAILED": "Certaines informations manquent ou ne sont pas valides.",
-    "GROSS_INVALID": "Utilisez uniquement des chiffres, avec 3 décimales au plus, comme 2700.500."
+    "GROSS_INVALID": "Utilisez uniquement des chiffres, avec 3 décimales au plus, comme 2700.500.",
+    "RUN_NOT_READY": "Un employé n'est pas encore prêt. Vérifiez à nouveau d'abord."
   }
 }

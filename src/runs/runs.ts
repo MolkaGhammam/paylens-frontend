@@ -1,3 +1,4 @@
+import { api } from '../api'
 import { useApi } from '../useApi'
 
 export type RunStatus = 'DRAFT' | 'CALCULATED' | 'APPROVED'
@@ -26,8 +27,20 @@ export interface Run {
   readyCount: number
   total: number
   employees: RunPerson[]
+  /** Null until the run is calculated. */
+  totals: RunTotals | null
+}
+
+export interface RunTotals {
+  headcount: number
+  gross: string
+  net: string
+  employerCost: string
 }
 
 export const useRuns = () => useApi<RunRow[]>('/api/runs')
 
 export const useRun = (period: string) => useApi<Run>(`/api/runs/${encodeURIComponent(period)}`)
+
+export const calculateRun = (period: string) =>
+  api<Run>(`/api/runs/${encodeURIComponent(period)}/calculate`, { method: 'POST' })

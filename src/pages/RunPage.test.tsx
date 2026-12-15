@@ -57,7 +57,7 @@ describe('Payroll run wizard: the whole flow', () => {
     expect(screen.getByText('Calculate pay for 6 employees with rules 2026.1.')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Next: approve' })).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
-    expect(door()).toHaveTextContent('Total net pay11,419.432TND')
+    await waitFor(() => expect(door()).toHaveTextContent('Total net pay11,419.432TND'))
     const summary = screen
       .getByText('Total net pay', { selector: 'span' })
       .closest('.run__summary') as HTMLElement
@@ -65,6 +65,27 @@ describe('Payroll run wizard: the whole flow', () => {
     expect(summary).toHaveTextContent('Compared with November+104.279')
     expect(summary).toHaveTextContent("Sarra Mejri's raise, 1,700.000 to 1,850.000")
     expect(summary).toHaveTextContent('Employer cost18,614.130')
+  })
+
+  it('asks the API to calculate, once', async () => {
+    const fetchMock = stubRuns()
+    renderApp('/payroll/runs/2026-12', 'leila')
+    await screen.findByText('Sarra Mejri')
+    await checkAndGoToCalculate()
+    await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
+    await screen.findByRole('button', { name: 'Next: approve' })
+    const posts = fetchMock.mock.calls.filter(([, init]) => init?.method === 'POST')
+    expect(posts.map(([path]) => path)).toEqual(['/api/runs/2026-12/calculate'])
+  })
+
+  it('says when the API refuses because someone is not ready', async () => {
+    stubRuns({ notReady: true })
+    renderApp('/payroll/runs/2026-12', 'leila')
+    await screen.findByText('Sarra Mejri')
+    await checkAndGoToCalculate()
+    await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
+    expect(await screen.findByText('Someone is not ready yet. Check again first.')).toBeInTheDocument()
+    expect(door()).toHaveTextContent('Not calculatedDraftyet')
   })
 
   it('goes back from Calculate to Check', async () => {
@@ -78,7 +99,7 @@ describe('Payroll run wizard: the whole flow', () => {
     await renderDecember()
     await checkAndGoToCalculate()
     await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Next: approve' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Next: approve' }))
     expect(door()).toHaveTextContent('Total net pay11,419.432ready to approve')
     expect(screen.getByText(/Approving locks the 6 December payslips/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Approve and lock' }))
@@ -97,7 +118,7 @@ describe('Payroll run wizard: the whole flow', () => {
     await renderDecember()
     await checkAndGoToCalculate()
     await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Next: approve' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Next: approve' }))
     await userEvent.click(screen.getByRole('button', { name: 'Approve and lock' }))
     await userEvent.click(screen.getByRole('button', { name: 'Replay' }))
     expect(door()).toHaveTextContent('Employees6 of 6ready')

@@ -55,4 +55,15 @@ describe('Payroll runs screen', () => {
     const december = await screen.findByRole('link', { name: /December 2026/ })
     expect(december).toHaveTextContent('Draft—')
   })
+
+  it('shows a calculated run with its total net pay', async () => {
+    stubApi({
+      'GET /api/runs': {
+        body: [{ ...RUN_ROWS[0], status: 'CALCULATED', toFix: 0, totalNet: '11419.432' }],
+      },
+    })
+    renderApp('/payroll/runs', 'leila')
+    const december = await screen.findByRole('link', { name: /December 2026/ })
+    expect(december).toHaveTextContent('Calculated11,419.432')
+  })
 })
