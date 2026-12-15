@@ -1,9 +1,11 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { DetailSection } from '../components/DetailSection'
+import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
-import { employeeByNumber, readiness } from '../fixtures/employees'
+import { readiness, useEmployee, type Employee } from '../employees/employees'
 import { formatFullDate } from '../i18n/dates'
 import { NotFoundPage } from './NotFoundPage'
 import './HrEmployeePage.css'
@@ -11,27 +13,8 @@ import './HrEmployeePage.css'
 export function HrEmployeePage() {
   const { t } = useTranslation()
   const { id = '' } = useParams()
-  const employee = employeeByNumber(id)
-  if (!employee) return <NotFoundPage />
-
-  const [first, ...rest] = employee.fullName.split(' ')
-  const familyMissing = readiness(employee) === 'FAMILY_MISSING'
-  const edit = { to: '/hr/employees/new', label: t('employee.edit') }
-  const missing = t('employee.missing')
-  const amountSince = (amount: string, since?: string) => (
-    <>
-      {since ? (
-        <>
-          <MoneyAmount amount={amount} /> {t('currency')}{' '}
-          {t('employee.since', { date: formatFullDate(t, since) })}
-        </>
-      ) : (
-        <>
-          <MoneyAmount amount={amount} /> {t('currency')}
-        </>
-      )}
-    </>
-  )
+  const { data: employee, error } = useEmployee(id)
+  if (error?.status === 404) return <NotFoundPage />
 
   return (
     <AppShell>
@@ -39,49 +22,71 @@ export function HrEmployeePage() {
         <div className="crumb">
           <Link to="/hr/employees">{t('employee.crumb')}</Link>
         </div>
-        <h1 className="page-title employee__name">
-          {first} <strong>{rest.join(' ')}</strong>
-        </h1>
-        <div className="card">
-          <DetailSection
-            number={1}
-            title={t('employee.person')}
-            edit={edit}
-            rows={[
-              [t('employee.employeeNo'), employee.number],
-              [t('employee.hireDate'), formatFullDate(t, employee.hireDate, true)],
-            ]}
-          />
-          <DetailSection
-            number={2}
-            title={t('employee.family')}
-            edit={edit}
-            attention={familyMissing}
-            rows={[
-              [
-                t('employee.situation'),
-                employee.familySituation ? t(`employee.situations.${employee.familySituation}`) : missing,
-              ],
-              [t('employee.children'), employee.children === null ? missing : employee.children],
-            ]}
-          />
-          <DetailSection
-            number={3}
-            title={t('employee.salary')}
-            edit={edit}
-            rows={[
-              [t('employee.monthlyGross'), amountSince(employee.salary.gross, employee.salary.since)],
-              ...(employee.salary.previousGross
-                ? ([[t('employee.before'), amountSince(employee.salary.previousGross)]] as [
-                    string,
-                    React.ReactNode,
-                  ][])
-                : []),
-            ]}
-          />
-        </div>
-        {familyMissing && <p className="employee__warning">{t('employee.waiting')}</p>}
+        {error && <ErrorLine code={error.code} />}
+        {employee && <EmployeeDetails employee={employee} />}
       </div>
     </AppShell>
+  )
+}
+
+export function EmployeeName({ fullName, className }: { fullName: string; className: string }) {
+  const [first, ...rest] = fullName.split(' ')
+  return (
+    <h1 className={`page-title ${className}`}>
+      {first} <strong>{rest.join(' ')}</strong>
+    </h1>
+  )
+}
+
+function EmployeeDetails({ employee }: { employee: Employee }) {
+  const { t } = useTranslation()
+  const familyMissing = readiness(employee) === 'FAMILY_MISSING'
+  const edit = (step: number) => ({
+    to: `/hr/employees/${employee.number}/edit?step=${step}`,
+    label: t('employee.edit'),
+  })
+  const missing = t('employee.missing')
+  const amount = (gross: string, since?: string): ReactNode => (
+    <>
+      <MoneyAmount amount={gross} /> {t('currency')}
+      {since && ` ${t('employee.since', { date: formatFullDate(t, since) })}`}
+    </>
+  )
+  const salaryRows: [string, ReactNode][] = employee.salary
+    ? [[t('employee.monthlyGross'), amount(employee.salary.gross, employee.salary.since)]]
+    : []
+  if (employee.salary?.previousGross)
+    salaryRows.push([t('employee.before'), amount(employee.salary.previousGross)])
+
+  return (
+    <>
+      <EmployeeName fullName={employee.fullName} className="employee__name" />
+      <div className="card">
+        <DetailSection
+          number={1}
+          title={t('employee.person')}
+          edit={edit(1)}
+          rows={[
+            [t('employee.employeeNo'), employee.number],
+            [t('employee.hireDate'), formatFullDate(t, employee.hireDate, true)],
+          ]}
+        />
+        <DetailSection
+          number={2}
+          title={t('employee.family')}
+          edit={edit(2)}
+          attention={familyMissing}
+          rows={[
+            [
+              t('employee.situation'),
+              employee.familySituation ? t(`employee.situations.${employee.familySituation}`) : missing,
+            ],
+            [t('employee.children'), employee.children ?? missing],
+          ]}
+        />
+        <DetailSection number={3} title={t('employee.salary')} edit={edit(3)} rows={salaryRows} />
+      </div>
+      {familyMissing && <p className="employee__warning">{t('employee.waiting')}</p>}
+    </>
   )
 }

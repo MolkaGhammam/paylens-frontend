@@ -1,10 +1,15 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
+import { stubApi } from '../test/stubApi'
+import { stubEmployees } from '../test/stubEmployees'
+
+beforeEach(() => stubEmployees())
 
 describe('HR employees screen', () => {
-  it('counts the employees and lists each with number, status and gross', () => {
+  it('counts the employees and lists each with number, status and gross', async () => {
     renderApp('/hr/employees', 'karim')
+    expect(await screen.findByRole('heading', { name: '7 employees' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('7 employees')
     const sarra = screen.getByRole('link', { name: /0031/ })
     expect(sarra).toHaveTextContent('0031')
@@ -16,7 +21,7 @@ describe('HR employees screen', () => {
 
   it('warns about the one person blocking December and links to the fix', async () => {
     renderApp('/hr/employees', 'karim')
-    const alert = screen.getByRole('link', { name: /1 to fix before December payroll/ })
+    const alert = await screen.findByRole('link', { name: /1 to fix before December payroll/ })
     expect(alert).toHaveTextContent('Sarra Mejri has no family situation.')
     await userEvent.click(alert)
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Sarra Mejri')
@@ -35,6 +40,7 @@ describe('HR employees screen', () => {
 
   it('reads in French and Arabic', async () => {
     renderApp('/hr/employees', 'karim')
+    await screen.findByRole('heading', { name: '7 employees' })
     await userEvent.click(screen.getByRole('button', { name: 'Français' }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('7 employés')
     expect(screen.getByRole('link', { name: /0031/ })).toHaveTextContent('Situation familiale manquante')
@@ -45,9 +51,9 @@ describe('HR employees screen', () => {
 })
 
 describe('HR employee screen, Sarra Mejri', () => {
-  it('shows the three sections and that the family situation is missing', () => {
+  it('shows the three sections and that the family situation is missing', async () => {
     renderApp('/hr/employees/0031', 'karim')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Sarra Mejri')
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Sarra Mejri')
     const card = screen.getByText('Person').closest('.card') as HTMLElement
     expect(card).toHaveTextContent('0031')
     expect(card).toHaveTextContent('15 June 2025')
@@ -57,21 +63,32 @@ describe('HR employee screen, Sarra Mejri', () => {
     expect(screen.getByText(/December payroll is waiting for it/)).toBeInTheDocument()
   })
 
-  it('has a way back to the list and an Edit link for each section', () => {
+  it('has a way back to the list and an Edit link for each section', async () => {
     renderApp('/hr/employees/0031', 'karim')
+    const edits = await screen.findAllByRole('link', { name: 'Edit' })
     expect(screen.getAllByRole('link', { name: 'Employees' }).length).toBeGreaterThan(0)
-    expect(screen.getAllByRole('link', { name: 'Edit' })).toHaveLength(3)
+    expect(edits.map((link) => link.getAttribute('href'))).toEqual([
+      '/hr/employees/0031/edit?step=1',
+      '/hr/employees/0031/edit?step=2',
+      '/hr/employees/0031/edit?step=3',
+    ])
   })
 
-  it('shows a complete employee without the warning', () => {
+  it('shows a complete employee without the warning', async () => {
     renderApp('/hr/employees/0042', 'karim')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Amira Ben Salah')
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Amira Ben Salah')
     expect(screen.getByText('Single')).toBeInTheDocument()
     expect(screen.queryByText(/is waiting for it/)).not.toBeInTheDocument()
   })
 
-  it('shows not found for an unknown employee', () => {
+  it('shows not found for an unknown employee', async () => {
     renderApp('/hr/employees/9999', 'karim')
-    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+  })
+
+  it('says it in one line when the list cannot load', async () => {
+    stubApi({ 'GET /api/employees': { status: 500, body: {} } })
+    renderApp('/hr/employees', 'karim')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Try again.')
   })
 })
