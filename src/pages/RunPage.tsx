@@ -6,12 +6,12 @@ import { Button } from '../components/Button'
 import { Door } from '../components/Door'
 import { MoneyAmount } from '../components/MoneyAmount'
 import { Steps } from '../components/Steps'
-import { StatusPill } from '../components/StatusPill'
-import { readiness } from '../employees/employees'
-import { EMPLOYEES } from '../fixtures/employees'
+import { ErrorLine } from '../components/ErrorLine'
 import { DECEMBER_RUN } from '../fixtures/runs'
 import { NOW } from '../fixtures/storyline'
 import { capitalize, formatFullDate, monthName, parsePeriod, periodLabel } from '../i18n/dates'
+import { CheckStep } from '../runs/CheckStep'
+import { useRun } from '../runs/runs'
 import { useSession } from '../session/SessionContext'
 import { NotFoundPage } from './NotFoundPage'
 import './RunPage.css'
@@ -23,15 +23,12 @@ export function RunPage() {
   const { period = '' } = useParams()
   const { person } = useSession()
   const [step, setStep] = useState<Step>(1)
-  const [fixed, setFixed] = useState(false)
   const [calculated, setCalculated] = useState(false)
+  const { data: live, error, reload } = useRun(period)
 
   const parts = parsePeriod(period)
-  if (period !== DECEMBER_RUN.period || !parts) return <NotFoundPage />
+  if (!parts || error?.status === 404) return <NotFoundPage />
 
-  const people = EMPLOYEES.filter((employee) => readiness(employee, period) !== 'STARTS_LATER')
-  const blocked = people.filter((employee) => readiness(employee, period) === 'FAMILY_MISSING' && !fixed)
-  const readyCount = people.length - blocked.length
   const run = DECEMBER_RUN
   const previous = parsePeriod(run.previousPeriod)
 
@@ -39,7 +36,7 @@ export function RunPage() {
     if (step === 1) {
       return {
         top: t('run.door.employees'),
-        big: t('run.door.ofTotal', { ready: readyCount, total: people.length }),
+        big: live ? t('run.door.ofTotal', { ready: live.readyCount, total: live.total }) : '',
         sub: t('run.door.ready'),
       }
     }
@@ -65,7 +62,6 @@ export function RunPage() {
 
   function reset() {
     setStep(1)
-    setFixed(false)
     setCalculated(false)
   }
 
@@ -94,41 +90,8 @@ export function RunPage() {
           ]}
         />
 
-        {step === 1 && (
-          <>
-            {blocked.length > 0 && (
-              <div className="run__alert">
-                <span>
-                  <Trans i18nKey="run.toFix" count={blocked.length} components={{ strong: <strong /> }} />
-                </span>
-                <Button variant="secondary" attention onClick={() => setFixed(true)}>
-                  {t('run.checkAgain')}
-                </Button>
-              </div>
-            )}
-            <div className="card">
-              {people.map((employee) => {
-                const status = fixed ? 'READY' : readiness(employee, period)
-                return (
-                  <div key={employee.number} className="run__person">
-                    <span className="run__person-name">{employee.fullName}</span>
-                    <span className="run__person-gross">
-                      <MoneyAmount amount={employee.salary.gross} />
-                    </span>
-                    <StatusPill tone={status === 'READY' ? 'ready' : 'attention'}>
-                      {t(`run.status.${status}`)}
-                    </StatusPill>
-                  </div>
-                )
-              })}
-            </div>
-            <div className="run__actions run__actions--end">
-              <Button disabled={blocked.length > 0} onClick={() => setStep(2)}>
-                {t('run.next')}
-              </Button>
-            </div>
-          </>
-        )}
+        {error && <ErrorLine code={error.code} />}
+        {step === 1 && live && <CheckStep run={live} onCheckAgain={reload} onNext={() => setStep(2)} />}
 
         {step === 2 && (
           <>
@@ -136,7 +99,7 @@ export function RunPage() {
               {!calculated ? (
                 <>
                   <p className="run__prompt">
-                    {t('run.calculatePrompt', { count: run.employeeCount, version: '2026.1' })}
+                    {t('run.calculatePrompt', { count: live?.total ?? 0, version: live?.ruleVersion ?? '' })}
                   </p>
                   <Button onClick={() => setCalculated(true)}>{t('run.calculate')}</Button>
                 </>
