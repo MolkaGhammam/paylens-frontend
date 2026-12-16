@@ -164,6 +164,38 @@
       "FULL_MONTH": "Mois complet"
     }
   },
+  "explain": {
+    "show": "Voir le calcul",
+    "hide": "Masquer le calcul",
+    "version": "Règles {{version}}, en vigueur depuis le {{date}}",
+    "percent": "<rate/> %",
+    "rule": {
+      "BASE_SALARY": "Salaire de base",
+      "CNSS_EMPLOYEE": "Cotisation salariale CNSS",
+      "IRPP": "Impôt sur le revenu (IRPP)",
+      "CSS": "Contribution sociale de solidarité (CSS)"
+    },
+    "input": {
+      "MONTHLY_SALARY": "Salaire mensuel",
+      "BASE": "Salaire brut",
+      "RATE": "Taux",
+      "ANNUAL_AFTER_CNSS": "Revenu annuel après CNSS",
+      "PROFESSIONAL_EXPENSES": "Frais professionnels",
+      "FAMILY_DEDUCTION": "Déduction pour charges de famille",
+      "ANNUAL_TAXABLE": "Revenu annuel imposable",
+      "THRESHOLD": "Non due jusqu'à",
+      "ANNUAL_TAX": "Impôt annuel",
+      "THIS_MONTH": "Ce mois-ci"
+    },
+    "bracket": "De <from/> à <to/> au taux de <rate/> %",
+    "bracketTop": "Au-delà de <from/> au taux de <rate/> %",
+    "formula": {
+      "BASE_SALARY": "Votre salaire mensuel pour un mois complet de travail.",
+      "CNSS_EMPLOYEE": "Salaire brut × taux, arrondi au millime.",
+      "IRPP": "Le revenu annuel après CNSS, moins les frais professionnels et la déduction pour charges de famille, donne le revenu annuel imposable. Chaque tranche est imposée à son taux. L'impôt du mois est l'impôt annuel ÷ 12, arrondi au millime.",
+      "CSS": "Revenu annuel imposable × taux ÷ 12, arrondi au millime, si le revenu annuel imposable dépasse le seuil."
+    }
+  },
   "hr": {
     "count": "{{count}} <strong>employés</strong>",
     "add": "Ajouter un employé",

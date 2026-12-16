@@ -161,7 +161,13 @@ export function PayslipPage() {
                     </button>
                     {selected === index && (
                       <div className="phone__why">
-                        <WhyList items={s.why} label={t('payslip.details')} />
+                        <WhyList
+                          items={s.why}
+                          label={t('payslip.details')}
+                          explain={s.explain}
+                          version={payslip.ruleVersion}
+                          validFrom={payslip.ruleValidFrom}
+                        />
                       </div>
                     )}
                   </div>
@@ -226,7 +232,14 @@ export function PayslipPage() {
                 </Arch>
               ))}
             </div>
-            <WhyList items={step.why} label={t('payslip.details')} />
+            <WhyList
+              key={step.code}
+              items={step.why}
+              label={t('payslip.details')}
+              explain={step.explain}
+              version={payslip.ruleVersion}
+              validFrom={payslip.ruleValidFrom}
+            />
             <RuleLine payslip={payslip} />
           </>
         ) : (

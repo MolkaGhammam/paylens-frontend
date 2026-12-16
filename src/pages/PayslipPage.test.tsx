@@ -57,6 +57,38 @@ describe('Payslip screen, November', () => {
     )
   })
 
+  it('shows how income tax was calculated, from what was stored', async () => {
+    renderApp('/me/payslips/2026-11', 'amira')
+    const why = await screen.findByRole('region', { name: 'Why these amounts' })
+    expect(within(why).queryByText(/valid from/)).not.toBeInTheDocument()
+    await userEvent.click(within(why).getByRole('button', { name: 'Show the calculation' }))
+    expect(why).toHaveTextContent('Rules 2026.1, valid from 1 January 2026')
+    const irpp = within(why).getByRole('region', { name: 'Income tax (IRPP)' })
+    expect(irpp).toHaveTextContent('Yearly income after CNSS32,515.200')
+    expect(irpp).toHaveTextContent('Professional expenses−2,000.000')
+    expect(irpp).toHaveTextContent('Family deduction0.000')
+    expect(irpp).toHaveTextContent('Yearly taxable income30,515.200')
+    expect(irpp).toHaveTextContent('From 30,000.000 to 40,000.000 at 33%170.016')
+    expect(irpp).toHaveTextContent('Yearly tax6,420.016')
+    expect(irpp).toHaveTextContent('This month535.001')
+    expect(irpp).toHaveTextContent(/yearly tax ÷ 12, rounded to the millime/)
+    const css = within(why).getByRole('region', { name: 'Social solidarity contribution (CSS)' })
+    expect(css).toHaveTextContent('Not due up to5,000.000')
+    expect(css).toHaveTextContent('Rate0.5%')
+    expect(css).toHaveTextContent('This month12.715')
+  })
+
+  it('explains social security with its stored rate, in French', async () => {
+    renderApp('/me/payslips/2026-11', 'amira')
+    await userEvent.click(await screen.findByRole('button', { name: /Social security/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Français' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Voir le calcul' }))
+    const cnss = screen.getByRole('region', { name: 'Cotisation salariale CNSS' })
+    expect(cnss).toHaveTextContent('Taux9,68 %')
+    expect(cnss).toHaveTextContent('Salaire brut × taux, arrondi au millime.')
+    expect(screen.getByText(/Règles 2026.1, en vigueur depuis le/)).toBeInTheDocument()
+  })
+
   it('switches month with the toggle', async () => {
     renderApp('/me/payslips/2026-11', 'amira')
     const toggle = await screen.findByRole('group', { name: 'Month' })
@@ -95,6 +127,10 @@ describe('Payslip screen, other cases', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('نوفمبر 2026')
     expect(screen.getByText('2.161,884')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /الأجر الخام/ })).toHaveTextContent('salaire brut')
+    await userEvent.click(screen.getByRole('button', { name: 'عرض طريقة الحساب' }))
+    expect(screen.getByRole('region', { name: 'الضريبة على الدخل (IRPP)' })).toHaveTextContent(
+      'الدخل السنوي الخاضع للضريبة30.515,200',
+    )
   })
 
   it('uses the phone layout at 390px: steps are rows that open on tap', async () => {

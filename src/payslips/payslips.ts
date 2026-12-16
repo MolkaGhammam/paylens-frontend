@@ -28,6 +28,7 @@ export interface Payslip {
   taxes: string | null
   paidOn: string | null
   ruleVersion: string | null
+  ruleValidFrom: string | null
   calculatedAt: string | null
   lines: PayslipLine[] | null
 }
@@ -42,11 +43,47 @@ export interface WhyItem {
   valueCode?: 'FULL_MONTH'
 }
 
+export interface Bracket {
+  from: string
+  /** Missing for the top bracket. */
+  to?: string
+  rate: string
+  tax: string
+}
+
+export interface ExplainRow {
+  code:
+    | 'MONTHLY_SALARY'
+    | 'BASE'
+    | 'RATE'
+    | 'ANNUAL_AFTER_CNSS'
+    | 'PROFESSIONAL_EXPENSES'
+    | 'FAMILY_DEDUCTION'
+    | 'ANNUAL_TAXABLE'
+    | 'THRESHOLD'
+    | 'ANNUAL_TAX'
+    | 'THIS_MONTH'
+  amount?: string
+  /** A fraction, as stored ("0.096800"). */
+  rate?: string
+  deduction?: boolean
+}
+
+/** One rule as it was applied: its stored inputs, ready to show next to the formula in words. */
+export interface Explanation {
+  rule: 'BASE_SALARY' | 'CNSS_EMPLOYEE' | 'IRPP' | 'CSS'
+  rows: ExplainRow[]
+  /** IRPP only: the yearly scale, then the rows that follow from it. */
+  brackets?: Bracket[]
+  after?: ExplainRow[]
+}
+
 export interface PayslipStep {
   code: 'GROSS' | 'CNSS_EMPLOYEE' | 'TAXES'
   kind: 'EARNING' | 'DEDUCTION'
   amount: string
   why: WhyItem[]
+  explain: Explanation[]
 }
 
 export const useMyPayslips = () => useApi<PayslipRow[]>('/api/me/payslips')
@@ -66,6 +103,7 @@ export function stepsOf(payslip: Payslip): PayslipStep[] {
   const irpp = line('IRPP')
   const css = line('CSS')
   if (!base || !cnss || !irpp || !css || !payslip.taxes) return []
+  const input = (l: PayslipLine, key: string) => String(l.inputs[key])
   return [
     {
       code: 'GROSS',
@@ -75,6 +113,7 @@ export function stepsOf(payslip: Payslip): PayslipStep[] {
         { code: 'MONTHLY_SALARY', amount: base.amount },
         { code: 'DAYS_WORKED', valueCode: 'FULL_MONTH' },
       ],
+      explain: [{ rule: 'BASE_SALARY', rows: [{ code: 'MONTHLY_SALARY', amount: base.amount }] }],
     },
     {
       code: 'CNSS_EMPLOYEE',
@@ -89,6 +128,16 @@ export function stepsOf(payslip: Payslip): PayslipStep[] {
         },
         { code: 'CNSS_COVERS' },
       ],
+      explain: [
+        {
+          rule: 'CNSS_EMPLOYEE',
+          rows: [
+            { code: 'BASE', amount: input(cnss, 'base') },
+            { code: 'RATE', rate: input(cnss, 'rate') },
+            { code: 'THIS_MONTH', amount: cnss.amount },
+          ],
+        },
+      ],
     },
     {
       code: 'TAXES',
@@ -97,7 +146,32 @@ export function stepsOf(payslip: Payslip): PayslipStep[] {
       why: [
         { code: 'IRPP', amount: irpp.amount },
         { code: 'CSS', amount: css.amount },
-        { code: 'ANNUAL_TAXABLE', amount: String(irpp.inputs.annualTaxable) },
+        { code: 'ANNUAL_TAXABLE', amount: input(irpp, 'annualTaxable') },
+      ],
+      explain: [
+        {
+          rule: 'IRPP',
+          rows: [
+            { code: 'ANNUAL_AFTER_CNSS', amount: input(irpp, 'annualAfterCnss') },
+            { code: 'PROFESSIONAL_EXPENSES', amount: input(irpp, 'professionalExpenses'), deduction: true },
+            { code: 'FAMILY_DEDUCTION', amount: input(irpp, 'familyDeduction'), deduction: true },
+            { code: 'ANNUAL_TAXABLE', amount: input(irpp, 'annualTaxable') },
+          ],
+          brackets: irpp.inputs.brackets as Bracket[],
+          after: [
+            { code: 'ANNUAL_TAX', amount: input(irpp, 'annualTax') },
+            { code: 'THIS_MONTH', amount: irpp.amount },
+          ],
+        },
+        {
+          rule: 'CSS',
+          rows: [
+            { code: 'ANNUAL_TAXABLE', amount: input(css, 'annualTaxable') },
+            { code: 'THRESHOLD', amount: input(css, 'threshold') },
+            { code: 'RATE', rate: input(css, 'rate') },
+            { code: 'THIS_MONTH', amount: css.amount },
+          ],
+        },
       ],
     },
   ]
