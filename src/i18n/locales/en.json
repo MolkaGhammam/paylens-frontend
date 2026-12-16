@@ -277,8 +277,8 @@
     "calculatePrompt_other": "Calculate pay for {{count}} employees with rules {{version}}.",
     "approvePrompt_one": "Approving locks the December payslip. The employee sees it right away. Nothing in December can change after this.",
     "approvePrompt_other": "Approving locks the {{count}} December payslips. Employees see them right away. Nothing in December can change after this.",
-    "readable_one": "{{name}} and {{count}} other can now read their December payslip.",
-    "readable_other": "{{name}} and {{count}} others can now read their December payslip.",
+    "readable_one": "{{name}} and {{count}} other can now read their {{month}} payslip.",
+    "readable_other": "{{name}} and {{count}} others can now read their {{month}} payslip.",
     "crumb": "Payroll runs",
     "steps": {
       "check": "Check",

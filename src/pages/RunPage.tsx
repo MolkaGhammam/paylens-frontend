@@ -47,6 +47,11 @@ export function RunPage() {
   const previous = comparison ? parsePeriod(comparison.previousPeriod) : null
   const totals = live?.totals ?? null
   const approval = live?.approval ?? null
+  // The sentence names one person, the first in alphabetical order, and counts the others.
+  const firstName = live?.employees
+    .map((e) => e.fullName)
+    .sort((a, b) => a.localeCompare(b))[0]
+    ?.split(' ')[0]
   // An approved run is final: it always opens on the last step.
   const shown: Step = live?.status === 'APPROVED' ? 4 : step
 
@@ -209,7 +214,12 @@ export function RunPage() {
                   })}
               </p>
               <p className="run__readable">
-                {t('run.readable', { name: 'Amira', count: (totals?.headcount ?? 1) - 1 })}
+                {firstName &&
+                  t('run.readable', {
+                    name: firstName,
+                    count: (totals?.headcount ?? 1) - 1,
+                    month: monthName(t, parts.month),
+                  })}
               </p>
             </div>
             <div className="run__actions run__actions--end">

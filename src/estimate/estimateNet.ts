@@ -48,11 +48,6 @@ export function estimateNet({ gross, headOfHousehold, children }: EstimateInput)
   return toDecimal(g - cnss - irpp - css)
 }
 
-export function estimateEmployerCost(gross: string): string {
-  const g = toMillimes(gross)
-  return toDecimal(g + Math.round((g * 1707) / 10_000))
-}
-
 export type GrossError = 'REQUIRED' | 'FORMAT' | 'POSITIVE'
 
 export function validateGross(text: string): { value: string | null; error: GrossError | null } {
