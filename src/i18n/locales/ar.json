@@ -322,7 +322,8 @@
     "OPENED": "فُتحت",
     "APPROVED": "اعتُمدت",
     "BACK_TO_DRAFT": "عودة إلى المسودة: أجر {{name}} من <from/> إلى <to/>",
-    "list": "التغييرات"
+    "list": "التغييرات",
+    "BACK_TO_DRAFT_DETAILS": "عودة إلى المسودة: تغيّرت بيانات {{name}}"
   },
   "myDetails": {
     "title": "<strong>معطياتي</strong>",

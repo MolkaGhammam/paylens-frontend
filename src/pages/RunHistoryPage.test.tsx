@@ -1,15 +1,21 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
+import { stubHistory } from '../test/stubRuns'
 
 describe('Run history screen, November', () => {
-  it('lists every change newest first, with who and when', () => {
+  beforeEach(() => {
+    stubHistory()
+  })
+
+  it('lists every change newest first, with who and when, in Tunis time', async () => {
     renderApp('/payroll/runs/2026-11/history', 'leila')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('November history')
     expect(
       screen.getByText('Every change, who made it and when. Nothing here can be edited.'),
     ).toBeInTheDocument()
-    const items = within(screen.getByRole('list', { name: 'Changes' })).getAllByRole('listitem')
+    const list = screen.getByRole('list', { name: 'Changes' })
+    const items = await within(list).findAllByRole('listitem')
     expect(items).toHaveLength(5)
     expect(items[0]).toHaveTextContent('ApprovedLeila Trabelsi27 Nov, 10:20')
     expect(items[1]).toHaveTextContent('Calculated again, 6 employeesLeila Trabelsi26 Nov, 11:30')
@@ -40,16 +46,27 @@ describe('Run history screen, November', () => {
     renderApp('/payroll/runs/2026-11/history', 'leila')
     await userEvent.click(screen.getByRole('button', { name: 'العربية' }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('سجل نوفمبر')
-    expect(screen.getByText('27 نوفمبر، 10:20')).toBeInTheDocument()
+    expect(await screen.findByText('27 نوفمبر، 10:20')).toBeInTheDocument()
+    expect(screen.getByText('كريم حداد')).toBeInTheDocument()
   })
 
-  it('has a history for the other months and not found for unknown ones', () => {
+  it('has a history for the other months', async () => {
     renderApp('/payroll/runs/2026-10/history', 'leila')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('October history')
+    const list = screen.getByRole('list', { name: 'Changes' })
+    const items = await within(list).findAllByRole('listitem')
+    expect(items).toHaveLength(3)
+    expect(items[2]).toHaveTextContent('OpenedLeila Trabelsi21 Oct, 09:00')
   })
 
-  it('is not found for a month with no run', () => {
+  it('names the employee when a change other than salary sent the run back to draft', async () => {
+    renderApp('/payroll/runs/2026-12/history', 'leila')
+    expect(await screen.findByText("Back to draft: Sarra Mejri's details changed")).toBeInTheDocument()
+    expect(screen.getByText('Calculated again, 6 employees')).toBeInTheDocument()
+  })
+
+  it('is not found for a month with no run', async () => {
     renderApp('/payroll/runs/2025-01/history', 'leila')
-    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
   })
 })

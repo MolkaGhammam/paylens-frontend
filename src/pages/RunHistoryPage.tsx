@@ -2,36 +2,39 @@ import { Trans, useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { Arch } from '../components/Arch'
+import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
-import { HISTORY, type HistoryEvent } from '../fixtures/runs'
-import { capitalize, formatDayMonthTime, monthName, parsePeriod } from '../i18n/dates'
+import { capitalize, formatDayMonthTime, localTime, monthName, parsePeriod } from '../i18n/dates'
+import { useRunEvents, type RunEvent } from '../runs/runs'
 import { NotFoundPage } from './NotFoundPage'
 import './RunHistoryPage.css'
 
-function EventText({ event }: { event: HistoryEvent }) {
+function EventText({ event }: { event: RunEvent }) {
   const { t } = useTranslation()
-  if (event.code === 'BACK_TO_DRAFT' && event.change) {
+  const change = event.change
+  if (change?.from && change.to) {
     return (
       <Trans
         i18nKey="history.BACK_TO_DRAFT"
-        values={{ name: event.change.employeeName }}
+        values={{ name: change.employeeName }}
         components={{
-          from: <MoneyAmount amount={event.change.from} />,
-          to: <MoneyAmount amount={event.change.to} />,
+          from: <MoneyAmount amount={change.from} />,
+          to: <MoneyAmount amount={change.to} />,
         }}
       />
     )
   }
-  if (event.employees !== undefined) return <>{t(`history.${event.code}`, { count: event.employees })}</>
+  if (change) return <>{t('history.BACK_TO_DRAFT_DETAILS', { name: change.employeeName })}</>
+  if (event.employees !== null) return <>{t(`history.${event.code}`, { count: event.employees })}</>
   return <>{t(`history.${event.code}`)}</>
 }
 
 export function RunHistoryPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { period = '' } = useParams()
   const parts = parsePeriod(period)
-  const events = HISTORY[period]
-  if (!parts || !events) return <NotFoundPage />
+  const { data: events = [], error } = useRunEvents(period)
+  if (!parts || error?.status === 404) return <NotFoundPage />
 
   return (
     <AppShell>
@@ -47,9 +50,10 @@ export function RunHistoryPage() {
           />
         </h1>
         <p className="lede history__intro">{t('history.intro')}</p>
+        {error && <ErrorLine code={error.code} />}
         <ol className="history" aria-label={t('history.list')}>
           {events.map((event, index) => (
-            <li key={event.at} className="history__item">
+            <li key={`${event.at}-${event.code}`} className="history__item">
               <Arch
                 shape="mini"
                 className={index === 0 ? 'history__marker history__marker--latest' : 'history__marker'}
@@ -59,9 +63,11 @@ export function RunHistoryPage() {
                   <div className={index === 0 ? 'history__what history__what--latest' : 'history__what'}>
                     <EventText event={event} />
                   </div>
-                  <div className="history__who">{event.by}</div>
+                  <div className="history__who">
+                    {i18n.language === 'ar' ? event.fullNameAr : event.fullName}
+                  </div>
                 </div>
-                <span className="history__when">{formatDayMonthTime(t, event.at)}</span>
+                <span className="history__when">{formatDayMonthTime(t, localTime(event.at))}</span>
               </div>
             </li>
           ))}

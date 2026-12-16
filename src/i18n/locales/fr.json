@@ -301,7 +301,8 @@
     "OPENED": "Ouverte",
     "APPROVED": "Approuvée",
     "BACK_TO_DRAFT": "Retour en brouillon : salaire de {{name}} de <from/> à <to/>",
-    "list": "Changements"
+    "list": "Changements",
+    "BACK_TO_DRAFT_DETAILS": "Retour en brouillon : fiche de {{name}} modifiée"
   },
   "myDetails": {
     "title": "Mes <strong>informations</strong>",
