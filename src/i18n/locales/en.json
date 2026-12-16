@@ -294,7 +294,8 @@
     "OPENED": "Opened",
     "APPROVED": "Approved",
     "BACK_TO_DRAFT": "Back to draft: {{name}} salary <from/> to <to/>",
-    "list": "Changes"
+    "list": "Changes",
+    "BACK_TO_DRAFT_DETAILS": "Back to draft: {{name}}'s details changed"
   },
   "myDetails": {
     "title": "My <strong>details</strong>",

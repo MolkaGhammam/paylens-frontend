@@ -1,4 +1,4 @@
-import type { Run, RunPerson, RunRow, RunTotals } from '../runs/runs'
+import type { Run, RunEvent, RunPerson, RunRow, RunTotals } from '../runs/runs'
 import { stubApi } from './stubApi'
 import { API_EMPLOYEES } from './stubEmployees'
 
@@ -73,5 +73,51 @@ export function stubRuns({ notReady = false, approved = false } = {}) {
       return { body: decemberRun(true, true, true) }
     },
     'GET /api/runs/2026-10': { status: 404, body: { code: 'RUN_NOT_FOUND' } },
+  })
+}
+
+const leila = { fullName: 'Leila Trabelsi', fullNameAr: 'ليلى الطرابلسي' }
+const karim = { fullName: 'Karim Haddad', fullNameAr: 'كريم حداد' }
+const plain = { employees: null, change: null }
+
+/** The seeded story, as GET /api/runs/{period}/events returns it (UTC instants, newest first). */
+export const EVENTS: Record<string, RunEvent[]> = {
+  '2026-11': [
+    { ...leila, ...plain, code: 'APPROVED', at: '2026-11-27T09:20:00Z' },
+    { ...leila, ...plain, code: 'CALCULATED_AGAIN', at: '2026-11-26T10:30:00Z', employees: 6 },
+    {
+      ...karim,
+      ...plain,
+      code: 'BACK_TO_DRAFT',
+      at: '2026-11-26T09:45:00Z',
+      change: { employeeName: 'Amira Ben Salah', from: '2800.000', to: '3000.000' },
+    },
+    { ...leila, ...plain, code: 'CALCULATED', at: '2026-11-25T15:02:00Z', employees: 6 },
+    { ...leila, ...plain, code: 'OPENED', at: '2026-11-24T08:10:00Z' },
+  ],
+  '2026-10': [
+    { ...leila, ...plain, code: 'APPROVED', at: '2026-10-28T09:00:00Z' },
+    { ...leila, ...plain, code: 'CALCULATED', at: '2026-10-27T14:05:00Z', employees: 6 },
+    { ...leila, ...plain, code: 'OPENED', at: '2026-10-21T08:00:00Z' },
+  ],
+  '2026-12': [
+    { ...leila, ...plain, code: 'CALCULATED_AGAIN', at: '2026-12-30T14:00:00Z', employees: 6 },
+    {
+      ...karim,
+      ...plain,
+      code: 'BACK_TO_DRAFT',
+      at: '2026-12-30T13:00:00Z',
+      change: { employeeName: 'Sarra Mejri', from: null, to: null },
+    },
+  ],
+}
+
+export function stubHistory() {
+  return stubApi({
+    'GET /api/runs': { body: RUN_ROWS },
+    ...Object.fromEntries(
+      Object.entries(EVENTS).map(([period, body]) => [`GET /api/runs/${period}/events`, { body }]),
+    ),
+    'GET /api/runs/2025-01/events': { status: 404, body: { code: 'RUN_NOT_FOUND' } },
   })
 }
