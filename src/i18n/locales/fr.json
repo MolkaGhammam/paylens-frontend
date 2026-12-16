@@ -281,9 +281,9 @@
     "approvePrompt_one": "L'approbation verrouille le bulletin de décembre. L'employé le voit tout de suite. Rien ne peut plus changer en décembre.",
     "approvePrompt_many": "L'approbation verrouille les {{count}} bulletins de décembre. Les employés les voient tout de suite. Rien ne peut plus changer en décembre.",
     "approvePrompt_other": "L'approbation verrouille les {{count}} bulletins de décembre. Les employés les voient tout de suite. Rien ne peut plus changer en décembre.",
-    "readable_one": "{{name}} et {{count}} autre peuvent maintenant lire leur bulletin de décembre.",
-    "readable_many": "{{name}} et {{count}} autres peuvent maintenant lire leur bulletin de décembre.",
-    "readable_other": "{{name}} et {{count}} autres peuvent maintenant lire leur bulletin de décembre.",
+    "readable_one": "{{name}} et {{count}} autre peuvent maintenant lire leur bulletin de {{month}}.",
+    "readable_many": "{{name}} et {{count}} autres peuvent maintenant lire leur bulletin de {{month}}.",
+    "readable_other": "{{name}} et {{count}} autres peuvent maintenant lire leur bulletin de {{month}}.",
     "crumb": "Paies",
     "steps": {
       "check": "Vérifier",
