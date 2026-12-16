@@ -103,7 +103,7 @@ describe('Payroll run wizard: the whole flow', () => {
     expect(door()).toHaveTextContent('Total net pay11,419.432ready to approve')
     expect(screen.getByText(/Approving locks the 6 December payslips/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Approve and lock' }))
-    expect(door()).toHaveTextContent('December 2026Approvedlocked')
+    await waitFor(() => expect(door()).toHaveTextContent('December 2026Approvedlocked'))
     expect(door().closest('.door')).toHaveClass('door--admin')
     expect(screen.getByText('Approved by Leila Trabelsi, 30 Dec 2026 at 15:20.')).toBeInTheDocument()
     expect(screen.getByText('Amira and 5 others can now read their December payslip.')).toBeInTheDocument()
@@ -114,14 +114,28 @@ describe('Payroll run wizard: the whole flow', () => {
     for (const item of screen.getAllByRole('listitem')) expect(item).not.toHaveAttribute('aria-current')
   })
 
-  it('Replay starts again from Check', async () => {
-    await renderDecember()
+  it('opens an approved run on its last step, with who approved it and no way back', async () => {
+    stubRuns({ approved: true })
+    renderApp('/payroll/runs/2026-12', 'leila')
+    expect(await screen.findByText('Approved by Leila Trabelsi, 30 Dec 2026 at 15:20.')).toBeInTheDocument()
+    expect(door()).toHaveTextContent('December 2026Approvedlocked')
+    expect(screen.queryByRole('button', { name: 'Replay' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'العربية' }))
+    expect(screen.getByText(/^اعتمدها ليلى الطرابلسي،/)).toBeInTheDocument()
+  })
+
+  it('asks the API to approve, after calculating', async () => {
+    const fetchMock = stubRuns()
+    renderApp('/payroll/runs/2026-12', 'leila')
+    await screen.findByText('Sarra Mejri')
     await checkAndGoToCalculate()
     await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
     await userEvent.click(await screen.findByRole('button', { name: 'Next: approve' }))
     await userEvent.click(screen.getByRole('button', { name: 'Approve and lock' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Replay' }))
-    expect(door()).toHaveTextContent('Employees6 of 6ready')
+    await screen.findByText(/Approved by/)
+    const posts = fetchMock.mock.calls.filter(([, init]) => init?.method === 'POST').map(([path]) => path)
+    expect(posts).toEqual(['/api/runs/2026-12/calculate', '/api/runs/2026-12/approve'])
   })
 
   it('works in French and Arabic', async () => {

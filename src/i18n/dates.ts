@@ -57,3 +57,21 @@ export function formatDayLongMonth(t: TFunction, iso: string): string {
   const p = partsOf(iso)
   return t('date.dayMonth', { day: p.day, month: t(`month.long.${p.month}`) })
 }
+
+/** The company works in Tunisia: an instant from the API is shown in Tunis time, as YYYY-MM-DDTHH:MM. */
+export function localTime(instant: string): string {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Tunis',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    })
+      .formatToParts(new Date(instant))
+      .map((part) => [part.type, part.value]),
+  )
+  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`
+}

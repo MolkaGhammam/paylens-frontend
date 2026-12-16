@@ -8,24 +8,21 @@ import { MoneyAmount } from '../components/MoneyAmount'
 import { Steps } from '../components/Steps'
 import { ErrorLine } from '../components/ErrorLine'
 import { DECEMBER_RUN } from '../fixtures/runs'
-import { NOW } from '../fixtures/storyline'
-import { capitalize, formatFullDate, monthName, parsePeriod, periodLabel } from '../i18n/dates'
+import { capitalize, formatFullDate, localTime, monthName, parsePeriod, periodLabel } from '../i18n/dates'
 import { CheckStep } from '../runs/CheckStep'
-import { calculateRun, useRun } from '../runs/runs'
+import { approveRun, calculateRun, useRun } from '../runs/runs'
 import { ApiError } from '../api'
-import { useSession } from '../session/SessionContext'
 import { NotFoundPage } from './NotFoundPage'
 import './RunPage.css'
 
 type Step = 1 | 2 | 3 | 4
 
 export function RunPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { period = '' } = useParams()
-  const { person } = useSession()
   const [step, setStep] = useState<Step>(1)
-  const [calculating, setCalculating] = useState(false)
-  const [calculateError, setCalculateError] = useState<string>()
+  const [busy, setBusy] = useState(false)
+  const [actionError, setActionError] = useState<string>()
   const { data: live, error, reload } = useRun(period)
 
   const parts = parsePeriod(period)
@@ -34,29 +31,38 @@ export function RunPage() {
   const run = DECEMBER_RUN
   const previous = parsePeriod(run.previousPeriod)
   const totals = live?.totals ?? null
+  const approval = live?.approval ?? null
+  // An approved run is final: it always opens on the last step.
+  const shown: Step = live?.status === 'APPROVED' ? 4 : step
 
-  async function calculate() {
-    setCalculating(true)
-    setCalculateError(undefined)
+  function go(next: Step) {
+    setActionError(undefined)
+    setStep(next)
+  }
+
+  /** Sends calculate or approve, then reads the run again so every number comes from the API. */
+  async function act(send: (period: string) => Promise<unknown>) {
+    setBusy(true)
+    setActionError(undefined)
     try {
-      await calculateRun(period)
+      await send(period)
       reload()
     } catch (e) {
-      setCalculateError(e instanceof ApiError ? e.code : 'UNKNOWN')
+      setActionError(e instanceof ApiError ? e.code : 'UNKNOWN')
     } finally {
-      setCalculating(false)
+      setBusy(false)
     }
   }
 
   function door() {
-    if (step === 1) {
+    if (shown === 1) {
       return {
         top: t('run.door.employees'),
         big: live ? t('run.door.ofTotal', { ready: live.readyCount, total: live.total }) : '',
         sub: t('run.door.ready'),
       }
     }
-    if (step === 2) {
+    if (shown === 2) {
       return totals
         ? {
             top: t('run.door.totalNet'),
@@ -65,7 +71,7 @@ export function RunPage() {
           }
         : { top: t('run.door.notCalculated'), big: t('run.door.draft'), sub: t('run.door.yet') }
     }
-    if (step === 3) {
+    if (shown === 3) {
       return {
         top: t('run.door.totalNet'),
         big: totals ? <MoneyAmount amount={totals.net} /> : '',
@@ -78,7 +84,7 @@ export function RunPage() {
 
   return (
     <AppShell>
-      <Door width={300} height={420} textTop={140} tone={step === 4 ? 'admin' : 'blue'}>
+      <Door width={300} height={420} textTop={140} tone={shown === 4 ? 'admin' : 'blue'}>
         <div className="door__top" data-testid="door-top">
           {doorText.top}
         </div>
@@ -93,7 +99,7 @@ export function RunPage() {
           {capitalize(monthName(t, parts.month))} <strong>{parts.year}</strong>
         </h1>
         <Steps
-          current={step}
+          current={shown}
           steps={[
             { key: 'check', label: t('run.steps.check') },
             { key: 'calculate', label: t('run.steps.calculate') },
@@ -102,9 +108,9 @@ export function RunPage() {
         />
 
         {error && <ErrorLine code={error.code} />}
-        {step === 1 && live && <CheckStep run={live} onCheckAgain={reload} onNext={() => setStep(2)} />}
+        {shown === 1 && live && <CheckStep run={live} onCheckAgain={reload} onNext={() => go(2)} />}
 
-        {step === 2 && (
+        {shown === 2 && (
           <>
             <div className="card run__panel">
               {!totals ? (
@@ -112,10 +118,10 @@ export function RunPage() {
                   <p className="run__prompt">
                     {t('run.calculatePrompt', { count: live?.total ?? 0, version: live?.ruleVersion ?? '' })}
                   </p>
-                  <Button onClick={calculate} disabled={calculating}>
+                  <Button onClick={() => act(calculateRun)} disabled={busy}>
                     {t('run.calculate')}
                   </Button>
-                  {calculateError && <ErrorLine code={calculateError} />}
+                  {actionError && <ErrorLine code={actionError} />}
                 </>
               ) : (
                 <div className="run__summary">
@@ -156,46 +162,47 @@ export function RunPage() {
               )}
             </div>
             <div className="run__actions">
-              <Button variant="secondary" onClick={() => setStep(1)}>
+              <Button variant="secondary" onClick={() => go(1)}>
                 {t('run.back')}
               </Button>
-              {totals && <Button onClick={() => setStep(3)}>{t('run.nextApprove')}</Button>}
+              {totals && <Button onClick={() => go(3)}>{t('run.nextApprove')}</Button>}
             </div>
           </>
         )}
 
-        {step === 3 && (
+        {shown === 3 && (
           <>
             <div className="card run__panel">
               <p className="run__prompt">{t('run.approvePrompt', { count: totals?.headcount ?? 0 })}</p>
+              {actionError && <ErrorLine code={actionError} />}
             </div>
             <div className="run__actions">
-              <Button variant="secondary" onClick={() => setStep(2)}>
+              <Button variant="secondary" onClick={() => go(2)}>
                 {t('run.back')}
               </Button>
-              <Button onClick={() => setStep(4)}>{t('run.approve')}</Button>
+              <Button onClick={() => act(approveRun)} disabled={busy}>
+                {t('run.approve')}
+              </Button>
             </div>
           </>
         )}
 
-        {step === 4 && (
+        {shown === 4 && (
           <>
             <div className="card run__panel">
               <p className="run__prompt run__prompt--tight">
-                {t('run.approvedBy', {
-                  name: person?.fullName ?? '',
-                  date: formatFullDate(t, NOW),
-                  time: NOW.split('T')[1].slice(0, 5),
-                })}
+                {approval &&
+                  t('run.approvedBy', {
+                    name: i18n.language === 'ar' ? approval.fullNameAr : approval.fullName,
+                    date: formatFullDate(t, localTime(approval.at)),
+                    time: localTime(approval.at).slice(11, 16),
+                  })}
               </p>
               <p className="run__readable">
                 {t('run.readable', { name: 'Amira', count: (totals?.headcount ?? 1) - 1 })}
               </p>
             </div>
-            <div className="run__actions">
-              <Button variant="secondary" onClick={() => setStep(1)}>
-                {t('run.replay')}
-              </Button>
+            <div className="run__actions run__actions--end">
               <Button to={`/payroll/runs/${period}/history`}>{t('run.seeHistory')}</Button>
             </div>
           </>
