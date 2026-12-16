@@ -7,7 +7,7 @@ import { EmployeeHomePage } from './pages/EmployeeHomePage'
 import { HelloPage } from './pages/HelloPage'
 import { HrEmployeePage } from './pages/HrEmployeePage'
 import { HrEmployeesPage } from './pages/HrEmployeesPage'
-import { MonthlyInputsPage } from './pages/MonthlyInputsPage'
+import { MonthlyInputsPage, OpenInputsPage } from './pages/MonthlyInputsPage'
 import { MyDetailsPage } from './pages/MyDetailsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PayrollRulesPage } from './pages/PayrollRulesPage'
@@ -77,6 +77,14 @@ export function AppRoutes() {
         element={
           <RequireRole role="HR">
             <EditEmployeePage />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/hr/inputs"
+        element={
+          <RequireRole role="HR">
+            <OpenInputsPage />
           </RequireRole>
         }
       />

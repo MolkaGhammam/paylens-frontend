@@ -19,7 +19,7 @@ const NAV: Record<Role, NavItem[]> = {
   ],
   HR: [
     { to: '/hr/employees', labelKey: 'nav.employees' },
-    { to: '/hr/inputs/2027-01', labelKey: 'nav.inputs' },
+    { to: '/hr/inputs', labelKey: 'nav.inputs' },
   ],
   PAYROLL: [
     { to: '/payroll/runs', labelKey: 'nav.runs' },

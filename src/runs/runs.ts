@@ -111,8 +111,11 @@ export interface RunEvent {
   fullNameAr: string
   at: string
   employees: number | null
-  /** Set when an employee change sent the run back to draft; from and to only for a salary. */
-  change: { employeeName: string; from: string | null; to: string | null } | null
+  /**
+   * Set when an employee or input change sent the run back to draft; from and to only for a
+   * salary, item only for an input.
+   */
+  change: { employeeName: string; from: string | null; to: string | null; item?: ItemCode | null } | null
 }
 
 export const useRunEvents = (period: string) =>

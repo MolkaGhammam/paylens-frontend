@@ -24,6 +24,10 @@ function EventText({ event }: { event: RunEvent }) {
       />
     )
   }
+  if (change?.item)
+    return (
+      <>{t('history.INPUTS_CHANGED', { name: change.employeeName, item: t(`inputs.item.${change.item}`) })}</>
+    )
   if (change) return <>{t('history.BACK_TO_DRAFT_DETAILS', { name: change.employeeName })}</>
   if (event.employees !== null) return <>{t(`history.${event.code}`, { count: event.employees })}</>
   return <>{t(`history.${event.code}`)}</>
