@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
+import { stubApi } from '../test/stubApi'
 import { stubHistory } from '../test/stubRuns'
 
 describe('Run history screen, November', () => {
@@ -63,6 +64,25 @@ describe('Run history screen, November', () => {
     renderApp('/payroll/runs/2026-12/history', 'leila')
     expect(await screen.findByText("Back to draft: Sarra Mejri's details changed")).toBeInTheDocument()
     expect(screen.getByText('Calculated again, 6 employees')).toBeInTheDocument()
+  })
+
+  it('names the input that sent the run back to draft', async () => {
+    stubApi({
+      'GET /api/runs/2027-01/events': {
+        body: [
+          {
+            code: 'INPUTS_CHANGED',
+            fullName: 'Karim Haddad',
+            fullNameAr: 'كريم حداد',
+            at: '2027-01-27T09:00:00Z',
+            employees: null,
+            change: { employeeName: 'Amira Ben Salah', from: null, to: null, item: 'BONUS' },
+          },
+        ],
+      },
+    })
+    renderApp('/payroll/runs/2027-01/history', 'leila')
+    expect(await screen.findByText('Back to draft: Bonus for Amira Ben Salah changed')).toBeInTheDocument()
   })
 
   it('is not found for a month with no run', async () => {

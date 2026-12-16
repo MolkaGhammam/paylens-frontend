@@ -1,3 +1,6 @@
+import { api } from '../api'
+import { useApi } from '../useApi'
+
 export type ItemCode = 'BONUS' | 'OVERTIME' | 'UNPAID_ABSENCE' | 'EXPENSE_REIMBURSEMENT' | 'SALARY_ADVANCE'
 
 export type ItemUnit = 'AMOUNT' | 'HOURS' | 'DAYS'
@@ -50,3 +53,23 @@ export function validateInput(
   }
   return { value, error: null }
 }
+
+export const usePayItems = () => useApi<PayItem[]>('/api/pay-items')
+
+export const useOpenPeriod = () => useApi<{ period: string }>('/api/periods/open')
+
+export const usePeriodInputs = (period: string) =>
+  useApi<PeriodInputs>(`/api/periods/${encodeURIComponent(period)}/inputs`)
+
+const inputPath = (period: string, number: string, item: ItemCode) =>
+  `/api/periods/${encodeURIComponent(period)}/inputs/${encodeURIComponent(number)}/${item}`
+
+/** Both answer with the whole period, so the screen redraws from the response. */
+export const saveInput = (period: string, number: string, input: PayInput) =>
+  api<PeriodInputs>(inputPath(period, number, input.itemCode), {
+    method: 'PUT',
+    body: { value: input.value },
+  })
+
+export const removeInput = (period: string, number: string, item: ItemCode) =>
+  api<PeriodInputs>(inputPath(period, number, item), { method: 'DELETE' })

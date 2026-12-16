@@ -10,6 +10,13 @@ export function parsePeriod(period: string): PeriodParts | null {
   return match ? { year: Number(match[1]), month: Number(match[2]) } : null
 }
 
+/** The month `months` away from period, as YYYY-MM. */
+export function shiftPeriod(period: string, months: number): string {
+  const { year, month } = parsePeriod(period)!
+  const index = year * 12 + month - 1 + months
+  return `${Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, '0')}`
+}
+
 export function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }

@@ -377,7 +377,8 @@
     "APPROVED": "Approved",
     "BACK_TO_DRAFT": "Back to draft: {{name}} salary <from/> to <to/>",
     "list": "Changes",
-    "BACK_TO_DRAFT_DETAILS": "Back to draft: {{name}}'s details changed"
+    "BACK_TO_DRAFT_DETAILS": "Back to draft: {{name}}'s details changed",
+    "INPUTS_CHANGED": "Back to draft: {{item}} for {{name}} changed"
   },
   "myDetails": {
     "title": "My <strong>details</strong>",
@@ -452,7 +453,11 @@
     "END_DATE_BEFORE_HIRE": "The leaving date is before the hire date.",
     "END_DATE_IN_LOCKED_PERIOD": "This date falls in an approved month. Choose a later date.",
     "SALARY_IN_LOCKED_PERIOD": "This salary would start in an approved month. Choose a later date.",
-    "SALARY_BEFORE_HIRE": "The salary cannot start before the hire date."
+    "SALARY_BEFORE_HIRE": "The salary cannot start before the hire date.",
+    "INPUT_PERIOD_LOCKED": "This month is approved and locked.",
+    "EMPLOYEE_NOT_ACTIVE": "This person is not employed that month.",
+    "INPUT_VALUE_INVALID": "This value is not valid for this item.",
+    "PAY_ITEM_NOT_FOUND": "This item does not exist."
   },
   "inputs": {
     "title": "Monthly inputs",

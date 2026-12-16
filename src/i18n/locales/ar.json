@@ -413,7 +413,8 @@
     "APPROVED": "اعتُمدت",
     "BACK_TO_DRAFT": "عودة إلى المسودة: أجر {{name}} من <from/> إلى <to/>",
     "list": "التغييرات",
-    "BACK_TO_DRAFT_DETAILS": "عودة إلى المسودة: تغيّرت بيانات {{name}}"
+    "BACK_TO_DRAFT_DETAILS": "عودة إلى المسودة: تغيّرت بيانات {{name}}",
+    "INPUTS_CHANGED": "رجوع إلى المسودة: تغيّر عنصر {{item}} لـ{{name}}"
   },
   "myDetails": {
     "title": "<strong>معطياتي</strong>",
@@ -496,7 +497,11 @@
     "END_DATE_BEFORE_HIRE": "تاريخ المغادرة قبل تاريخ الانتداب.",
     "END_DATE_IN_LOCKED_PERIOD": "هذا التاريخ في شهر مصادق عليه. اختر تاريخًا لاحقًا.",
     "SALARY_IN_LOCKED_PERIOD": "هذا الأجر سيبدأ في شهر مصادق عليه. اختر تاريخًا لاحقًا.",
-    "SALARY_BEFORE_HIRE": "لا يمكن أن يبدأ الأجر قبل تاريخ الانتداب."
+    "SALARY_BEFORE_HIRE": "لا يمكن أن يبدأ الأجر قبل تاريخ الانتداب.",
+    "INPUT_PERIOD_LOCKED": "هذا الشهر مصادق عليه ومقفل.",
+    "EMPLOYEE_NOT_ACTIVE": "هذا الشخص غير منتدب في ذلك الشهر.",
+    "INPUT_VALUE_INVALID": "هذه القيمة غير صالحة لهذا العنصر.",
+    "PAY_ITEM_NOT_FOUND": "هذا العنصر غير موجود."
   },
   "inputs": {
     "title": "العناصر المتغيرة",
