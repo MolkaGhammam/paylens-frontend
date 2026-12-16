@@ -226,7 +226,9 @@ export function RunPage() {
         {shown === 3 && (
           <>
             <div className="card run__panel">
-              <p className="run__prompt">{t('run.approvePrompt', { count: totals?.headcount ?? 0 })}</p>
+              <p className="run__prompt">
+                {t('run.approvePrompt', { count: totals?.headcount ?? 0, month: monthName(t, parts.month) })}
+              </p>
               {actionError && <ActionError error={actionError} />}
             </div>
             <div className="run__actions">

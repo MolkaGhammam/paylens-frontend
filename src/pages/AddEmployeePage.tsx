@@ -8,6 +8,7 @@ import { Steps } from '../components/Steps'
 import { createEmployee, type FamilySituation } from '../employees/employees'
 import { FamilyStep, PersonStep, SalaryStep } from '../employees/EmployeeSteps'
 import { useSalaryField } from '../employees/useSalaryField'
+import { periodLabel } from '../i18n/dates'
 import { formatMoney } from '../i18n/formatMoney'
 import { useLanguage } from '../i18n/useLanguage'
 import './AddEmployeePage.css'
@@ -112,6 +113,7 @@ export function AddEmployeePage() {
                 <div className="add__done-text">
                   <Trans
                     i18nKey="addEmployee.firstPayslip"
+                    values={{ month: periodLabel(t, person.startDate.slice(0, 7)) }}
                     components={{
                       amount: (
                         <span className="money">

@@ -96,6 +96,8 @@ export const useRuns = () => useApi<RunRow[]>('/api/runs')
 
 export const useRun = (period: string) => useApi<Run>(`/api/runs/${encodeURIComponent(period)}`)
 
+export const openRun = (period: string) => api<Run>('/api/runs', { body: { period } })
+
 export const calculateRun = (period: string) =>
   api<Run>(`/api/runs/${encodeURIComponent(period)}/calculate`, { method: 'POST' })
 

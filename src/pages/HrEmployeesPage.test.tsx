@@ -21,7 +21,7 @@ describe('HR employees screen', () => {
 
   it('warns about the one person blocking December and links to the fix', async () => {
     renderApp('/hr/employees', 'karim')
-    const alert = await screen.findByRole('link', { name: /1 to fix before December payroll/ })
+    const alert = await screen.findByRole('link', { name: /1 to fix before the next payroll/ })
     expect(alert).toHaveTextContent('Sarra Mejri has no family situation.')
     await userEvent.click(alert)
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Sarra Mejri')
@@ -60,7 +60,7 @@ describe('HR employee screen, Sarra Mejri', () => {
     expect(within(card).getAllByText('Missing')).toHaveLength(2)
     expect(card).toHaveTextContent('1,850.000 TND from 1 Dec 2026')
     expect(card).toHaveTextContent('Before1,700.000 TND')
-    expect(screen.getByText(/December payroll is waiting for it/)).toBeInTheDocument()
+    expect(screen.getByText(/Payroll is waiting for it/)).toBeInTheDocument()
   })
 
   it('has a way back to the list and an Edit link for each section', async () => {
