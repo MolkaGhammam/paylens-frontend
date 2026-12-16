@@ -21,3 +21,43 @@ html[lang='ar'] .why {
 .why__row--quiet {
   color: var(--muted);
 }
+
+.why__toggle {
+  margin-block-start: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.why__details {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 8px;
+  padding-block-start: 8px;
+}
+
+.why__version {
+  margin: 0 0 4px;
+  color: var(--muted);
+}
+
+.why__rule + .why__rule {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 8px;
+  padding-block-start: 8px;
+}
+
+.why__rule-name {
+  margin: 4px 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.why__formula {
+  margin: 6px 0 2px;
+  color: var(--muted);
+  line-height: 1.5;
+}

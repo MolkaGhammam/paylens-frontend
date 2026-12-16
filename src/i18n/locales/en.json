@@ -164,6 +164,38 @@
       "FULL_MONTH": "Full month"
     }
   },
+  "explain": {
+    "show": "Show the calculation",
+    "hide": "Hide the calculation",
+    "version": "Rules {{version}}, valid from {{date}}",
+    "percent": "<rate/>%",
+    "rule": {
+      "BASE_SALARY": "Base salary",
+      "CNSS_EMPLOYEE": "Employee social security (CNSS)",
+      "IRPP": "Income tax (IRPP)",
+      "CSS": "Social solidarity contribution (CSS)"
+    },
+    "input": {
+      "MONTHLY_SALARY": "Monthly salary",
+      "BASE": "Gross salary",
+      "RATE": "Rate",
+      "ANNUAL_AFTER_CNSS": "Yearly income after CNSS",
+      "PROFESSIONAL_EXPENSES": "Professional expenses",
+      "FAMILY_DEDUCTION": "Family deduction",
+      "ANNUAL_TAXABLE": "Yearly taxable income",
+      "THRESHOLD": "Not due up to",
+      "ANNUAL_TAX": "Yearly tax",
+      "THIS_MONTH": "This month"
+    },
+    "bracket": "From <from/> to <to/> at <rate/>%",
+    "bracketTop": "Above <from/> at <rate/>%",
+    "formula": {
+      "BASE_SALARY": "Your monthly salary for a full month of work.",
+      "CNSS_EMPLOYEE": "Gross salary × rate, rounded to the millime.",
+      "IRPP": "Yearly income after CNSS, minus professional expenses and the family deduction, gives the yearly taxable income. Each bracket is taxed at its rate. This month's tax is the yearly tax ÷ 12, rounded to the millime.",
+      "CSS": "Yearly taxable income × rate ÷ 12, rounded to the millime, when the yearly taxable income is above the threshold."
+    }
+  },
   "hr": {
     "count": "{{count}} <strong>employees</strong>",
     "add": "Add an employee",
