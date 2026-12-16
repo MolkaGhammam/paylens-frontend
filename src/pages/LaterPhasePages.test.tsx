@@ -1,6 +1,8 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
+import { stubApi } from '../test/stubApi'
+import { stubRules } from '../test/stubRules'
 
 describe('My details screen', () => {
   it('shows what HR holds about me, read-only', () => {
@@ -33,21 +35,25 @@ describe('My details screen', () => {
   })
 })
 
-describe('Payroll rules screen', () => {
+describe('Payroll rules screen', async () => {
   const row = (label: string) =>
     screen.getByRole('rowheader', { name: label }).closest('[role="row"]') as HTMLElement
 
-  it('shows versions 2026.1 and 2027.1 side by side, with their validity dates', () => {
+  beforeEach(() => {
+    stubRules()
+  })
+
+  it('shows versions 2026.1 and 2027.1 side by side, with their validity dates', async () => {
     renderApp('/payroll/rules', 'leila')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Payroll rules')
-    const heads = screen.getAllByRole('columnheader')
+    const heads = await screen.findAllByRole('columnheader')
     expect(heads[1]).toHaveTextContent('2026.11 January to 31 December 2026')
     expect(heads[2]).toHaveTextContent('2027.11 January to 31 December 2027')
   })
 
-  it('lists every rule with its value in each version', () => {
+  it('lists every rule with its value in each version', async () => {
     renderApp('/payroll/rules', 'leila')
-    expect(screen.getAllByRole('rowheader')).toHaveLength(9)
+    expect(await screen.findAllByRole('rowheader')).toHaveLength(9)
     expect(row('CNSS, employee')).toHaveTextContent('9.68%9.68%')
     expect(row('CNSS, employer')).toHaveTextContent('17.07%17.07%')
     expect(row('Professional expenses')).toHaveTextContent('10%, max 2,000.000 a year')
@@ -58,8 +64,9 @@ describe('Payroll rules screen', () => {
     expect(row('Working days in a month')).toHaveTextContent('26 days26 days')
   })
 
-  it('marks the one rule that changes: CSS goes from 0.5% to 1%', () => {
+  it('marks the one rule that changes: CSS goes from 0.5% to 1%', async () => {
     renderApp('/payroll/rules', 'leila')
+    await screen.findAllByRole('rowheader')
     const css = row('Solidarity, CSS')
     expect(css).toHaveTextContent('0.5% if yearly income above 5,000.0001% if yearly income above 5,000.000')
     expect(css).toHaveClass('rules__row--changed')
@@ -68,9 +75,17 @@ describe('Payroll rules screen', () => {
 
   it('formats rates the French way', async () => {
     renderApp('/payroll/rules', 'leila')
+    await screen.findAllByRole('rowheader')
     await userEvent.click(screen.getByRole('button', { name: 'Français' }))
     expect(screen.getAllByRole('columnheader')[1]).toHaveTextContent('du 1 janvier au 31 décembre 2026')
     expect(row('CNSS, salarié')).toHaveTextContent('9,68 %')
+  })
+
+  it('says so when the rules cannot be read', async () => {
+    stubApi({})
+    renderApp('/payroll/rules', 'leila')
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    expect(screen.queryByRole('table')).not.toBeInTheDocument()
   })
 })
 
