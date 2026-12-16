@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { Button } from '../components/Button'
@@ -9,7 +9,7 @@ import { Steps } from '../components/Steps'
 import { ErrorLine } from '../components/ErrorLine'
 import { capitalize, formatFullDate, localTime, monthName, parsePeriod, periodLabel } from '../i18n/dates'
 import { CheckStep } from '../runs/CheckStep'
-import { approveRun, calculateRun, useRun, type RunChange } from '../runs/runs'
+import { approveRun, calculateRun, useRun } from '../runs/runs'
 import { WhatChanged } from '../runs/WhatChanged'
 import { ApiError } from '../api'
 import { NotFoundPage } from './NotFoundPage'
@@ -27,22 +27,6 @@ function ActionError({ error }: { error: ApiError }) {
       </p>
     )
   return <ErrorLine code={error.code} />
-}
-
-function ChangeText({ change }: { change: RunChange }) {
-  const { from, to, employeeName: name } = change
-  if (!to) return <Trans i18nKey="run.whyLeft" values={{ name }} />
-  if (!from)
-    return (
-      <Trans i18nKey="run.whyJoined" values={{ name }} components={{ to: <MoneyAmount amount={to} /> }} />
-    )
-  return (
-    <Trans
-      i18nKey={Number(to) > Number(from) ? 'run.whyRaise' : 'run.whySalary'}
-      values={{ name }}
-      components={{ from: <MoneyAmount amount={from} />, to: <MoneyAmount amount={to} /> }}
-    />
-  )
 }
 
 export function RunPage() {
@@ -165,7 +149,7 @@ export function RunPage() {
                       <MoneyAmount amount={totals.net} />
                     </b>
                   </div>
-                  {comparison && previous && comparison.lines && (
+                  {comparison && previous && (
                     <>
                       <button
                         type="button"
@@ -183,28 +167,9 @@ export function RunPage() {
                           </span>
                         </span>
                       </button>
-                      {changesOpen && (
-                        <WhatChanged lines={comparison.lines} rules={comparison.ruleChanges ?? []} />
-                      )}
+                      {changesOpen && <WhatChanged lines={comparison.lines} rules={comparison.ruleChanges} />}
                     </>
                   )}
-                  {comparison && previous && !comparison.lines && (
-                    <div className="run__summary-row">
-                      <span>{t('run.comparedWith', { month: monthName(t, previous.month) })}</span>
-                      <span>
-                        <MoneyAmount amount={comparison.difference} sign="difference" />
-                      </span>
-                    </div>
-                  )}
-                  {!comparison?.lines &&
-                    comparison?.changes.map((change, index) => (
-                      <div key={change.employeeName} className="run__summary-row">
-                        <span>{index === 0 && t('run.why')}</span>
-                        <span>
-                          <ChangeText change={change} />
-                        </span>
-                      </div>
-                    ))}
                   <div className="run__summary-row">
                     <span>{t('run.employerCost')}</span>
                     <span>

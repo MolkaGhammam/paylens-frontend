@@ -31,7 +31,18 @@ export function decemberRun(sarraFixed = false, calculated = false, approved = f
       ? {
           previousPeriod: '2026-11',
           difference: '104.279',
-          changes: [{ employeeName: 'Sarra Mejri', from: '1700.000', to: '1850.000' }],
+          lines: [
+            {
+              employeeName: 'Sarra Mejri',
+              reason: 'SALARY_CHANGED',
+              difference: '104.279',
+              on: null,
+              inputs: [],
+              from: '1700.000',
+              to: '1850.000',
+            },
+          ],
+          ruleChanges: [],
         }
       : null,
     approval: approved
@@ -171,7 +182,6 @@ export function januaryRun(calculated = false): Run {
       ? {
           previousPeriod: '2026-12',
           difference: '1340.766',
-          changes: [],
           lines: [
             { ...change('Mehdi Karoui', 'JOINED', '1963.495'), on: '2027-01-01' },
             {

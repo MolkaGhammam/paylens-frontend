@@ -30,7 +30,7 @@ function Reason({ line }: { line: ChangeLine }) {
   if (line.reason === 'SALARY_CHANGED' && line.from && line.to)
     return (
       <Trans
-        i18nKey="run.whySalary"
+        i18nKey={Number(line.to) > Number(line.from) ? 'run.whyRaise' : 'run.whySalary'}
         values={{ name }}
         components={{ from: <MoneyAmount amount={line.from} />, to: <MoneyAmount amount={line.to} /> }}
       />
