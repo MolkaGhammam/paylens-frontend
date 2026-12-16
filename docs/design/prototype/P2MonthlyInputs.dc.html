@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monthly inputs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF7}
+a{color:#1F5FB0}
+.b1{font:inherit;font-weight:500;font-size:15px;background:#1F5FB0;color:#fff;border:2px solid #1F5FB0;border-radius:99px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:hover{background:#184C8F;color:#fff}
+.b2{font:inherit;font-weight:500;font-size:15px;background:transparent;color:#18204A;border:2px solid #D9D5EC;border-radius:99px;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:focus-visible,.b2:focus-visible,a:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #F0EEF6;color:#18204A;text-decoration:none}
+a.row:hover{background:#F6F5FC}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.lg{font:inherit;font-size:13px;border:0;background:none;padding:4px 8px;border-radius:5px;cursor:pointer}
+.mo{font:inherit;font-size:14px;background:none;border:0;padding:6px 14px;border-radius:99px;cursor:pointer}
+.lk{font:inherit;font-size:14px;background:none;border:0;padding:4px 0;color:#1F5FB0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#B9C8E6}
+.opt{font:inherit;font-size:14px;padding:9px 16px;border-radius:99px;cursor:pointer}
+.lg:focus-visible,.mo:focus-visible,.lk:focus-visible,.opt:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+input{box-sizing:border-box;width:160px;font:inherit;font-size:22px;font-weight:600;padding:6px 2px;border:0;border-bottom:2px solid #D9D5EC;background:transparent;color:#18204A}
+input:focus{outline:none;border-bottom-color:#1F5FB0}
+</style>
+</helmet>
+<div dir="{{ dir }}" style="min-height: 100vh; background: #FBFAF7; color: #18204A; font-family: 'Readex Pro', system-ui, sans-serif; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums">
+  <header style="max-width: 1120px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap">
+    <div style="font-weight: 600; font-size: 22px; color: #1F5FB0">Paylens</div>
+    <nav style="display: flex; gap: 24px; flex: 1 1 auto"><a href="P2HrEmployees.dc.html" style="color: #5A5F7E; text-decoration: none">{{ t.employees }}</a><span style="color: #18204A; font-weight: 500; border-bottom: 2px solid #1F5FB0">{{ t.title }}</span></nav>
+    <div style="display: flex; gap: 2px">
+      <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3"><button class="lg" onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="background: {{ l.bg }}; color: {{ l.fg }}; font-weight: {{ l.w }}">{{ l.label }}</button></sc-for>
+    </div>
+    <div style="font-size: 14px">Karim Haddad · <a href="#" style="color: #5A5F7E">{{ t.signout }}</a></div>
+  </header>
+  <main style="max-width: 820px; margin: 0 auto; padding: 24px 40px 72px">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px">
+      <div>
+        <div style="font-size: 15px; color: #5A5F7E">{{ t.title }}</div>
+        <h1 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2">{{ count }} <span style="font-weight: 300">{{ t.inputs }}</span></h1>
+      </div>
+      <div style="display: flex; gap: 2px; background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 99px; padding: 3px">
+        <sc-for list="{{ months }}" as="m" hint-placeholder-count="2"><button class="mo" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="background: {{ m.bg }}; color: {{ m.fg }}">{{ m.label }}</button></sc-for>
+      </div>
+    </div>
+    <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 0 0 16px; background: #E8E5F6; border-radius: 8px; padding: 10px 14px">{{ t.locked }}</p>
+    </sc-if>
+    <div style="background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 10px; overflow: hidden">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+        <div style="border-bottom: 1px solid #F0EEF6; background: {{ r.bg }}">
+          <div style="display: flex; gap: 16px; padding: 12px 20px; align-items: flex-start">
+            <div style="flex: 0 0 200px; padding-top: 4px"><div>{{ r.name }}</div><sc-if value="{{ r.hasTag }}" hint-placeholder-val="{{ false }}"><span class="pill" style="display: inline-block; margin-top: 4px; background: #FFFFFF; color: #5A5F7E; border: 1px solid #D9D5EC">{{ r.tag }}</span></sc-if></div>
+            <div style="flex: 1 1 auto; min-width: 0">
+              <sc-for list="{{ r.lines }}" as="x" hint-placeholder-count="1">
+                <div style="display: flex; align-items: center; gap: 16px; min-height: 34px">
+                  <span style="flex: 1 1 auto">{{ x.label }}</span><span style="font-weight: 600">{{ x.value }}</span>
+                  <sc-if value="{{ x.canEdit }}" hint-placeholder-val="{{ true }}"><button class="lk" onClick="{{ x.edit }}" style="width: 72px; text-align: end">{{ t.edit }}</button></sc-if>
+                </div>
+              </sc-for>
+              <sc-if value="{{ r.empty }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: center; gap: 16px; min-height: 34px">
+                  <span style="flex: 1 1 auto; color: #8A8EA8">—</span>
+                  <sc-if value="{{ r.canAdd }}" hint-placeholder-val="{{ true }}"><button class="lk" onClick="{{ r.add }}" style="width: 72px; text-align: end">{{ t.add }}</button></sc-if>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+          <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+            <div style="margin: 0 20px 16px; background: #F6F5FC; border: 1px solid #E2DFEF; border-radius: 10px; padding: 18px 20px">
+              <ol style="list-style: none; margin: 0 0 16px; padding: 0; display: flex; gap: 10px">
+                <li style="border-radius: 22px 22px 4px 4px; padding: 6px 16px; background: {{ p1bg }}; color: {{ p1fg }}; font-weight: 600; font-size: 14px">1 {{ t.item }}</li>
+                <li style="border-radius: 22px 22px 4px 4px; padding: 6px 16px; background: {{ p2bg }}; color: {{ p2fg }}; font-weight: 600; font-size: 14px">2 {{ t.value }}</li>
+              </ol>
+              <sc-if value="{{ step1 }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <sc-for list="{{ items }}" as="i" hint-placeholder-count="5"><button class="opt" onClick="{{ i.pick }}" style="background: {{ i.bg }}; color: {{ i.fg }}; border: 2px solid {{ i.bd }}">{{ i.label }}</button></sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+                <label for="val" style="display: block; font-size: 14px; color: #5A5F7E; margin-bottom: 4px">{{ itemLabel }}</label>
+                <div style="display: flex; align-items: baseline; gap: 10px"><input id="val" dir="ltr" inputMode="decimal" value="{{ val }}" onChange="{{ setVal }}" style="border-bottom-color: {{ valLine }}"><span style="color: #5A5F7E">{{ unit }}</span></div>
+                <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 14px; color: #B42318">{{ err }}</p></sc-if>
+                <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap">
+                  <button class="b1" onClick="{{ saveVal }}" style="padding: 8px 22px">{{ t.save }}</button>
+                  <button class="b2" onClick="{{ back }}" style="padding: 8px 20px">{{ t.back }}</button>
+                  <sc-if value="{{ canRemove }}" hint-placeholder-val="{{ false }}"><button class="lk" onClick="{{ remove }}" style="margin-inline-start: auto; color: #8A3A0E">{{ t.remove }}</button></sc-if>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { lang: 'en', month: 'jan', panel: null,
+      inputs: { hichem: [['EXPENSE_REIMBURSEMENT', '120']], youssef: [['OVERTIME', '10']], walid: [['SALARY_ADVANCE', '200']], sarra: [['UNPAID_ABSENCE', '2']], amira: [['BONUS', '500']] } };
+  }
+  renderVals() {
+    const T = {
+      en: { title: 'Monthly inputs', employees: 'Employees', signout: 'Sign out', inputs: 'inputs', edit: 'Edit', add: 'Add', save: 'Save', back: 'Back', remove: 'Remove', item: 'Item', value: 'Value',
+        locked: 'December 2026 is approved and locked.', leaves: 'Leaves 15 Jan', joined: 'Joined 1 Jan', months: ['January 2027', 'December 2026'], units: { TND: 'TND', H: 'h', D: 'days' },
+        errDec: (n) => 'Enter a number above 0, with at most ' + n + ' decimals.', errDays: 'Unpaid absence is at most 26 days.',
+        items: { BONUS: 'Bonus', OVERTIME: 'Overtime', UNPAID_ABSENCE: 'Unpaid absence', EXPENSE_REIMBURSEMENT: 'Expense reimbursement', SALARY_ADVANCE: 'Salary advance' } },
+      fr: { title: 'Éléments variables', employees: 'Employés', signout: 'Déconnexion', inputs: 'éléments', edit: 'Modifier', add: 'Ajouter', save: 'Enregistrer', back: 'Retour', remove: 'Supprimer', item: 'Élément', value: 'Valeur',
+        locked: 'Décembre 2026 est approuvé et verrouillé.', leaves: 'Sort le 15 janv.', joined: 'Entré le 1er janv.', months: ['Janvier 2027', 'Décembre 2026'], units: { TND: 'TND', H: 'h', D: 'jours' },
+        errDec: (n) => 'Saisissez un nombre supérieur à 0, avec ' + n + ' décimales au plus.', errDays: "L'absence non payée est de 26 jours au plus.",
+        items: { BONUS: 'Prime', OVERTIME: 'Heures supplémentaires', UNPAID_ABSENCE: 'Absence non payée', EXPENSE_REIMBURSEMENT: 'Remboursement de frais', SALARY_ADVANCE: 'Avance sur salaire' } },
+      ar: { title: 'العناصر المتغيرة', employees: 'الموظفون', signout: 'تسجيل الخروج', inputs: 'عناصر', edit: 'تعديل', add: 'إضافة', save: 'حفظ', back: 'رجوع', remove: 'حذف', item: 'العنصر', value: 'القيمة',
+        locked: 'ديسمبر 2026 مصادق عليه ومُقفل.', leaves: 'يغادر في 15 جانفي', joined: 'التحق في 1 جانفي', months: ['جانفي 2027', 'ديسمبر 2026'], units: { TND: 'د.ت', H: 'س', D: 'أيام' },
+        errDec: (n) => 'أدخل عدداً أكبر من 0، بـ' + n + ' أرقام عشرية على الأكثر.', errDays: 'لا يتجاوز الغياب غير الخالص 26 يوماً.',
+        items: { BONUS: 'منحة', OVERTIME: 'ساعات إضافية', UNPAID_ABSENCE: 'غياب غير خالص', EXPENSE_REIMBURSEMENT: 'استرجاع مصاريف', SALARY_ADVANCE: 'تسبقة على الأجر' } }
+    };
+    const UNIT = { BONUS: 'TND', OVERTIME: 'H', UNPAID_ABSENCE: 'D', EXPENSE_REIMBURSEMENT: 'TND', SALARY_ADVANCE: 'TND' };
+    const ORDER = ['BONUS', 'OVERTIME', 'UNPAID_ABSENCE', 'EXPENSE_REIMBURSEMENT', 'SALARY_ADVANCE'];
+    const { lang, month, panel, inputs } = this.state, t = T[lang], locked = month === 'dec';
+    const loc = { en: 'en-US', fr: 'fr-FR', ar: 'ar-TN' }[lang];
+    const fmt = (code, v) => {
+      const n = Number(v), u = UNIT[code];
+      if (u === 'TND') return n.toLocaleString(loc, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+      return n.toLocaleString(loc, { maximumFractionDigits: 2 }) + ' ' + t.units[u];
+    };
+    const people = [['hichem', 'Hichem Jaziri', ''], ['youssef', 'Youssef Gharbi', ''], ['walid', 'Walid Chaabane', 'leaves'], ['sarra', 'Sarra Mejri', ''], ['amira', 'Amira Ben Salah', ''], ['nour', 'Nour Ayari', ''], ['mehdi', 'Mehdi Karoui', 'joined']];
+    const open = (id, code, val) => this.setState({ panel: { id, code: code || null, val: val || '', step: code ? 2 : 1, err: '' } });
+    const rows = people.map(([id, name, tag]) => {
+      const list = locked ? [] : (inputs[id] || []);
+      const isOpen = !!panel && panel.id === id;
+      return { name, tag: tag ? t[tag] : '', hasTag: !!tag && !locked, empty: list.length === 0, canAdd: !locked, open: isOpen, bg: isOpen ? '#FBFAFE' : '#FFFFFF',
+        add: () => open(id), lines: list.map(([code, v]) => ({ label: t.items[code], value: fmt(code, v), canEdit: !locked, edit: () => open(id, code, v) })) };
+    });
+    const count = locked ? 0 : Object.values(inputs).reduce((s, l) => s + l.length, 0);
+    const p = panel || { step: 1 };
+    const validate = (code, raw) => {
+      const v = String(raw).replace(',', '.').trim(), dec = UNIT[code] === 'TND' ? 3 : 2;
+      if (!new RegExp('^\\d+(\\.\\d{1,' + dec + '})?$').test(v) || Number(v) <= 0) return t.errDec(dec);
+      if (code === 'UNPAID_ABSENCE' && Number(v) > 26) return t.errDays;
+      return '';
+    };
+    const saveVal = () => {
+      const err = validate(p.code, p.val);
+      if (err) return this.setState({ panel: { ...p, err } });
+      const list = (inputs[p.id] || []).filter(([c]) => c !== p.code).concat([[p.code, String(p.val).replace(',', '.')]]);
+      list.sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
+      this.setState({ inputs: { ...inputs, [p.id]: list }, panel: null });
+    };
+    const remove = () => this.setState({ inputs: { ...inputs, [p.id]: (inputs[p.id] || []).filter(([c]) => c !== p.code) }, panel: null });
+    const items = ORDER.map((code) => {
+      const on = p.code === code;
+      return { label: t.items[code], bg: on ? '#E8E5F6' : '#FFFFFF', fg: on ? '#1F5FB0' : '#18204A', bd: on ? '#1F5FB0' : '#D9D5EC',
+        pick: () => this.setState({ panel: { ...p, code, step: 2, err: '' } }) };
+    });
+    const langs = [['en', 'EN'], ['fr', 'FR'], ['ar', 'ع']].map(([id, label]) => ({ label, on: id === lang, bg: id === lang ? '#E8E5F6' : 'transparent', fg: id === lang ? '#1F5FB0' : '#5A5F7E', w: id === lang ? 600 : 400, pick: () => this.setState({ lang: id }) }));
+    const months = [['jan', 0], ['dec', 1]].map(([id, i]) => ({ label: t.months[i], on: id === month, bg: id === month ? '#1F5FB0' : 'transparent', fg: id === month ? '#FFFFFF' : '#5A5F7E', pick: () => this.setState({ month: id, panel: null }) }));
+    const editing = !!p.id && (inputs[p.id] || []).some(([c]) => c === p.code);
+    return { t, dir: lang === 'ar' ? 'rtl' : 'ltr', langs, months, rows, count, locked, items,
+      step1: p.step === 1, step2: p.step === 2, p1bg: p.step === 1 ? '#1F5FB0' : '#E8E5F6', p1fg: p.step === 1 ? '#FFFFFF' : '#1F5FB0', p2bg: p.step === 2 ? '#1F5FB0' : '#FFFFFF', p2fg: p.step === 2 ? '#FFFFFF' : '#8A8EA8',
+      itemLabel: p.code ? t.items[p.code] : '', unit: p.code ? t.units[UNIT[p.code]] : '', val: p.val || '', err: p.err || '', hasErr: !!p.err, valLine: p.err ? '#B42318' : '#D9D5EC',
+      canRemove: editing, setVal: (e) => this.setState({ panel: { ...p, val: e.target.value, err: '' } }), saveVal, remove,
+      back: () => this.setState({ panel: editing ? null : { ...p, step: 1, err: '' } }) };
+  }
+}
+</script>
+</body>
+</html>

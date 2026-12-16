@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My payslip</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF7}
+a{color:#1F5FB0}
+.b1{font:inherit;font-weight:500;font-size:15px;background:#1F5FB0;color:#fff;border:2px solid #1F5FB0;border-radius:99px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:hover{background:#184C8F;color:#fff}
+.b2{font:inherit;font-weight:500;font-size:15px;background:transparent;color:#18204A;border:2px solid #D9D5EC;border-radius:99px;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:focus-visible,.b2:focus-visible,a:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #F0EEF6;color:#18204A;text-decoration:none}
+a.row:hover{background:#F6F5FC}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.arch{font:inherit;color:inherit;border-radius:90px 90px 8px 8px;padding:30px 14px 18px;text-align:center;width:100%;cursor:pointer}
+.arch:focus-visible,.mo:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.mo{font:inherit;font-size:14px;background:none;border:0;padding:6px 14px;border-radius:99px;cursor:pointer;color:#5A5F7E}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FBFAF7; color: #18204A; font-family: 'Readex Pro', system-ui, sans-serif; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums">
+  
+  <header style="max-width: 1120px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap">
+    <div style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 22px; color: #1F5FB0">Paylens</div>
+    <nav style="display: flex; gap: 24px; flex: 1 1 auto"><a href="#" style="color: #5A5F7E; text-decoration: none">My payslips</a><a href="#" style="color: #5A5F7E; text-decoration: none">My details</a></nav>
+    <div style="display: flex; gap: 2px; font-size: 13px"><span style="padding: 4px 8px; border-radius: 5px; background: #E8E5F6; color: #1F5FB0; font-weight: 600">EN</span><a href="#" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">FR</a><a href="P2PayslipArabic.dc.html" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">ع</a></div>
+    <div style="font-size: 14px">Amira Ben Salah · <a href="SbsLogin.dc.html" style="color: #5A5F7E">Sign out</a></div>
+  </header>
+  <main style="max-width: 1120px; margin: 0 auto; padding: 16px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 0 0 320px; position: relative; height: 440px; background: #1F5FB0; border-radius: 160px 160px 10px 10px; color: #FFFFFF; overflow: hidden">
+      <svg aria-hidden="true" width="320" height="440" viewBox="0 0 320 440" style="position: absolute; inset: 0" fill="#FFFFFF" opacity="0.28"><circle cx="24.0" cy="170.0" r="4"></circle><circle cx="26.6" cy="143.5" r="4"></circle><circle cx="34.4" cy="118.0" r="4"></circle><circle cx="46.9" cy="94.4" r="4"></circle><circle cx="63.8" cy="73.8" r="4"></circle><circle cx="84.4" cy="56.9" r="4"></circle><circle cx="108.0" cy="44.4" r="4"></circle><circle cx="133.5" cy="36.6" r="4"></circle><circle cx="160.0" cy="34.0" r="4"></circle><circle cx="186.5" cy="36.6" r="4"></circle><circle cx="212.0" cy="44.4" r="4"></circle><circle cx="235.6" cy="56.9" r="4"></circle><circle cx="256.2" cy="73.8" r="4"></circle><circle cx="273.1" cy="94.4" r="4"></circle><circle cx="285.6" cy="118.0" r="4"></circle><circle cx="293.4" cy="143.5" r="4"></circle><circle cx="296.0" cy="170.0" r="4"></circle><circle cx="24.0" cy="200.0" r="4"></circle><circle cx="296.0" cy="200.0" r="4"></circle><circle cx="24.0" cy="230.0" r="4"></circle><circle cx="296.0" cy="230.0" r="4"></circle><circle cx="24.0" cy="260.0" r="4"></circle><circle cx="296.0" cy="260.0" r="4"></circle><circle cx="24.0" cy="290.0" r="4"></circle><circle cx="296.0" cy="290.0" r="4"></circle><circle cx="24.0" cy="320.0" r="4"></circle><circle cx="296.0" cy="320.0" r="4"></circle><circle cx="24.0" cy="350.0" r="4"></circle><circle cx="296.0" cy="350.0" r="4"></circle><circle cx="24.0" cy="380.0" r="4"></circle><circle cx="296.0" cy="380.0" r="4"></circle><circle cx="24.0" cy="410.0" r="4"></circle><circle cx="296.0" cy="410.0" r="4"></circle></svg>
+      <div style="position: absolute; left: 24px; right: 24px; top: 150px; text-align: center">
+        <div style="font-size: 14px; font-weight: 300; letter-spacing: 0.04em">Your net pay, TND</div>
+        <div style="font-size: 46px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-top: 8px">{{ net }}</div>
+        <div style="font-size: 14px; font-weight: 300; margin-top: 6px">{{ paid }}</div>
+      </div>
+    </div>
+    <div style="flex: 1 1 500px; min-width: 0; padding-top: 4px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <h1 style="margin: 0; font-size: 44px; font-weight: 300; letter-spacing: -0.02em">{{ monthName }} <span style="font-weight: 600">{{ year }}</span></h1>
+        <div style="display: flex; gap: 2px; background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 99px; padding: 3px">
+          <sc-for list="{{ months }}" as="m" hint-placeholder-count="2"><button class="mo" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="background: {{ m.bg }}; color: {{ m.fg }}">{{ m.label }}</button></sc-for>
+        </div>
+      </div>
+      <p style="margin: 10px 0 24px; font-size: 15px; background: #E8E5F6; border-radius: 8px; padding: 10px 14px">{{ compare }}</p>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+          <button class="arch" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="background: {{ s.bg }}; border: 2px solid {{ s.bd }}">
+            <span style="display: block; font-size: 36px; font-weight: 600; color: #1F5FB0; line-height: 1">{{ s.n }}</span>
+            <span style="display: block; margin-top: 12px; font-size: 14px">{{ s.label }}</span>
+            <span style="display: block; font-size: 12px; color: #5A5F7E">{{ s.fr }}</span>
+            <span style="display: block; font-size: 19px; font-weight: 600; margin-top: 4px">{{ s.amount }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="margin-top: 14px; background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 8px; padding: 12px 20px; font-size: 14px">
+        <sc-for list="{{ lines }}" as="d" hint-placeholder-count="2">
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; color: {{ d.c }}"><span>{{ d.l }}</span><span style="white-space: nowrap">{{ d.v }}</span></div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasAfter }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 14px; display: flex; justify-content: space-between; gap: 16px; padding: 10px 20px; border: 1px dashed #C9C3E8; border-radius: 8px; font-size: 14px">
+          <span><span style="color: #5A5F7E">After tax ·</span> {{ afterLabel }}</span><b style="font-weight: 600">{{ afterValue }}</b>
+        </div>
+      </sc-if>
+      <p style="margin: 14px 0 0; font-size: 13px; color: #5A5F7E">{{ rule }}</p>
+      <p style="margin: 24px 0 0; padding-top: 12px; border-top: 1px dashed #D9D5EC; font-size: 13px; color: #5A5F7E">Prototype: <button onClick="{{ swap }}" style="font: inherit; background: none; border: 0; padding: 0; color: #1F5FB0; text-decoration: underline; cursor: pointer">{{ swapText }}</button></p>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { who: 'amira', m: 'jan', sel: 3 }; }
+  renderVals() {
+    const D = {
+      amira: {
+        dec: { name: 'December', year: '2026', net: '2,161.884', paid: 'Paid 31 December', compare: 'Same as November.', rule: 'Rules 2026.1 · calculated 30 Dec at 15:05 · saved, never recalculated',
+          steps: [['Gross salary', 'salaire brut', '3,000.000', [['Base salary', '3,000.000']]], ['Social security', 'CNSS', '−290.400', [['3,000.000 × 9.68%', '290.400']]], ['Taxes withheld', 'retenue IRPP + CSS', '−547.716', [['Income tax, IRPP', '535.001'], ['Solidarity contribution, CSS 0.5%', '12.715']]]] },
+        jan: { name: 'January', year: '2027', net: '2,447.226', paid: 'Paid 31 January', compare: '+285.342 compared with December: your 500.000 bonus, less the new 1% CSS.', rule: 'Rules 2027.1 · calculated 28 Jan at 10:15 · saved, never recalculated',
+          steps: [['Gross salary', 'salaire brut', '3,500.000', [['Base salary', '3,000.000'], ['Bonus', '500.000']]], ['Social security', 'CNSS', '−338.800', [['3,500.000 × 9.68%', '338.800']]], ['Taxes withheld', 'retenue IRPP + CSS', '−713.974', [['Income tax, IRPP', '684.029'], ['535.001 on your salary + 149.028 on your bonus, taxed once', '', 1], ['Solidarity contribution, CSS 1% (rules 2027.1)', '29.945']]]] }
+      },
+      walid: {
+        dec: { name: 'December', year: '2026', net: '1,796.705', paid: 'Paid 31 December', compare: 'Same as November.', rule: 'Rules 2026.1 · calculated 30 Dec at 15:05 · saved, never recalculated',
+          steps: [['Gross salary', 'salaire brut', '2,400.000', [['Base salary', '2,400.000']]], ['Social security', 'CNSS', '−232.320', [['2,400.000 × 9.68%', '232.320']]], ['Taxes withheld', 'retenue IRPP + CSS', '−370.975', [['Income tax, IRPP', '361.137'], ['Solidarity contribution, CSS 0.5%', '9.838']]]] },
+        jan: { name: 'January', year: '2027', net: '757.939', paid: 'Paid 31 January', compare: '−1,038.766 compared with December: you left on 15 January, and your 200.000 advance was taken back.', rule: 'Rules 2027.1 · calculated 28 Jan at 10:15 · saved, never recalculated', after: ['Salary advance', '−200.000'],
+          steps: [['Gross salary', 'salaire brut', '1,161.290', [['Base salary', '1,161.290'], ['15 of 31 days paid: 2,400.000 × 15 ÷ 31', '', 1]]], ['Social security', 'CNSS', '−112.413', [['1,161.290 × 9.68%', '112.413']]], ['Taxes withheld', 'retenue IRPP + CSS', '−90.938', [['Income tax, IRPP', '81.831'], ['Solidarity contribution, CSS 1% (rules 2027.1)', '9.107']]]] }
+      }
+    };
+    const { who, m, sel } = this.state, d = D[who][m];
+    const months = [['dec', 'Dec 2026'], ['jan', 'Jan 2027']].map(([id, label]) => ({ label, on: id === m, bg: id === m ? '#1F5FB0' : 'transparent', fg: id === m ? '#FFFFFF' : '#5A5F7E', pick: () => this.setState({ m: id }) }));
+    const steps = d.steps.map((s, i) => ({ n: i + 1, label: s[0], fr: s[1], amount: s[2], on: sel === i + 1, bg: sel === i + 1 ? '#FFFFFF' : '#E8E5F6', bd: sel === i + 1 ? '#1F5FB0' : '#E8E5F6', pick: () => this.setState({ sel: i + 1 }) }));
+    const lines = d.steps[sel - 1][3].map(([l, v, muted]) => ({ l, v, c: muted ? '#5A5F7E' : '#18204A' }));
+    return { months, steps, lines, monthName: d.name, year: d.year, net: d.net, paid: d.paid, compare: d.compare, rule: d.rule,
+      hasAfter: !!d.after, afterLabel: d.after ? d.after[0] : '', afterValue: d.after ? d.after[1] : '',
+      swapText: who === 'amira' ? "see Walid's payslip (left 15 January)" : "back to Amira's payslip",
+      swap: () => this.setState({ who: who === 'amira' ? 'walid' : 'amira', sel: who === 'amira' ? 1 : 3 }) };
+  }
+}
+</script>
+</body>
+</html>
