@@ -223,7 +223,7 @@
   "hr": {
     "count": "{{count}} <strong>employés</strong>",
     "add": "Ajouter un employé",
-    "toFix": "<strong>{{count}} à corriger avant la paie de décembre :</strong> {{name}} n'a pas de situation familiale.",
+    "toFix": "<strong>{{count}} à corriger avant la prochaine paie :</strong> {{name}} n'a pas de situation familiale.",
     "fixIt": "Corriger",
     "status": {
       "READY": "Prêt",
@@ -244,7 +244,7 @@
     "missing": "Manquante",
     "monthlyGross": "Salaire brut mensuel",
     "before": "Avant",
-    "waiting": "La situation familiale est nécessaire pour calculer son impôt. La paie de décembre l'attend.",
+    "waiting": "La situation familiale est nécessaire pour calculer l'impôt. La paie l'attend.",
     "situations": {
       "SINGLE": "Célibataire",
       "HEAD_OF_HOUSEHOLD": "Chef de famille"
@@ -273,7 +273,7 @@
     "estimated": "Net à payer estimé",
     "rules": "· règles {{version}}",
     "added": "{{name}} est ajouté(e)",
-    "firstPayslip": "Premier bulletin : janvier 2027 · environ <amount/> TND net",
+    "firstPayslip": "Premier bulletin : {{month}} · environ <amount/> TND net",
     "back": "Retour",
     "next": "Suivant",
     "save": "Enregistrer",
@@ -290,12 +290,13 @@
     "draftToFix_many": "Brouillon · {{count}} employés à corriger",
     "draftToFix_other": "Brouillon · {{count}} employés à corriger",
     "title": "Paies <strong>mensuelles</strong>",
-    "continue": "Continuer décembre",
+    "continue": "Continuer {{month}}",
     "approved": "Approuvée le {{date}}",
     "draftNet": "—",
-    "note": "Total du net à payer en TND. Janvier 2027 s'ouvre une fois décembre approuvé.",
+    "note": "Total du net à payer en TND. Un mois s'ouvre une fois le précédent approuvé.",
     "draft": "Brouillon",
-    "calculated": "Calculé"
+    "calculated": "Calculé",
+    "open": "Ouvrir {{month}}"
   },
   "run": {
     "toFix_one": "<strong>{{count}} employé à corriger.</strong> Les RH sont prévenues.",
@@ -304,9 +305,9 @@
     "calculatePrompt_one": "Calculer la paie de {{count}} employé avec les règles {{version}}.",
     "calculatePrompt_many": "Calculer la paie de {{count}} employés avec les règles {{version}}.",
     "calculatePrompt_other": "Calculer la paie de {{count}} employés avec les règles {{version}}.",
-    "approvePrompt_one": "L'approbation verrouille le bulletin de décembre. L'employé le voit tout de suite. Rien ne peut plus changer en décembre.",
-    "approvePrompt_many": "L'approbation verrouille les {{count}} bulletins de décembre. Les employés les voient tout de suite. Rien ne peut plus changer en décembre.",
-    "approvePrompt_other": "L'approbation verrouille les {{count}} bulletins de décembre. Les employés les voient tout de suite. Rien ne peut plus changer en décembre.",
+    "approvePrompt_one": "L'approbation verrouille le bulletin de {{month}}. L'employé le voit tout de suite. Rien ne peut plus changer en {{month}}.",
+    "approvePrompt_many": "L'approbation verrouille les {{count}} bulletins de {{month}}. Les employés les voient tout de suite. Rien ne peut plus changer en {{month}}.",
+    "approvePrompt_other": "L'approbation verrouille les {{count}} bulletins de {{month}}. Les employés les voient tout de suite. Rien ne peut plus changer en {{month}}.",
     "readable_one": "{{name}} et {{count}} autre peuvent maintenant lire leur bulletin de {{month}}.",
     "readable_many": "{{name}} et {{count}} autres peuvent maintenant lire leur bulletin de {{month}}.",
     "readable_other": "{{name}} et {{count}} autres peuvent maintenant lire leur bulletin de {{month}}.",
@@ -468,7 +469,10 @@
     "INPUT_PERIOD_LOCKED": "Ce mois est approuvé et verrouillé.",
     "EMPLOYEE_NOT_ACTIVE": "Cette personne n'est pas employée ce mois-là.",
     "INPUT_VALUE_INVALID": "Cette valeur n'est pas valable pour cet élément.",
-    "PAY_ITEM_NOT_FOUND": "Cet élément n'existe pas."
+    "PAY_ITEM_NOT_FOUND": "Cet élément n'existe pas.",
+    "NO_RULE_VERSION": "Aucune règle de paie n'existe encore pour ce mois.",
+    "RUN_ALREADY_EXISTS": "Ce mois est déjà ouvert.",
+    "NEGATIVE_NET": "Quelqu’un aurait un net à payer négatif."
   },
   "inputs": {
     "title": "Éléments variables",

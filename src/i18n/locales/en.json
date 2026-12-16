@@ -222,7 +222,7 @@
   "hr": {
     "count": "{{count}} <strong>employees</strong>",
     "add": "Add an employee",
-    "toFix": "<strong>{{count}} to fix before December payroll:</strong> {{name}} has no family situation.",
+    "toFix": "<strong>{{count}} to fix before the next payroll:</strong> {{name}} has no family situation.",
     "fixIt": "Fix it",
     "status": {
       "READY": "Ready",
@@ -243,7 +243,7 @@
     "missing": "Missing",
     "monthlyGross": "Monthly gross",
     "before": "Before",
-    "waiting": "Family situation is needed to calculate her tax. December payroll is waiting for it.",
+    "waiting": "The family situation is needed to calculate the tax. Payroll is waiting for it.",
     "situations": {
       "SINGLE": "Single",
       "HEAD_OF_HOUSEHOLD": "Head of household"
@@ -272,7 +272,7 @@
     "estimated": "Estimated net pay",
     "rules": "· rules {{version}}",
     "added": "{{name}} is added",
-    "firstPayslip": "First payslip: January 2027 · about <amount/> TND net",
+    "firstPayslip": "First payslip: {{month}} · about <amount/> TND net",
     "back": "Back",
     "next": "Next",
     "save": "Save",
@@ -288,20 +288,21 @@
     "draftToFix_one": "Draft · {{count}} employee to fix",
     "draftToFix_other": "Draft · {{count}} employees to fix",
     "title": "Payroll <strong>runs</strong>",
-    "continue": "Continue December",
+    "continue": "Continue {{month}}",
     "approved": "Approved {{date}}",
     "draftNet": "—",
-    "note": "Total net pay in TND. January 2027 opens once December is approved.",
+    "note": "Total net pay in TND. A month opens once the one before is approved.",
     "draft": "Draft",
-    "calculated": "Calculated"
+    "calculated": "Calculated",
+    "open": "Open {{month}}"
   },
   "run": {
     "toFix_one": "<strong>{{count}} employee to fix.</strong> HR has been told.",
     "toFix_other": "<strong>{{count}} employees to fix.</strong> HR has been told.",
     "calculatePrompt_one": "Calculate pay for {{count}} employee with rules {{version}}.",
     "calculatePrompt_other": "Calculate pay for {{count}} employees with rules {{version}}.",
-    "approvePrompt_one": "Approving locks the December payslip. The employee sees it right away. Nothing in December can change after this.",
-    "approvePrompt_other": "Approving locks the {{count}} December payslips. Employees see them right away. Nothing in December can change after this.",
+    "approvePrompt_one": "Approving locks the {{month}} payslip. The employee sees it right away. Nothing in {{month}} can change after this.",
+    "approvePrompt_other": "Approving locks the {{count}} {{month}} payslips. Employees see them right away. Nothing in {{month}} can change after this.",
     "readable_one": "{{name}} and {{count}} other can now read their {{month}} payslip.",
     "readable_other": "{{name}} and {{count}} others can now read their {{month}} payslip.",
     "crumb": "Payroll runs",
@@ -457,7 +458,10 @@
     "INPUT_PERIOD_LOCKED": "This month is approved and locked.",
     "EMPLOYEE_NOT_ACTIVE": "This person is not employed that month.",
     "INPUT_VALUE_INVALID": "This value is not valid for this item.",
-    "PAY_ITEM_NOT_FOUND": "This item does not exist."
+    "PAY_ITEM_NOT_FOUND": "This item does not exist.",
+    "NO_RULE_VERSION": "No payroll rules exist for this month yet.",
+    "RUN_ALREADY_EXISTS": "This month is already open.",
+    "NEGATIVE_NET": "Someone would get a negative net pay."
   },
   "inputs": {
     "title": "Monthly inputs",

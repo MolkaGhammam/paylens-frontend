@@ -1,18 +1,21 @@
 import { Trans, useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ApiError } from '../api'
 import { AppShell } from '../components/AppShell'
 import { Button } from '../components/Button'
 import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
 import { StatusPill } from '../components/StatusPill'
-import { formatDayMonth, localTime, periodLabel } from '../i18n/dates'
-import { useRuns, type RunRow } from '../runs/runs'
+import { formatDayMonth, localTime, monthName, parsePeriod, periodLabel, shiftPeriod } from '../i18n/dates'
+import { openRun, useRuns, type RunRow } from '../runs/runs'
 import './PayrollRunsPage.css'
 
 export function PayrollRunsPage() {
   const { t } = useTranslation()
   const { data: runs = [], error } = useRuns()
   const current = runs.find((run) => run.status !== 'APPROVED')
+  const next = !current && runs.length > 0 ? shiftPeriod(runs[0].period, 1) : null
 
   return (
     <AppShell>
@@ -21,7 +24,12 @@ export function PayrollRunsPage() {
           <h1 className="page-title">
             <Trans i18nKey="runs.title" components={{ strong: <strong /> }} />
           </h1>
-          {current && <Button to={`/payroll/runs/${current.period}`}>{t('runs.continue')}</Button>}
+          {current && (
+            <Button to={`/payroll/runs/${current.period}`}>
+              {t('runs.continue', { month: monthName(t, parsePeriod(current.period)!.month) })}
+            </Button>
+          )}
+          {next && <OpenNext period={next} />}
         </div>
         {error && <ErrorLine code={error.code} />}
         <div className="card">
@@ -32,6 +40,27 @@ export function PayrollRunsPage() {
         <p className="runs__note">{t('runs.note')}</p>
       </div>
     </AppShell>
+  )
+}
+
+/** Opens the month after the last approved one, then goes to its check step. */
+function OpenNext({ period }: { period: string }) {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const [failure, setFailure] = useState<string>()
+  async function open() {
+    try {
+      await openRun(period)
+      navigate(`/payroll/runs/${period}`)
+    } catch (error) {
+      setFailure(error instanceof ApiError ? error.code : 'UNKNOWN')
+    }
+  }
+  return (
+    <>
+      <Button onClick={open}>{t('runs.open', { month: periodLabel(t, period) })}</Button>
+      {failure && <ErrorLine code={failure} />}
+    </>
   )
 }
 

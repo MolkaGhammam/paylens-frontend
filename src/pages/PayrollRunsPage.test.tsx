@@ -17,7 +17,7 @@ describe('Payroll runs screen', () => {
     expect(november).toHaveTextContent('Approved 27 Nov')
     expect(november).toHaveTextContent('11,315.153')
     expect(screen.getByRole('link', { name: /October 2026/ })).toHaveTextContent('11,190.897')
-    expect(screen.getByText(/January 2027 opens once December is approved/)).toBeInTheDocument()
+    expect(screen.getByText(/A month opens once the one before is approved/)).toBeInTheDocument()
   })
 
   it('continues December', async () => {
@@ -65,5 +65,22 @@ describe('Payroll runs screen', () => {
     renderApp('/payroll/runs', 'leila')
     const december = await screen.findByRole('link', { name: /December 2026/ })
     expect(december).toHaveTextContent('Calculated11,419.432')
+  })
+
+  it('opens the next month once every run is approved', async () => {
+    const approved = RUN_ROWS.map((row) => ({
+      ...row,
+      status: 'APPROVED' as const,
+      approvedAt: '2026-12-30T14:20:00Z',
+    }))
+    const fetchMock = stubApi({
+      'GET /api/runs': { body: approved },
+      'POST /api/runs': { status: 201, body: {} },
+      'GET /api/runs/2027-01': { status: 404, body: { code: 'RUN_NOT_FOUND' } },
+    })
+    renderApp('/payroll/runs', 'leila')
+    await userEvent.click(await screen.findByRole('button', { name: 'Open January 2027' }))
+    const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST')!
+    expect(JSON.parse(String(post[1]!.body))).toEqual({ period: '2027-01' })
   })
 })
