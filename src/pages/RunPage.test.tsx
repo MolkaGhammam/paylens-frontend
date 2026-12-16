@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
-import { stubRuns } from '../test/stubRuns'
+import { stubJanuary, stubRuns } from '../test/stubRuns'
 
 const door = () => screen.getByTestId('door-top').parentElement as HTMLElement
 
@@ -152,5 +152,53 @@ describe('Payroll run wizard: the whole flow', () => {
     stubRuns()
     renderApp('/payroll/runs/2026-10', 'leila')
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+  })
+})
+
+describe('Payroll run wizard: January 2027, with inputs', () => {
+  async function renderJanuary(options?: { negativeNet?: boolean }) {
+    stubJanuary(options)
+    renderApp('/payroll/runs/2027-01', 'leila')
+    await screen.findByText('Mehdi Karoui')
+  }
+
+  async function calculate() {
+    await userEvent.click(screen.getByRole('button', { name: 'Next: calculate' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Calculate' }))
+  }
+
+  it('step 1 counts the inputs and notes who leaves, joins or has an input', async () => {
+    await renderJanuary()
+    expect(screen.getByText('5 inputs from HR · rules 2027.1')).toBeInTheDocument()
+    expect(screen.getByText('Leaves 15 Jan · Salary advance')).toBeInTheDocument()
+    expect(screen.getByText('Joined 1 Jan')).toBeInTheDocument()
+    expect(screen.getByText('Overtime')).toBeInTheDocument()
+  })
+
+  it('step 2 explains the change, person by person, then the rule', async () => {
+    await renderJanuary()
+    await calculate()
+    await waitFor(() => expect(door()).toHaveTextContent('Total net pay12,760.198TND'))
+    const toggle = screen.getByRole('button', { name: /Compared with December/ })
+    expect(toggle).toHaveTextContent('+1,340.766')
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    const changes = document.querySelector('.run__changes') as HTMLElement
+    expect(changes).toHaveTextContent('Mehdi Karoui joined on 1 January+1,963.495')
+    expect(changes).toHaveTextContent('Walid Chaabane left on 15 January, salary advance 200.000−1,038.766')
+    expect(changes).toHaveTextContent('Youssef Gharbi: overtime 10 h+137.746')
+    expect(changes).toHaveTextContent('Sarra Mejri: unpaid absence 2 days−104.651')
+    expect(changes).toHaveTextContent('CSS 0.5% → 1% (rules 2027.1)')
+    await userEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(document.querySelector('.run__changes')).toBeNull()
+  })
+
+  it('a negative net refuses the run and names the person', async () => {
+    await renderJanuary({ negativeNet: true })
+    await calculate()
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Nour Ayari: net to pay would be negative. Check the salary advance.',
+    )
+    expect(screen.queryByRole('button', { name: 'Next: approve' })).not.toBeInTheDocument()
   })
 })
