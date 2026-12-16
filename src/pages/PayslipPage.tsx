@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { Arch } from '../components/Arch'
@@ -21,6 +21,39 @@ import { stepsOf, useMyPayslip, useMyPayslips, type Payslip } from '../payslips/
 import { PHONE_MAX_WIDTH, useViewportWidth } from '../i18n/useViewportWidth'
 import { NotFoundPage } from './NotFoundPage'
 import './PayslipPage.css'
+
+function Comparison({ payslip, phone }: { payslip: Payslip; phone: boolean }) {
+  const { t } = useTranslation()
+  const c = payslip.comparison
+  if (!c) return null
+  const previous = parsePeriod(c.previousPeriod)
+  const month = previous ? monthName(t, previous.month) : c.previousPeriod
+  if (c.code === 'SAME_AS_PREVIOUS') {
+    return <p className="payslip__compare">{t('payslip.compare.SAME_AS_PREVIOUS', { month })}</p>
+  }
+  const diff = <MoneyAmount amount={c.difference} sign="difference" />
+  if (c.code === 'NET_CHANGE' || !c.salaryFrom || !c.salaryTo || !c.since) {
+    return (
+      <p className="payslip__compare">
+        <Trans i18nKey="payslip.compare.NET_CHANGE" values={{ month }} components={{ diff }} />
+      </p>
+    )
+  }
+  const raise = Number(c.salaryTo) > Number(c.salaryFrom)
+  return (
+    <p className="payslip__compare">
+      <Trans
+        i18nKey={phone && raise ? 'payslip.comparePhone.SALARY_RAISE' : 'payslip.compare.SALARY_CHANGE'}
+        values={{ month, since: formatDayLongMonth(t, c.since) }}
+        components={{
+          diff,
+          from: <MoneyAmount amount={c.salaryFrom} />,
+          to: <MoneyAmount amount={c.salaryTo} />,
+        }}
+      />
+    </p>
+  )
+}
 
 function RuleLine({ payslip }: { payslip: Payslip }) {
   const { t } = useTranslation()
@@ -142,6 +175,7 @@ export function PayslipPage() {
           </Door>
           {ready ? (
             <>
+              <Comparison payslip={payslip} phone />
               <div className="phone__steps card">
                 {steps.map((s, index) => (
                   <div key={s.code} className="phone__step">
@@ -213,6 +247,7 @@ export function PayslipPage() {
         </div>
         {ready && step !== undefined ? (
           <>
+            <Comparison payslip={payslip} phone={false} />
             <div className="payslip__tiles">
               {steps.map((s, index) => (
                 <Arch

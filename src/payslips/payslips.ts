@@ -2,12 +2,23 @@ import { useApi } from '../useApi'
 
 export type PayslipStatus = 'APPROVED' | 'NOT_READY'
 
+/** The month against the one before, from stored payslips. Salary fields only for a salary change. */
+export interface Comparison {
+  code: 'SAME_AS_PREVIOUS' | 'SALARY_CHANGE' | 'NET_CHANGE'
+  previousPeriod: string
+  difference: string
+  salaryFrom: string | null
+  salaryTo: string | null
+  since: string | null
+}
+
 /** One month in "My payslips". netPay and paidOn are null until the month is approved. */
 export interface PayslipRow {
   period: string
   status: PayslipStatus
   netPay: string | null
   paidOn: string | null
+  comparison: Comparison | null
 }
 
 /** A stored line. inputs hold exact decimal strings, as saved at calculation time. */
@@ -30,6 +41,7 @@ export interface Payslip {
   ruleVersion: string | null
   ruleValidFrom: string | null
   calculatedAt: string | null
+  comparison: Comparison | null
   lines: PayslipLine[] | null
 }
 

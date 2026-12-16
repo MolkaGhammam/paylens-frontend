@@ -25,6 +25,19 @@ describe('Payslip screen, November', () => {
     expect(screen.getByText('Paid 30 November')).toBeInTheDocument()
   })
 
+  it('compares with October and says why', async () => {
+    renderApp('/me/payslips/2026-11', 'amira')
+    expect(await screen.findByText(/compared with October/)).toHaveTextContent(
+      '+124.256 compared with October: your salary went from 2,800.000 to 3,000.000 on 1 November.',
+    )
+  })
+
+  it('says nothing to compare when the month before has no payslip', async () => {
+    renderApp('/me/payslips/2026-10', 'amira')
+    expect(await screen.findByText('2,037.628')).toBeInTheDocument()
+    expect(screen.queryByText(/compared with/)).not.toBeInTheDocument()
+  })
+
   it('shows the three steps with official French terms', async () => {
     renderApp('/me/payslips/2026-11', 'amira')
     const gross = await screen.findByRole('button', { name: /Gross salary/ })
@@ -126,6 +139,9 @@ describe('Payslip screen, other cases', () => {
     expect(document.documentElement).toHaveAttribute('dir', 'rtl')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('نوفمبر 2026')
     expect(screen.getByText('2.161,884')).toBeInTheDocument()
+    expect(screen.getByText(/مقارنة بأكتوبر/)).toHaveTextContent(
+      '+124,256 مقارنة بأكتوبر: ارتفع أجرك من 2.800,000 إلى 3.000,000 منذ 1 نوفمبر.',
+    )
     expect(screen.getByRole('button', { name: /الأجر الخام/ })).toHaveTextContent('salaire brut')
     await userEvent.click(screen.getByRole('button', { name: 'عرض طريقة الحساب' }))
     expect(screen.getByRole('region', { name: 'الضريبة على الدخل (IRPP)' })).toHaveTextContent(
@@ -138,6 +154,7 @@ describe('Payslip screen, other cases', () => {
     renderApp('/me/payslips/2026-11', 'amira')
     expect(await screen.findByText('November 2026 · net pay, TND')).toBeInTheDocument()
     expect(screen.getByText(/Tap a step for details · rules 2026.1/)).toBeInTheDocument()
+    expect(screen.getByText(/your raise from 1 November/)).toBeInTheDocument()
     expect(screen.queryByRole('group', { name: 'Month' })).not.toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Why these amounts' })).not.toBeInTheDocument()
     const taxes = screen.getByRole('button', { name: /Taxes withheld/ })

@@ -29,8 +29,23 @@ export interface Run {
   employees: RunPerson[]
   /** Null until the run is calculated. */
   totals: RunTotals | null
+  /** Null while the run is a draft, or when the month before has no calculated run. */
+  comparison: RunComparison | null
   /** Null until the run is approved. */
   approval: RunApproval | null
+}
+
+/** from is null for someone who joined, to for someone who left. */
+export interface RunChange {
+  employeeName: string
+  from: string | null
+  to: string | null
+}
+
+export interface RunComparison {
+  previousPeriod: string
+  difference: string
+  changes: RunChange[]
 }
 
 export interface RunApproval {
