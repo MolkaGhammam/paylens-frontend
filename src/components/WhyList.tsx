@@ -2,15 +2,9 @@ import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import type { Explanation, ExplainRow, WhyItem } from '../payslips/payslips'
 import { formatFullDate } from '../i18n/dates'
-import { formatRate, fractionToPercent } from '../i18n/formatRate'
-import { useLanguage } from '../i18n/useLanguage'
 import { MoneyAmount } from './MoneyAmount'
+import { Percent, WhyText } from './WhyText'
 import './WhyList.css'
-
-function Percent({ fraction }: { fraction: string }) {
-  const language = useLanguage()
-  return <span className="money">{formatRate(fractionToPercent(fraction), language)}</span>
-}
 
 function Row({ row }: { row: ExplainRow }) {
   const { t } = useTranslation()
@@ -59,7 +53,7 @@ function Rule({ rule }: { rule: Explanation }) {
       {rule.after?.map((row) => (
         <Row key={row.code} row={row} />
       ))}
-      <p className="why__formula">{t(`explain.formula.${rule.rule}`)}</p>
+      <p className="why__formula">{t(`explain.formula.${rule.formula ?? rule.rule}`)}</p>
     </section>
   )
 }
@@ -83,23 +77,15 @@ export function WhyList({
 
   return (
     <div className="why" role="region" aria-label={label} aria-live="polite">
-      {items.map((item, index) => (
-        <div key={item.code} className={index === 2 ? 'why__row why__row--quiet' : 'why__row'}>
+      {items.map((item) => (
+        <div key={item.code} className={item.quiet ? 'why__row why__row--quiet' : 'why__row'}>
           <span>
-            {item.code === 'CNSS_CALC' && item.base && item.rate ? (
-              <Trans
-                i18nKey="why.CNSS_CALC"
-                components={{
-                  base: <MoneyAmount amount={item.base} />,
-                  rate: <Percent fraction={item.rate} />,
-                }}
-              />
-            ) : (
-              t(`why.${item.code}`)
-            )}
+            <WhyText item={item} />
           </span>
           <span>
-            {item.amount && <MoneyAmount amount={item.amount} />}
+            {item.amount && (
+              <MoneyAmount amount={item.amount} sign={item.amount.startsWith('-') ? 'difference' : 'none'} />
+            )}
             {item.valueCode && t(`why.value.${item.valueCode}`)}
           </span>
         </div>

@@ -5,6 +5,7 @@ import { AppShell } from '../components/AppShell'
 import { Arch } from '../components/Arch'
 import { Door } from '../components/Door'
 import { MoneyAmount } from '../components/MoneyAmount'
+import { MonthToggle } from '../components/MonthToggle'
 import { WhyList } from '../components/WhyList'
 import {
   capitalize,
@@ -17,6 +18,7 @@ import {
 } from '../i18n/dates'
 import { formatMoney } from '../i18n/formatMoney'
 import { useLanguage } from '../i18n/useLanguage'
+import { afterTaxOf } from '../payslips/lines'
 import { stepsOf, useMyPayslip, useMyPayslips, type Payslip } from '../payslips/payslips'
 import { PHONE_MAX_WIDTH, useViewportWidth } from '../i18n/useViewportWidth'
 import { NotFoundPage } from './NotFoundPage'
@@ -53,6 +55,21 @@ function Comparison({ payslip, phone }: { payslip: Payslip; phone: boolean }) {
       />
     </p>
   )
+}
+
+function AfterTax({ payslip }: { payslip: Payslip }) {
+  const { t } = useTranslation()
+  return afterTaxOf(payslip).map((line) => (
+    <div key={line.code} className="payslip__after">
+      <span>
+        <span className="payslip__after-label">{t('payslip.afterTax')} ·</span>{' '}
+        {t(`inputs.item.${line.code}`)}
+      </span>
+      <b>
+        <MoneyAmount amount={line.amount} sign="difference" />
+      </b>
+    </div>
+  ))
 }
 
 function RuleLine({ payslip }: { payslip: Payslip }) {
@@ -121,19 +138,12 @@ export function PayslipPage() {
     .map((row) => row.period)
     .reverse()
   const monthToggle = (
-    <div className="payslip__toggle" role="group" aria-label={t('payslip.months')}>
-      {togglePeriods.map((p) => (
-        <button
-          key={p}
-          type="button"
-          className="payslip__toggle-button"
-          aria-pressed={p === period}
-          onClick={() => navigate(`/me/payslips/${p}`)}
-        >
-          {t(`month.short.${parsePeriod(p)!.month}`)}
-        </button>
-      ))}
-    </div>
+    <MonthToggle
+      label={t('payslip.months')}
+      options={togglePeriods.map((p) => ({ period: p, label: t(`month.short.${parsePeriod(p)!.month}`) }))}
+      current={period}
+      onPick={(p) => navigate(`/me/payslips/${p}`)}
+    />
   )
   const notReady = (
     <div className="payslip__waiting">
@@ -207,6 +217,7 @@ export function PayslipPage() {
                   </div>
                 ))}
               </div>
+              <AfterTax payslip={payslip} />
               <p className="phone__hint">{t('payslip.tapHint', { version: payslip.ruleVersion })}</p>
             </>
           ) : (
@@ -275,6 +286,7 @@ export function PayslipPage() {
               version={payslip.ruleVersion}
               validFrom={payslip.ruleValidFrom}
             />
+            <AfterTax payslip={payslip} />
             <RuleLine payslip={payslip} />
           </>
         ) : (

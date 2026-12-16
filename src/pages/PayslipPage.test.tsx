@@ -1,7 +1,7 @@
 import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
-import { stubPayslips } from '../test/stubPayslips'
+import { stubJanuaryPayslip, stubPayslips } from '../test/stubPayslips'
 
 function setWidth(width: number) {
   Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: width })
@@ -52,7 +52,7 @@ describe('Payslip screen, November', () => {
     renderApp('/me/payslips/2026-11', 'amira')
     const why = await screen.findByRole('region', { name: 'Why these amounts' })
     expect(why).toHaveTextContent('Income tax, IRPP535.001')
-    expect(why).toHaveTextContent('Solidarity contribution, CSS12.715')
+    expect(why).toHaveTextContent('Solidarity contribution, CSS 0.5% (rules 2026.1)12.715')
     expect(why).toHaveTextContent('On yearly taxable income of30,515.200')
     await userEvent.click(screen.getByRole('button', { name: /Social security/ }))
     expect(screen.getByRole('region', { name: 'Why these amounts' })).toHaveTextContent(
@@ -164,5 +164,57 @@ describe('Payslip screen, other cases', () => {
     expect(screen.getByRole('region', { name: 'Why these amounts' })).toHaveTextContent(
       'Income tax, IRPP535.001',
     )
+  })
+})
+
+describe('Payslip screen, January 2027', () => {
+  const why = () => screen.getByRole('region', { name: 'Why these amounts' })
+
+  it('adds the bonus to gross and taxes it once', async () => {
+    stubJanuaryPayslip('amira')
+    renderApp('/me/payslips/2027-01', 'amira')
+    expect(await screen.findByText('2,447.226')).toBeInTheDocument()
+    expect(why()).toHaveTextContent('Income tax, IRPP684.029')
+    expect(why()).toHaveTextContent('535.001 on your salary + 149.028 on your bonus, taxed once')
+    expect(why()).toHaveTextContent('Solidarity contribution, CSS 1% (rules 2027.1)29.945')
+    await userEvent.click(screen.getByRole('button', { name: /Gross salary/ }))
+    expect(screen.getByRole('button', { name: /Gross salary/ })).toHaveTextContent('3,500.000')
+    expect(why()).toHaveTextContent('Bonus500.000')
+  })
+
+  it('shows the one-off split in the calculation', async () => {
+    stubJanuaryPayslip('amira')
+    renderApp('/me/payslips/2027-01', 'amira')
+    await screen.findByText('2,447.226')
+    await userEvent.click(screen.getByRole('button', { name: 'Show the calculation' }))
+    const irpp = screen.getByRole('region', { name: 'Income tax (IRPP)' })
+    expect(irpp).toHaveTextContent('Tax on the salary, this month535.001')
+    expect(irpp).toHaveTextContent('Tax on the one-off amounts149.028')
+    expect(irpp).toHaveTextContent(/taxed once, at your rate/)
+  })
+
+  it('pays a leaver for the days employed, and takes the advance back after tax', async () => {
+    stubJanuaryPayslip('walid')
+    renderApp('/me/payslips/2027-01', 'amira')
+    expect(await screen.findByText('757.939')).toBeInTheDocument()
+    expect(screen.getByText(/After tax/).closest('.payslip__after')).toHaveTextContent(
+      'After tax · Salary advance−200.000',
+    )
+    await userEvent.click(screen.getByRole('button', { name: /Gross salary/ }))
+    expect(why()).toHaveTextContent('Base salary1,161.290')
+    expect(why()).toHaveTextContent('15 of 31 days paid: 2,400.000 × 15 ÷ 31')
+  })
+
+  it('reads in French and Arabic', async () => {
+    stubJanuaryPayslip('walid')
+    renderApp('/me/payslips/2027-01', 'amira')
+    await screen.findByText('757.939')
+    await userEvent.click(screen.getByRole('button', { name: 'Français' }))
+    expect(screen.getByText(/Après impôt/).closest('.payslip__after')).toHaveTextContent('Avance sur salaire')
+    await userEvent.click(screen.getByRole('button', { name: /Salaire brut/ }))
+    expect(document.querySelector('.why')).toHaveTextContent('15 jours payés sur 31')
+    await userEvent.click(screen.getByRole('button', { name: 'العربية' }))
+    expect(screen.getByText(/بعد الضريبة/).closest('.payslip__after')).toHaveTextContent('تسبقة على الأجر')
+    expect(document.querySelector('.why')).toHaveTextContent('15 من 31 يومًا خالصة')
   })
 })
