@@ -344,12 +344,9 @@
     "seeHistory": "عرض السجل",
     "totalNet": "مجموع الأجور الصافية",
     "comparedWith": "مقارنة ب{{month}}",
-    "why": "السبب",
     "employerCost": "كلفة المؤجّر",
     "whyRaise": "زيادة {{name}}، من <from/> إلى <to/>",
     "whySalary": "أجر {{name}}، من <from/> إلى <to/>",
-    "whyJoined": "التحاق {{name}}، <to/>",
-    "whyLeft": "مغادرة {{name}}",
     "approvedBy": "اعتمدها {{name}}، يوم {{date}} على الساعة {{time}}.",
     "door": {
       "employees": "الموظفون",
@@ -392,7 +389,9 @@
       },
       "rule": {
         "CSS_RATE": "CSS من {{from}}٪ إلى {{to}}٪ (قواعد {{version}})"
-      }
+      },
+      "RULE_VERSION_CHANGED": "{{name}}: قواعد جديدة",
+      "OTHER": "{{name}}: تغيير آخر"
     }
   },
   "history": {

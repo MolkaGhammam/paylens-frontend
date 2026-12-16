@@ -63,7 +63,7 @@ describe('Payroll run wizard: the whole flow', () => {
       .closest('.run__summary') as HTMLElement
     expect(within(summary).getByText('11,419.432')).toBeInTheDocument()
     expect(summary).toHaveTextContent('Compared with November+104.279')
-    expect(summary).toHaveTextContent("Sarra Mejri's raise, 1,700.000 to 1,850.000")
+    expect(summary).toHaveTextContent("Sarra Mejri's raise, 1,700.000 to 1,850.000+104.279")
     expect(summary).toHaveTextContent('Employer cost18,614.130')
   })
 

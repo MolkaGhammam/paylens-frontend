@@ -42,14 +42,7 @@ export interface Run {
   approval: RunApproval | null
 }
 
-/** from is null for someone who joined, to for someone who left. */
-export interface RunChange {
-  employeeName: string
-  from: string | null
-  to: string | null
-}
-
-export type ChangeReason = 'JOINED' | 'LEFT' | 'INPUT' | 'SALARY_CHANGED'
+export type ChangeReason = 'JOINED' | 'LEFT' | 'INPUT' | 'SALARY_CHANGED' | 'RULE_VERSION_CHANGED' | 'OTHER'
 
 /** One person whose net pay moved since last month, and why. on is the join or leave date. */
 export interface ChangeLine {
@@ -73,10 +66,9 @@ export interface RuleChange {
 export interface RunComparison {
   previousPeriod: string
   difference: string
-  changes: RunChange[]
-  /** Phase 2: one line per person whose net changed, biggest first, and the rules that changed. */
-  lines?: ChangeLine[]
-  ruleChanges?: RuleChange[]
+  /** One line per person whose net changed, biggest first, and the rules that changed. */
+  lines: ChangeLine[]
+  ruleChanges: RuleChange[]
 }
 
 export interface RunApproval {

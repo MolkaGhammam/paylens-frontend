@@ -320,12 +320,9 @@
     "seeHistory": "See history",
     "totalNet": "Total net pay",
     "comparedWith": "Compared with {{month}}",
-    "why": "Why",
     "employerCost": "Employer cost",
     "whyRaise": "{{name}}'s raise, <from/> to <to/>",
     "whySalary": "{{name}}'s salary, <from/> to <to/>",
-    "whyJoined": "{{name}} joined, <to/>",
-    "whyLeft": "{{name}} left",
     "approvedBy": "Approved by {{name}}, {{date}} at {{time}}.",
     "door": {
       "employees": "Employees",
@@ -364,7 +361,9 @@
       },
       "rule": {
         "CSS_RATE": "CSS {{from}}% → {{to}}% (rules {{version}})"
-      }
+      },
+      "RULE_VERSION_CHANGED": "{{name}}: new rules",
+      "OTHER": "{{name}}: other change"
     }
   },
   "history": {
