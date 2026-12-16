@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>January 2027 payroll</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF7}
+a{color:#1F5FB0}
+.b1{font:inherit;font-weight:500;font-size:15px;background:#1F5FB0;color:#fff;border:2px solid #1F5FB0;border-radius:99px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:hover{background:#184C8F;color:#fff}
+.b2{font:inherit;font-weight:500;font-size:15px;background:transparent;color:#18204A;border:2px solid #D9D5EC;border-radius:99px;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:focus-visible,.b2:focus-visible,a:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #F0EEF6;color:#18204A;text-decoration:none}
+a.row:hover{background:#F6F5FC}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap}
+
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FBFAF7; color: #18204A; font-family: 'Readex Pro', system-ui, sans-serif; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums">
+  
+  <header style="max-width: 1120px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap">
+    <div style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 22px; color: #1F5FB0">Paylens</div>
+    <nav style="display: flex; gap: 24px; flex: 1 1 auto"><a href="#" style="color: #5A5F7E; text-decoration: none">Payroll runs</a><a href="#" style="color: #5A5F7E; text-decoration: none">History</a><a href="P2Rules.dc.html" style="color: #5A5F7E; text-decoration: none">Rules</a></nav>
+    <div style="display: flex; gap: 2px; font-size: 13px"><span style="padding: 4px 8px; border-radius: 5px; background: #E8E5F6; color: #1F5FB0; font-weight: 600">EN</span><a href="#" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">FR</a><a href="#" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">ع</a></div>
+    <div style="font-size: 14px">Leila Trabelsi · <a href="SbsLogin.dc.html" style="color: #5A5F7E">Sign out</a></div>
+  </header>
+  <main style="max-width: 1120px; margin: 0 auto; padding: 16px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 0 0 300px; position: relative; height: 420px; background: {{ doorBg }}; border-radius: 150px 150px 10px 10px; color: #FFFFFF; overflow: hidden">
+      <svg aria-hidden="true" width="300" height="420" viewBox="0 0 300 420" style="position: absolute; inset: 0" fill="#FFFFFF" opacity="0.28"><circle cx="24.0" cy="160.0" r="4"></circle><circle cx="26.4" cy="135.4" r="4"></circle><circle cx="33.6" cy="111.8" r="4"></circle><circle cx="45.2" cy="90.0" r="4"></circle><circle cx="60.9" cy="70.9" r="4"></circle><circle cx="80.0" cy="55.2" r="4"></circle><circle cx="101.8" cy="43.6" r="4"></circle><circle cx="125.4" cy="36.4" r="4"></circle><circle cx="150.0" cy="34.0" r="4"></circle><circle cx="174.6" cy="36.4" r="4"></circle><circle cx="198.2" cy="43.6" r="4"></circle><circle cx="220.0" cy="55.2" r="4"></circle><circle cx="239.1" cy="70.9" r="4"></circle><circle cx="254.8" cy="90.0" r="4"></circle><circle cx="266.4" cy="111.8" r="4"></circle><circle cx="273.6" cy="135.4" r="4"></circle><circle cx="276.0" cy="160.0" r="4"></circle><circle cx="24.0" cy="190.0" r="4"></circle><circle cx="276.0" cy="190.0" r="4"></circle><circle cx="24.0" cy="220.0" r="4"></circle><circle cx="276.0" cy="220.0" r="4"></circle><circle cx="24.0" cy="250.0" r="4"></circle><circle cx="276.0" cy="250.0" r="4"></circle><circle cx="24.0" cy="280.0" r="4"></circle><circle cx="276.0" cy="280.0" r="4"></circle><circle cx="24.0" cy="310.0" r="4"></circle><circle cx="276.0" cy="310.0" r="4"></circle><circle cx="24.0" cy="340.0" r="4"></circle><circle cx="276.0" cy="340.0" r="4"></circle><circle cx="24.0" cy="370.0" r="4"></circle><circle cx="276.0" cy="370.0" r="4"></circle><circle cx="24.0" cy="400.0" r="4"></circle><circle cx="276.0" cy="400.0" r="4"></circle></svg>
+      <div style="position: absolute; left: 24px; right: 24px; top: 140px; text-align: center">
+        <div style="font-size: 14px; font-weight: 300; letter-spacing: 0.04em">{{ doorTop }}</div>
+        <div style="font-size: 38px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-top: 8px">{{ doorBig }}</div>
+        <div style="font-size: 14px; font-weight: 300; margin-top: 6px">{{ doorSub }}</div>
+      </div>
+    </div>
+    <div style="flex: 1 1 520px; min-width: 0; padding-top: 4px">
+      <div style="font-size: 14px; margin-bottom: 6px"><a href="#" style="color: #5A5F7E">Payroll runs</a></div>
+      <h1 style="margin: 0 0 22px; font-size: 44px; font-weight: 300; letter-spacing: -0.02em">January <span style="font-weight: 600">2027</span></h1>
+      <ol style="list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{ stepper }}" as="t" hint-placeholder-count="3">
+          <li style="border-radius: 60px 60px 6px 6px; padding: 16px 10px 10px; text-align: center; background: {{ t.bg }}; color: {{ t.fg }}">
+            <div style="font-size: 24px; font-weight: 600; line-height: 1">{{ t.n }}</div>
+            <div style="font-size: 14px; margin-top: 4px; font-weight: {{ t.w }}">{{ t.label }}</div>
+          </li>
+        </sc-for>
+      </ol>
+      <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+        <p style="margin: 0 0 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap"><b style="font-weight: 600">7 of 7 ready</b><span style="color: #5A5F7E">5 inputs from HR · rules 2027.1</span></p>
+        <div style="background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 10px; overflow: hidden">
+          <sc-for list="{{ people }}" as="p" hint-placeholder-count="7">
+            <div style="display: flex; align-items: center; gap: 16px; padding: 10px 20px; border-bottom: 1px solid #F0EEF6">
+              <span style="flex: 1 1 auto">{{ p.name }}</span><span style="font-size: 13px; color: #5A5F7E">{{ p.note }}</span>
+              <span class="pill" style="background: #E8E5F6; color: #1F5FB0">Ready</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: flex-end; margin-top: 18px"><button class="b1" onClick="{{ go2 }}">Next: calculate</button></div>
+      </sc-if>
+      <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 10px; overflow: hidden; padding: 22px 24px">
+          <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}">
+            <p style="margin: 0 0 18px; font-size: 17px">Calculate pay for 7 employees with rules 2027.1.</p>
+            <button class="b1" onClick="{{ calc }}">Calculate</button>
+          </sc-if>
+          <sc-if value="{{ refused }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; background: #FFF1E6; color: #8A3A0E; border: 1px solid #F3C7A6; border-radius: 8px; padding: 12px 16px">Nour Ayari: net to pay would be negative. Check the salary advance.</p>
+          </sc-if>
+          <sc-if value="{{ calculated }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 14px; color: #5A5F7E">Total net pay, TND</div>
+            <div style="font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2">12,760.198</div>
+            <button onClick="{{ toggle }}" aria-expanded="{{ open }}" style="all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; padding: 10px 0; border-top: 1px solid #F0EEF6; cursor: pointer"><span>Compared with December</span><span><b style="font-weight: 600">+1,340.766</b> <span style="color: #1F5FB0; font-size: 14px; margin-inline-start: 10px">{{ toggleText }}</span></span></button>
+            <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+              <div style="background: #F6F5FC; border-radius: 8px; padding: 8px 16px; font-size: 14px">
+                <sc-for list="{{ changes }}" as="c" hint-placeholder-count="7">
+                  <div style="display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid #ECEAF5"><span>{{ c.why }}</span><span style="font-weight: 600; white-space: nowrap">{{ c.v }}</span></div>
+                </sc-for>
+                <div style="padding: 6px 0; color: #5A5F7E">CSS 0.5% → 1% (rules 2027.1)</div>
+              </div>
+            </sc-if>
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding: 10px 0 0; border-top: 1px solid #F0EEF6; margin-top: 4px"><span>Employer cost</span><span>21,039.101</span></div>
+          </sc-if>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 18px"><button class="b2" onClick="{{ go1 }}">Back</button><sc-if value="{{ calculated }}" hint-placeholder-val="{{ false }}"><button class="b1" onClick="{{ go3 }}">Next: approve</button></sc-if></div>
+        <p style="margin: 28px 0 0; padding-top: 12px; border-top: 1px dashed #D9D5EC; font-size: 13px; color: #5A5F7E">Prototype: <button onClick="{{ tryRefuse }}" style="font: inherit; background: none; border: 0; padding: 0; color: #1F5FB0; text-decoration: underline; cursor: pointer">show the refused case</button> (Nour with a 500.000 advance)</p>
+      </sc-if>
+      <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 10px; overflow: hidden; padding: 24px"><p style="margin: 0; font-size: 17px">Approving locks the 7 January payslips. Employees see them right away.</p></div>
+        <div style="display: flex; justify-content: space-between; margin-top: 18px"><button class="b2" onClick="{{ go2 }}">Back</button><button class="b1" onClick="{{ approve }}">Approve and lock</button></div>
+      </sc-if>
+      <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 10px; overflow: hidden; padding: 24px"><p style="margin: 0 0 4px; font-size: 17px">Approved by Leila Trabelsi, 28 Jan 2027 at 10:20.</p><p style="margin: 0; color: #5A5F7E">Amira and 6 others can now read their January payslip.</p></div>
+        <div style="display: flex; justify-content: space-between; margin-top: 18px"><button class="b2" onClick="{{ reset }}">Replay</button><a href="P2Payslip.dc.html" class="b1">See Amira's payslip</a></div>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 1, calc: 'idle', open: true }; }
+  renderVals() {
+    const { step: st, calc, open } = this.state;
+    const stepper = ['Check', 'Calculate', 'Approve'].map((label, i) => {
+      const n = i + 1, active = st === n, done = st > n;
+      return { n, label, w: active ? 600 : 400, bg: active ? '#1F5FB0' : done ? '#E8E5F6' : 'transparent', fg: active ? '#FFFFFF' : done ? '#1F5FB0' : '#8A8EA8' };
+    });
+    const people = [['Hichem Jaziri', 'Expense reimbursement'], ['Youssef Gharbi', 'Overtime'], ['Walid Chaabane', 'Leaves 15 Jan · Salary advance'], ['Sarra Mejri', 'Unpaid absence'], ['Amira Ben Salah', 'Bonus'], ['Nour Ayari', ''], ['Mehdi Karoui', 'Joined 1 Jan']].map(([name, note]) => ({ name, note }));
+    const changes = [['Mehdi Karoui joined on 1 January', '+1,963.495'], ['Walid Chaabane left on 15 January, salary advance 200.000', '−1,038.766'], ['Amira Ben Salah: bonus 500.000', '+285.342'], ['Youssef Gharbi: overtime 10 h', '+137.746'], ['Sarra Mejri: unpaid absence 2 days', '−104.651'], ['Hichem Jaziri: expense reimbursement 120.000', '+97.600']].map(([why, v]) => ({ why, v }));
+    const door = { 1: ['Employees', '7 of 7', 'ready · 5 inputs'], 2: calc === 'done' ? ['Total net pay', '12,760.198', 'TND'] : calc === 'refused' ? ['Not calculated', 'Refused', '1 employee to check'] : ['Not calculated', 'Draft', 'rules 2027.1'], 3: ['Total net pay', '12,760.198', 'ready to approve'], 4: ['January 2027', 'Approved', 'locked'] }[st];
+    const go = (step) => () => this.setState({ step });
+    return { stepper, people, changes, s1: st === 1, s2: st === 2, s3: st === 3, s4: st === 4,
+      idle: calc === 'idle', refused: calc === 'refused', calculated: calc === 'done', open, toggleText: open ? 'Hide' : 'What changed',
+      doorTop: door[0], doorBig: door[1], doorSub: door[2], doorBg: st === 4 ? '#2A2F6E' : '#1F5FB0',
+      go1: go(1), go2: go(2), go3: go(3), approve: go(4), calc: () => this.setState({ calc: 'done' }), tryRefuse: () => this.setState({ calc: 'refused' }),
+      toggle: () => this.setState({ open: !open }), reset: () => this.setState({ step: 1, calc: 'idle', open: true }) };
+  }
+}
+</script>
+</body>
+</html>

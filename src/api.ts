@@ -10,6 +10,8 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     readonly code: string,
+    /** The people an error is about, when the API names them (NEGATIVE_NET). */
+    readonly employees: string[] = [],
   ) {
     super(code)
   }
@@ -26,8 +28,15 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
     body: init.body ? JSON.stringify(init.body) : undefined,
   })
   if (!response.ok) {
-    const problem = (await response.json().catch(() => ({}))) as { code?: string }
-    throw new ApiError(response.status, problem.code ?? 'UNKNOWN')
+    const problem = (await response.json().catch(() => ({}))) as {
+      code?: string
+      employees?: { fullName: string }[]
+    }
+    throw new ApiError(
+      response.status,
+      problem.code ?? 'UNKNOWN',
+      problem.employees?.map((e) => e.fullName),
+    )
   }
   return response.json() as Promise<T>
 }

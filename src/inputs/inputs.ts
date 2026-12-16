@@ -1,0 +1,52 @@
+export type ItemCode = 'BONUS' | 'OVERTIME' | 'UNPAID_ABSENCE' | 'EXPENSE_REIMBURSEMENT' | 'SALARY_ADVANCE'
+
+export type ItemUnit = 'AMOUNT' | 'HOURS' | 'DAYS'
+
+/** A pay item of the fixed catalogue (GET /api/pay-items). Labels live in the translation files. */
+export interface PayItem {
+  code: ItemCode
+  unit: ItemUnit
+}
+
+/** Hours and days are strings with up to 2 decimals, amounts with 3. */
+export interface PayInput {
+  itemCode: ItemCode
+  value: string
+}
+
+export interface InputRow {
+  number: string
+  fullName: string
+  /** Set only when the person joins or leaves during the period. */
+  joinedOn: string | null
+  leavesOn: string | null
+  inputs: PayInput[]
+}
+
+/** One period as GET /api/periods/{period}/inputs returns it. */
+export interface PeriodInputs {
+  period: string
+  locked: boolean
+  employees: InputRow[]
+}
+
+export type InputError = 'AMOUNT_FORMAT' | 'QUANTITY_FORMAT' | 'ABSENCE_MAX'
+
+const MAX_ABSENCE_DAYS = 26
+
+/** Checks the typed value before it is sent; the API checks it again. */
+export function validateInput(
+  item: PayItem,
+  text: string,
+): { value: string | null; error: InputError | null } {
+  const value = text.trim().replace(',', '.')
+  const decimals = item.unit === 'AMOUNT' ? 3 : 2
+  const format = new RegExp(`^\\d+(\\.\\d{1,${decimals}})?$`)
+  if (!format.test(value) || /^0*(\.0*)?$/.test(value)) {
+    return { value: null, error: item.unit === 'AMOUNT' ? 'AMOUNT_FORMAT' : 'QUANTITY_FORMAT' }
+  }
+  if (item.code === 'UNPAID_ABSENCE' && Number(value) > MAX_ABSENCE_DAYS) {
+    return { value: null, error: 'ABSENCE_MAX' }
+  }
+  return { value, error: null }
+}

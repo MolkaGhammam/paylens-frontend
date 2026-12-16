@@ -40,3 +40,15 @@ build/
 node_modules/
 coverage/
 *.tsbuildinfo
+
+# More key and credential files
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+
+# Browser test output
+playwright-report/
+test-results/

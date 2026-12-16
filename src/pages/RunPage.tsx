@@ -10,11 +10,24 @@ import { ErrorLine } from '../components/ErrorLine'
 import { capitalize, formatFullDate, localTime, monthName, parsePeriod, periodLabel } from '../i18n/dates'
 import { CheckStep } from '../runs/CheckStep'
 import { approveRun, calculateRun, useRun, type RunChange } from '../runs/runs'
+import { WhatChanged } from '../runs/WhatChanged'
 import { ApiError } from '../api'
 import { NotFoundPage } from './NotFoundPage'
 import './RunPage.css'
 
 type Step = 1 | 2 | 3 | 4
+
+/** A refused calculation names the people to check; any other error is one short line. */
+function ActionError({ error }: { error: ApiError }) {
+  const { t } = useTranslation()
+  if (error.code === 'NEGATIVE_NET' && error.employees.length > 0)
+    return (
+      <p className="run__refused" role="alert">
+        {t('run.negativeNet', { names: error.employees.join(', ') })}
+      </p>
+    )
+  return <ErrorLine code={error.code} />
+}
 
 function ChangeText({ change }: { change: RunChange }) {
   const { from, to, employeeName: name } = change
@@ -37,7 +50,8 @@ export function RunPage() {
   const { period = '' } = useParams()
   const [step, setStep] = useState<Step>(1)
   const [busy, setBusy] = useState(false)
-  const [actionError, setActionError] = useState<string>()
+  const [actionError, setActionError] = useState<ApiError>()
+  const [changesOpen, setChangesOpen] = useState(true)
   const { data: live, error, reload } = useRun(period)
 
   const parts = parsePeriod(period)
@@ -68,7 +82,7 @@ export function RunPage() {
       await send(period)
       reload()
     } catch (e) {
-      setActionError(e instanceof ApiError ? e.code : 'UNKNOWN')
+      setActionError(e instanceof ApiError ? e : new ApiError(0, 'UNKNOWN'))
     } finally {
       setBusy(false)
     }
@@ -141,7 +155,7 @@ export function RunPage() {
                   <Button onClick={() => act(calculateRun)} disabled={busy}>
                     {t('run.calculate')}
                   </Button>
-                  {actionError && <ErrorLine code={actionError} />}
+                  {actionError && <ActionError error={actionError} />}
                 </>
               ) : (
                 <div className="run__summary">
@@ -151,7 +165,30 @@ export function RunPage() {
                       <MoneyAmount amount={totals.net} />
                     </b>
                   </div>
-                  {comparison && previous && (
+                  {comparison && previous && comparison.lines && (
+                    <>
+                      <button
+                        type="button"
+                        className="run__summary-row run__toggle"
+                        aria-expanded={changesOpen}
+                        onClick={() => setChangesOpen(!changesOpen)}
+                      >
+                        <span>{t('run.comparedWith', { month: monthName(t, previous.month) })}</span>
+                        <span>
+                          <b>
+                            <MoneyAmount amount={comparison.difference} sign="difference" />
+                          </b>
+                          <span className="run__toggle-text">
+                            {t(changesOpen ? 'run.hideChanges' : 'run.whatChanged')}
+                          </span>
+                        </span>
+                      </button>
+                      {changesOpen && (
+                        <WhatChanged lines={comparison.lines} rules={comparison.ruleChanges ?? []} />
+                      )}
+                    </>
+                  )}
+                  {comparison && previous && !comparison.lines && (
                     <div className="run__summary-row">
                       <span>{t('run.comparedWith', { month: monthName(t, previous.month) })}</span>
                       <span>
@@ -159,14 +196,15 @@ export function RunPage() {
                       </span>
                     </div>
                   )}
-                  {comparison?.changes.map((change, index) => (
-                    <div key={change.employeeName} className="run__summary-row">
-                      <span>{index === 0 && t('run.why')}</span>
-                      <span>
-                        <ChangeText change={change} />
-                      </span>
-                    </div>
-                  ))}
+                  {!comparison?.lines &&
+                    comparison?.changes.map((change, index) => (
+                      <div key={change.employeeName} className="run__summary-row">
+                        <span>{index === 0 && t('run.why')}</span>
+                        <span>
+                          <ChangeText change={change} />
+                        </span>
+                      </div>
+                    ))}
                   <div className="run__summary-row">
                     <span>{t('run.employerCost')}</span>
                     <span>
@@ -189,7 +227,7 @@ export function RunPage() {
           <>
             <div className="card run__panel">
               <p className="run__prompt">{t('run.approvePrompt', { count: totals?.headcount ?? 0 })}</p>
-              {actionError && <ErrorLine code={actionError} />}
+              {actionError && <ActionError error={actionError} />}
             </div>
             <div className="run__actions">
               <Button variant="secondary" onClick={() => go(2)}>

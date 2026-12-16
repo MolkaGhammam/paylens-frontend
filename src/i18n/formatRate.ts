@@ -15,3 +15,6 @@ export function fractionToPercent(fraction: string): string {
   const after = digits.slice(point).replace(/0+$/, '')
   return after ? `${before}.${after}` : before
 }
+
+/** Hours and days show up to 2 decimals, like rates. */
+export const formatQuantity = formatRate

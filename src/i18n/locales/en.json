@@ -28,7 +28,8 @@
     "users": "Users",
     "company": "Company",
     "signOut": "Sign out",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "inputs": "Monthly inputs"
   },
   "welcome": {
     "titleLine1": "Your pay,",
@@ -151,7 +152,8 @@
     "tapHint": "Tap a step for details · rules {{version}}",
     "details": "Why these amounts",
     "months": "Month",
-    "doorTopPhone": "{{period}} · net pay, {{currency}}"
+    "doorTopPhone": "{{period}} · net pay, {{currency}}",
+    "afterTax": "After tax"
   },
   "why": {
     "MONTHLY_SALARY": "Monthly salary in your contract",
@@ -161,6 +163,23 @@
     "IRPP": "Income tax, IRPP",
     "CSS": "Solidarity contribution, CSS",
     "ANNUAL_TAXABLE": "On yearly taxable income of",
+    "BASE_SALARY": "Base salary",
+    "DAYS_PAID": "{{paid}} of {{days}} days paid: {{formula}}",
+    "SEGMENTS": "{{formula}}",
+    "BONUS": "Bonus",
+    "OVERTIME": "Overtime",
+    "OVERTIME_CALC": "{{hours}} h × {{salary}} ÷ {{hoursPerMonth}} × {{factor}} = {{amount}}",
+    "UNPAID_ABSENCE": "Unpaid absence",
+    "ABSENCE_CALC_one": "{{days}} day × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "ABSENCE_CALC_other": "{{days}} days × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "IRPP_SPLIT": "{{regular}} on your salary + {{oneOff}} on {{items}}, taxed once",
+    "IRPP_SPLIT_less": "{{regular}} on your salary − {{oneOff}} for {{items}}, taxed once",
+    "CSS_RATE": "Solidarity contribution, CSS <rate/>% (rules {{version}})",
+    "oneOff": {
+      "BONUS": "your bonus",
+      "OVERTIME": "your overtime",
+      "UNPAID_ABSENCE": "your unpaid absence"
+    },
     "value": {
       "FULL_MONTH": "Full month"
     }
@@ -186,7 +205,9 @@
       "ANNUAL_TAXABLE": "Yearly taxable income",
       "THRESHOLD": "Not due up to",
       "ANNUAL_TAX": "Yearly tax",
-      "THIS_MONTH": "This month"
+      "THIS_MONTH": "This month",
+      "REGULAR_TAX": "Tax on the salary, this month",
+      "ONE_OFF_TAX": "Tax on the one-off amounts"
     },
     "bracket": "From <from/> to <to/> at <rate/>%",
     "bracketTop": "Above <from/> at <rate/>%",
@@ -194,7 +215,8 @@
       "BASE_SALARY": "Your monthly salary for a full month of work.",
       "CNSS_EMPLOYEE": "Gross salary × rate, rounded to the millime.",
       "IRPP": "Yearly income after CNSS, minus professional expenses and the family deduction, gives the yearly taxable income. Each bracket is taxed at its rate. This month's tax is the yearly tax ÷ 12, rounded to the millime.",
-      "CSS": "Yearly taxable income × rate ÷ 12, rounded to the millime, when the yearly taxable income is above the threshold."
+      "CSS": "Yearly taxable income × rate ÷ 12, rounded to the millime, when the yearly taxable income is above the threshold.",
+      "IRPP_ONE_OFF": "The salary is taxed as every month: yearly tax ÷ 12. The one-off amounts are taxed once, at your rate: the yearly tax with them minus the yearly tax without them. Each part is rounded to the millime."
     }
   },
   "hr": {
@@ -226,7 +248,9 @@
       "SINGLE": "Single",
       "HEAD_OF_HOUSEHOLD": "Head of household"
     },
-    "since": "from {{date}}"
+    "since": "from {{date}}",
+    "leavingDate": "Leaving date",
+    "save": "Save"
   },
   "addEmployee": {
     "title": "Add an <strong>employee</strong>",
@@ -318,6 +342,27 @@
       "READY": "Ready",
       "FAMILY_SITUATION_MISSING": "Family situation missing",
       "SALARY_MISSING": "Salary missing"
+    },
+    "readyCount": "{{ready}} of {{total}} ready",
+    "inputsLine_one": "{{count}} input from HR · rules {{version}}",
+    "inputsLine_other": "{{count}} inputs from HR · rules {{version}}",
+    "whatChanged": "What changed",
+    "hideChanges": "Hide",
+    "negativeNet": "{{names}}: net to pay would be negative. Check the salary advance.",
+    "changes": {
+      "JOINED": "{{name}} joined on {{date}}",
+      "LEFT": "{{name}} left on {{date}}",
+      "INPUT": "{{name}}: {{items}}",
+      "item": {
+        "BONUS": "bonus {{value}}",
+        "OVERTIME": "overtime {{value}}",
+        "UNPAID_ABSENCE": "unpaid absence {{value}}",
+        "EXPENSE_REIMBURSEMENT": "expense reimbursement {{value}}",
+        "SALARY_ADVANCE": "salary advance {{value}}"
+      },
+      "rule": {
+        "CSS_RATE": "CSS {{from}}% → {{to}}% (rules {{version}})"
+      }
     }
   },
   "history": {
@@ -348,22 +393,32 @@
   },
   "rules": {
     "title": "Payroll <strong>rules</strong>",
-    "inForce": "Version <strong>{{version}}</strong>, in force from {{from}} to {{to}}.",
-    "source": "Source: Loi de finances 2026 (JORT) and CNSS rates. Version {{next}} starts {{date}}, with CSS at {{cssRate}}%.",
+    "byPeriod": "Each month uses the version in force on its first day.",
+    "tableLabel": "Rule versions",
+    "validity": "{{from}} to {{to}}",
+    "source": "Sources: finance laws 2026 and 2027 (JORT) and CNSS rates. Read-only.",
     "label": {
       "CNSS_EMPLOYEE": "CNSS, employee",
       "CNSS_EMPLOYER": "CNSS, employer",
       "PROFESSIONAL_EXPENSES": "Professional expenses",
       "FAMILY_DEDUCTIONS": "Family deductions",
       "IRPP": "Income tax, IRPP",
-      "CSS": "Solidarity, CSS"
+      "CSS": "Solidarity, CSS",
+      "HOURS_PER_MONTH": "Hours in a month",
+      "OVERTIME_PREMIUM": "Overtime premium",
+      "DAYS_PER_MONTH": "Working days in a month"
     },
     "value": {
       "RATE": "{{rate}}%",
       "PROFESSIONAL_EXPENSES": "{{rate}}%, max <cap/> a year",
       "FAMILY_DEDUCTIONS": "<head/> head of household, <child/> per child (max {{max}})",
       "IRPP": "{{brackets}} brackets, {{from}}% to {{to}}%",
-      "CSS": "{{rate}}% if yearly income above <threshold/>"
+      "CSS": "{{rate}}% if yearly income above <threshold/>",
+      "OVERTIME_PREMIUM": "+{{rate}}%",
+      "HOURS_PER_MONTH_one": "{{count}} hour",
+      "HOURS_PER_MONTH_other": "{{count}} hours",
+      "DAYS_PER_MONTH_one": "{{count}} day",
+      "DAYS_PER_MONTH_other": "{{count}} days"
     }
   },
   "users": {
@@ -393,5 +448,44 @@
     "RUN_NOT_READY": "Someone is not ready yet. Check again first.",
     "RUN_NOT_CALCULATED": "Calculate the run before approving it.",
     "RUN_APPROVED": "This run is already approved. It can no longer change."
+  },
+  "inputs": {
+    "title": "Monthly inputs",
+    "count_one": "<strong>{{count}}</strong> input",
+    "count_other": "<strong>{{count}}</strong> inputs",
+    "months": "Month",
+    "locked": "{{month}} is approved and locked.",
+    "leaves": "Leaves {{date}}",
+    "joined": "Joined {{date}}",
+    "edit": "Edit",
+    "add": "Add",
+    "save": "Save",
+    "back": "Back",
+    "remove": "Remove",
+    "steps": {
+      "item": "Item",
+      "value": "Value"
+    },
+    "unit": {
+      "HOURS": "h",
+      "DAYS": "days"
+    },
+    "quantity": {
+      "HOURS": "{{value}} h",
+      "DAYS_one": "{{value}} day",
+      "DAYS_other": "{{value}} days"
+    },
+    "error": {
+      "AMOUNT_FORMAT": "Enter a number above 0, with at most 3 decimals.",
+      "QUANTITY_FORMAT": "Enter a number above 0, with at most 2 decimals.",
+      "ABSENCE_MAX": "Unpaid absence is at most 26 days."
+    },
+    "item": {
+      "BONUS": "Bonus",
+      "OVERTIME": "Overtime",
+      "UNPAID_ABSENCE": "Unpaid absence",
+      "EXPENSE_REIMBURSEMENT": "Expense reimbursement",
+      "SALARY_ADVANCE": "Salary advance"
+    }
   }
 }

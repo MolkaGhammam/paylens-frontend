@@ -1,4 +1,5 @@
 import { api } from '../api'
+import type { ItemCode, PayInput } from '../inputs/inputs'
 import { useApi } from '../useApi'
 
 export type RunStatus = 'DRAFT' | 'CALCULATED' | 'APPROVED'
@@ -18,6 +19,10 @@ export interface RunPerson {
   fullName: string
   gross: string | null
   status: PersonStatus
+  /** Phase 2: the month's inputs and a join or leave date within the month. */
+  inputs?: ItemCode[]
+  joinedOn?: string | null
+  leavesOn?: string | null
 }
 
 export interface Run {
@@ -27,6 +32,8 @@ export interface Run {
   readyCount: number
   total: number
   employees: RunPerson[]
+  /** Phase 2: how many inputs HR entered for the month. */
+  inputCount?: number
   /** Null until the run is calculated. */
   totals: RunTotals | null
   /** Null while the run is a draft, or when the month before has no calculated run. */
@@ -42,10 +49,34 @@ export interface RunChange {
   to: string | null
 }
 
+export type ChangeReason = 'JOINED' | 'LEFT' | 'INPUT' | 'SALARY_CHANGED'
+
+/** One person whose net pay moved since last month, and why. on is the join or leave date. */
+export interface ChangeLine {
+  employeeName: string
+  reason: ChangeReason
+  difference: string
+  on: string | null
+  inputs: PayInput[]
+  from: string | null
+  to: string | null
+}
+
+/** A rule whose value differs from last month's version. Rates are fractions ("0.005"). */
+export interface RuleChange {
+  code: 'CSS_RATE'
+  from: string
+  to: string
+  version: string
+}
+
 export interface RunComparison {
   previousPeriod: string
   difference: string
   changes: RunChange[]
+  /** Phase 2: one line per person whose net changed, biggest first, and the rules that changed. */
+  lines?: ChangeLine[]
+  ruleChanges?: RuleChange[]
 }
 
 export interface RunApproval {

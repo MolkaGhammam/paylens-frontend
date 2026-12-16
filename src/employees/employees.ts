@@ -13,6 +13,8 @@ export interface Employee {
   familySituation: FamilySituation | null
   children: number | null
   salary: { gross: string; since: string; previousGross: string | null } | null
+  /** Phase 2: every salary, newest first; a raise can start on any day. */
+  salaries?: { gross: string; from: string }[]
 }
 
 export interface EmployeeDetails {

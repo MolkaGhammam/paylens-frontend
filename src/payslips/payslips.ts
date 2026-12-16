@@ -1,4 +1,5 @@
 import { useApi } from '../useApi'
+import { grossWhy, irppSplit, irppSplitRows } from './lines'
 
 export type PayslipStatus = 'APPROVED' | 'NOT_READY'
 
@@ -23,8 +24,21 @@ export interface PayslipRow {
 
 /** A stored line. inputs hold exact decimal strings, as saved at calculation time. */
 export interface PayslipLine {
-  code: 'BASE_SALARY' | 'CNSS_EMPLOYEE' | 'IRPP' | 'CSS' | 'NET_PAY' | 'CNSS_EMPLOYER' | 'EMPLOYER_COST'
-  section: 'EARNINGS' | 'DEDUCTIONS' | 'NET' | 'EMPLOYER'
+  code:
+    | 'BASE_SALARY'
+    | 'BONUS'
+    | 'OVERTIME'
+    | 'UNPAID_ABSENCE'
+    | 'CNSS_EMPLOYEE'
+    | 'IRPP'
+    | 'CSS'
+    | 'EXPENSE_REIMBURSEMENT'
+    | 'SALARY_ADVANCE'
+    | 'NET_PAY'
+    | 'CNSS_EMPLOYER'
+    | 'EMPLOYER_COST'
+  section: 'EARNINGS' | 'DEDUCTIONS' | 'AFTER_TAX' | 'NET' | 'EMPLOYER'
+  /** Signed: unpaid absence and salary advance are negative. */
   amount: string
   inputs: Record<string, unknown>
 }
@@ -43,11 +57,47 @@ export interface Payslip {
   calculatedAt: string | null
   comparison: Comparison | null
   lines: PayslipLine[] | null
+  /** Phase 2: calendar days employed in the month, and days in the month. */
+  daysPaid?: number
+  daysInPeriod?: number
+}
+
+/** One salary over part of the month, as stored on BASE_SALARY. */
+export interface Segment {
+  from: string
+  to: string
+  salary: string
+  days: number
 }
 
 export interface WhyItem {
-  code: 'MONTHLY_SALARY' | 'DAYS_WORKED' | 'CNSS_CALC' | 'CNSS_COVERS' | 'IRPP' | 'CSS' | 'ANNUAL_TAXABLE'
+  code:
+    | 'MONTHLY_SALARY'
+    | 'DAYS_WORKED'
+    | 'BASE_SALARY'
+    | 'DAYS_PAID'
+    | 'SEGMENTS'
+    | 'BONUS'
+    | 'OVERTIME'
+    | 'OVERTIME_CALC'
+    | 'UNPAID_ABSENCE'
+    | 'ABSENCE_CALC'
+    | 'CNSS_CALC'
+    | 'CNSS_COVERS'
+    | 'IRPP'
+    | 'IRPP_SPLIT'
+    | 'CSS'
+    | 'ANNUAL_TAXABLE'
   amount?: string
+  /** A smaller grey line that explains the one above. */
+  quiet?: boolean
+  /** Sentence values: money gets 3 decimals, quantities up to 2, the rest is shown as is. */
+  money?: Record<string, string>
+  quantities?: Record<string, string>
+  plain?: Record<string, string>
+  segments?: Segment[]
+  /** IRPP_SPLIT: the one-off lines the tax was split for. */
+  items?: PayslipLine['code'][]
   /** For CNSS_CALC: the base amount and the rate as a fraction ("0.096800"). */
   base?: string
   rate?: string
@@ -75,6 +125,8 @@ export interface ExplainRow {
     | 'THRESHOLD'
     | 'ANNUAL_TAX'
     | 'THIS_MONTH'
+    | 'REGULAR_TAX'
+    | 'ONE_OFF_TAX'
   amount?: string
   /** A fraction, as stored ("0.096800"). */
   rate?: string
@@ -88,6 +140,8 @@ export interface Explanation {
   /** IRPP only: the yearly scale, then the rows that follow from it. */
   brackets?: Bracket[]
   after?: ExplainRow[]
+  /** The formula in words, when it differs from the rule's usual one. */
+  formula?: 'IRPP_ONE_OFF'
 }
 
 export interface PayslipStep {
@@ -120,11 +174,8 @@ export function stepsOf(payslip: Payslip): PayslipStep[] {
     {
       code: 'GROSS',
       kind: 'EARNING',
-      amount: base.amount,
-      why: [
-        { code: 'MONTHLY_SALARY', amount: base.amount },
-        { code: 'DAYS_WORKED', valueCode: 'FULL_MONTH' },
-      ],
+      amount: payslip.gross ?? base.amount,
+      why: grossWhy(payslip, lines),
       explain: [{ rule: 'BASE_SALARY', rows: [{ code: 'MONTHLY_SALARY', amount: base.amount }] }],
     },
     {
@@ -157,8 +208,14 @@ export function stepsOf(payslip: Payslip): PayslipStep[] {
       amount: payslip.taxes,
       why: [
         { code: 'IRPP', amount: irpp.amount },
-        { code: 'CSS', amount: css.amount },
-        { code: 'ANNUAL_TAXABLE', amount: input(irpp, 'annualTaxable') },
+        ...irppSplit(irpp),
+        {
+          code: 'CSS',
+          amount: css.amount,
+          rate: input(css, 'rate'),
+          plain: { version: payslip.ruleVersion ?? '' },
+        },
+        { code: 'ANNUAL_TAXABLE', amount: input(irpp, 'annualTaxable'), quiet: true },
       ],
       explain: [
         {
@@ -172,8 +229,10 @@ export function stepsOf(payslip: Payslip): PayslipStep[] {
           brackets: irpp.inputs.brackets as Bracket[],
           after: [
             { code: 'ANNUAL_TAX', amount: input(irpp, 'annualTax') },
+            ...irppSplitRows(irpp),
             { code: 'THIS_MONTH', amount: irpp.amount },
           ],
+          formula: irpp.inputs.oneOffTax ? 'IRPP_ONE_OFF' : undefined,
         },
         {
           rule: 'CSS',

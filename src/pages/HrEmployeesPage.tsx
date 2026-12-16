@@ -6,7 +6,7 @@ import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
 import { StatusPill, type PillTone } from '../components/StatusPill'
 import { readiness, useEmployees, type ReadinessCode } from '../employees/employees'
-import { formatFullDate } from '../i18n/dates'
+import { formatDayMonth, formatFullDate } from '../i18n/dates'
 import './HrEmployeesPage.css'
 
 const TONE: Record<ReadinessCode, PillTone> = {
@@ -55,9 +55,15 @@ export function HrEmployeesPage() {
               <Link key={employee.number} to={`/hr/employees/${employee.number}`} className="row">
                 <span className="hr__number">{employee.number}</span>
                 <span className="hr__name">{employee.fullName}</span>
-                <StatusPill tone={TONE[status]}>
-                  {t(`hr.status.${status}`, { date: formatFullDate(t, employee.hireDate) })}
-                </StatusPill>
+                {employee.endDate ? (
+                  <StatusPill tone="neutral">
+                    {t('inputs.leaves', { date: formatDayMonth(t, employee.endDate) })}
+                  </StatusPill>
+                ) : (
+                  <StatusPill tone={TONE[status]}>
+                    {t(`hr.status.${status}`, { date: formatFullDate(t, employee.hireDate) })}
+                  </StatusPill>
+                )}
                 <span className="hr__gross numeric-end">
                   {employee.salary && <MoneyAmount amount={employee.salary.gross} />}
                 </span>

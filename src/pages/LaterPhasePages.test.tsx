@@ -34,41 +34,43 @@ describe('My details screen', () => {
 })
 
 describe('Payroll rules screen', () => {
-  it('shows version 2026.1 and its validity dates', () => {
+  const row = (label: string) =>
+    screen.getByRole('rowheader', { name: label }).closest('[role="row"]') as HTMLElement
+
+  it('shows versions 2026.1 and 2027.1 side by side, with their validity dates', () => {
     renderApp('/payroll/rules', 'leila')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Payroll rules')
-    expect(screen.getByText(/in force from/)).toHaveTextContent(
-      'Version 2026.1, in force from 1 January to 31 December 2026.',
-    )
+    const heads = screen.getAllByRole('columnheader')
+    expect(heads[1]).toHaveTextContent('2026.11 January to 31 December 2026')
+    expect(heads[2]).toHaveTextContent('2027.11 January to 31 December 2027')
   })
 
-  it('lists the six rules with their 2026 values', () => {
+  it('lists every rule with its value in each version', () => {
     renderApp('/payroll/rules', 'leila')
-    const rows = screen.getAllByText(/CNSS|Professional|Family|Income tax|Solidarity/, {
-      selector: '.rules__label',
-    })
-    expect(rows).toHaveLength(6)
-    const card = rows[0].closest('.card') as HTMLElement
-    expect(card).toHaveTextContent('CNSS, employee9.68%')
-    expect(card).toHaveTextContent('CNSS, employer17.07%')
-    expect(card).toHaveTextContent('Professional expenses10%, max 2,000.000 a year')
-    expect(card).toHaveTextContent('Family deductions300.000 head of household, 100.000 per child (max 4)')
-    expect(card).toHaveTextContent('Income tax, IRPP8 brackets, 0% to 40%')
-    expect(card).toHaveTextContent('Solidarity, CSS0.5% if yearly income above 5,000.000')
+    expect(screen.getAllByRole('rowheader')).toHaveLength(9)
+    expect(row('CNSS, employee')).toHaveTextContent('9.68%9.68%')
+    expect(row('CNSS, employer')).toHaveTextContent('17.07%17.07%')
+    expect(row('Professional expenses')).toHaveTextContent('10%, max 2,000.000 a year')
+    expect(row('Family deductions')).toHaveTextContent('300.000 head of household, 100.000 per child (max 4)')
+    expect(row('Income tax, IRPP')).toHaveTextContent('8 brackets, 0% to 40%')
+    expect(row('Hours in a month')).toHaveTextContent('208 hours208 hours')
+    expect(row('Overtime premium')).toHaveTextContent('+75%+75%')
+    expect(row('Working days in a month')).toHaveTextContent('26 days26 days')
   })
 
-  it('says where the rates come from and when the next version starts', () => {
+  it('marks the one rule that changes: CSS goes from 0.5% to 1%', () => {
     renderApp('/payroll/rules', 'leila')
-    expect(screen.getByText(/Source: Loi de finances 2026/)).toHaveTextContent(
-      'Version 2027.1 starts 1 January 2027, with CSS at 1%.',
-    )
+    const css = row('Solidarity, CSS')
+    expect(css).toHaveTextContent('0.5% if yearly income above 5,000.0001% if yearly income above 5,000.000')
+    expect(css).toHaveClass('rules__row--changed')
+    expect(row('CNSS, employee')).not.toHaveClass('rules__row--changed')
   })
 
   it('formats rates the French way', async () => {
     renderApp('/payroll/rules', 'leila')
     await userEvent.click(screen.getByRole('button', { name: 'Français' }))
-    expect(screen.getByText(/en vigueur du/)).toHaveTextContent('en vigueur du 1 janvier au 31 décembre 2026')
-    expect(screen.getByText('CNSS, salarié').closest('.row')).toHaveTextContent('9,68 %')
+    expect(screen.getAllByRole('columnheader')[1]).toHaveTextContent('du 1 janvier au 31 décembre 2026')
+    expect(row('CNSS, salarié')).toHaveTextContent('9,68 %')
   })
 })
 

@@ -1,0 +1,24 @@
+.month-toggle {
+  display: flex;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+
+.month-toggle__button {
+  font: inherit;
+  font-size: 14px;
+  background: none;
+  border: 0;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.month-toggle__button[aria-pressed='true'] {
+  background: var(--blue);
+  color: #fff;
+}

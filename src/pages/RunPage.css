@@ -97,3 +97,79 @@
 .run__summary-row b {
   font-weight: 600;
 }
+
+.run__ready-line {
+  margin: 0 0 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.run__ready-line b {
+  font-weight: 600;
+}
+
+.run__inputs,
+.run__person-note {
+  color: var(--muted);
+}
+
+.run__person-note {
+  font-size: 13px;
+}
+
+.run__toggle {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  cursor: pointer;
+  text-align: start;
+}
+
+.run__toggle b {
+  font-weight: 600;
+}
+
+.run__toggle-text {
+  color: var(--blue);
+  font-size: 14px;
+  margin-inline-start: 10px;
+}
+
+.run__changes {
+  background: var(--row-hover);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.run__change {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  border-block-end: 1px solid var(--line);
+}
+
+.run__change b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.run__change--rule {
+  color: var(--muted);
+  border-block-end: 0;
+}
+
+.run__refused {
+  margin: 0;
+  background: var(--attention-bg);
+  color: var(--attention-fg);
+  border: 1px solid var(--attention-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}

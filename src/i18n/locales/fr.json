@@ -28,7 +28,8 @@
     "users": "Utilisateurs",
     "company": "Société",
     "signOut": "Se déconnecter",
-    "signIn": "Se connecter"
+    "signIn": "Se connecter",
+    "inputs": "Éléments variables"
   },
   "welcome": {
     "titleLine1": "Votre paie,",
@@ -151,7 +152,8 @@
     "tapHint": "Touchez une étape pour les détails · règles {{version}}",
     "details": "Pourquoi ces montants",
     "months": "Mois",
-    "doorTopPhone": "{{period}} · net à payer, {{currency}}"
+    "doorTopPhone": "{{period}} · net à payer, {{currency}}",
+    "afterTax": "Après impôt"
   },
   "why": {
     "MONTHLY_SALARY": "Salaire mensuel de votre contrat",
@@ -161,6 +163,24 @@
     "IRPP": "Impôt sur le revenu, IRPP",
     "CSS": "Contribution sociale de solidarité, CSS",
     "ANNUAL_TAXABLE": "Sur un revenu annuel imposable de",
+    "BASE_SALARY": "Salaire de base",
+    "DAYS_PAID": "{{paid}} jours payés sur {{days}} : {{formula}}",
+    "SEGMENTS": "{{formula}}",
+    "BONUS": "Prime",
+    "OVERTIME": "Heures supplémentaires",
+    "OVERTIME_CALC": "{{hours}} h × {{salary}} ÷ {{hoursPerMonth}} × {{factor}} = {{amount}}",
+    "UNPAID_ABSENCE": "Absence non payée",
+    "ABSENCE_CALC_one": "{{days}} jour × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "ABSENCE_CALC_many": "{{days}} jours × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "ABSENCE_CALC_other": "{{days}} jours × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "IRPP_SPLIT": "{{regular}} sur votre salaire + {{oneOff}} sur {{items}}, imposée une seule fois",
+    "IRPP_SPLIT_less": "{{regular}} sur votre salaire − {{oneOff}} pour {{items}}, en une seule fois",
+    "CSS_RATE": "Contribution sociale de solidarité, CSS <rate/> % (règles {{version}})",
+    "oneOff": {
+      "BONUS": "votre prime",
+      "OVERTIME": "vos heures supplémentaires",
+      "UNPAID_ABSENCE": "votre absence non payée"
+    },
     "value": {
       "FULL_MONTH": "Mois complet"
     }
@@ -186,7 +206,9 @@
       "ANNUAL_TAXABLE": "Revenu annuel imposable",
       "THRESHOLD": "Non due jusqu'à",
       "ANNUAL_TAX": "Impôt annuel",
-      "THIS_MONTH": "Ce mois-ci"
+      "THIS_MONTH": "Ce mois-ci",
+      "REGULAR_TAX": "Impôt sur le salaire, ce mois-ci",
+      "ONE_OFF_TAX": "Impôt sur les montants ponctuels"
     },
     "bracket": "De <from/> à <to/> au taux de <rate/> %",
     "bracketTop": "Au-delà de <from/> au taux de <rate/> %",
@@ -194,7 +216,8 @@
       "BASE_SALARY": "Votre salaire mensuel pour un mois complet de travail.",
       "CNSS_EMPLOYEE": "Salaire brut × taux, arrondi au millime.",
       "IRPP": "Le revenu annuel après CNSS, moins les frais professionnels et la déduction pour charges de famille, donne le revenu annuel imposable. Chaque tranche est imposée à son taux. L'impôt du mois est l'impôt annuel ÷ 12, arrondi au millime.",
-      "CSS": "Revenu annuel imposable × taux ÷ 12, arrondi au millime, si le revenu annuel imposable dépasse le seuil."
+      "CSS": "Revenu annuel imposable × taux ÷ 12, arrondi au millime, si le revenu annuel imposable dépasse le seuil.",
+      "IRPP_ONE_OFF": "Le salaire est imposé comme chaque mois : impôt annuel ÷ 12. Les montants ponctuels sont imposés une seule fois, à votre taux : l'impôt annuel avec eux moins l'impôt annuel sans eux. Chaque part est arrondie au millime."
     }
   },
   "hr": {
@@ -226,7 +249,9 @@
       "SINGLE": "Célibataire",
       "HEAD_OF_HOUSEHOLD": "Chef de famille"
     },
-    "since": "depuis le {{date}}"
+    "since": "depuis le {{date}}",
+    "leavingDate": "Date de sortie",
+    "save": "Enregistrer"
   },
   "addEmployee": {
     "title": "Ajouter un <strong>employé</strong>",
@@ -323,6 +348,28 @@
       "READY": "Prêt",
       "FAMILY_SITUATION_MISSING": "Situation familiale manquante",
       "SALARY_MISSING": "Salaire manquant"
+    },
+    "readyCount": "{{ready}} sur {{total}} prêts",
+    "inputsLine_one": "{{count}} élément de la RH · règles {{version}}",
+    "inputsLine_many": "{{count}} éléments de la RH · règles {{version}}",
+    "inputsLine_other": "{{count}} éléments de la RH · règles {{version}}",
+    "whatChanged": "Ce qui a changé",
+    "hideChanges": "Masquer",
+    "negativeNet": "{{names}} : le net à payer serait négatif. Vérifiez l'avance sur salaire.",
+    "changes": {
+      "JOINED": "{{name}} est entré le {{date}}",
+      "LEFT": "{{name}} est sorti le {{date}}",
+      "INPUT": "{{name}} : {{items}}",
+      "item": {
+        "BONUS": "prime {{value}}",
+        "OVERTIME": "heures supplémentaires {{value}}",
+        "UNPAID_ABSENCE": "absence non payée {{value}}",
+        "EXPENSE_REIMBURSEMENT": "remboursement de frais {{value}}",
+        "SALARY_ADVANCE": "avance sur salaire {{value}}"
+      },
+      "rule": {
+        "CSS_RATE": "CSS {{from}} % → {{to}} % (règles {{version}})"
+      }
     }
   },
   "history": {
@@ -355,22 +402,34 @@
   },
   "rules": {
     "title": "Règles de <strong>paie</strong>",
-    "inForce": "Version <strong>{{version}}</strong>, en vigueur du {{from}} au {{to}}.",
-    "source": "Source : Loi de finances 2026 (JORT) et taux CNSS. La version {{next}} commence le {{date}}, avec la CSS à {{cssRate}} %.",
+    "byPeriod": "Chaque mois utilise la version en vigueur le premier jour.",
+    "tableLabel": "Versions des règles",
+    "validity": "du {{from}} au {{to}}",
+    "source": "Sources : lois de finances 2026 et 2027 (JORT) et taux CNSS. Lecture seule.",
     "label": {
       "CNSS_EMPLOYEE": "CNSS, salarié",
       "CNSS_EMPLOYER": "CNSS, employeur",
       "PROFESSIONAL_EXPENSES": "Frais professionnels",
       "FAMILY_DEDUCTIONS": "Déductions familiales",
       "IRPP": "Impôt sur le revenu, IRPP",
-      "CSS": "Solidarité, CSS"
+      "CSS": "Solidarité, CSS",
+      "HOURS_PER_MONTH": "Heures par mois",
+      "OVERTIME_PREMIUM": "Majoration des heures supplémentaires",
+      "DAYS_PER_MONTH": "Jours ouvrables par mois"
     },
     "value": {
       "RATE": "{{rate}} %",
       "PROFESSIONAL_EXPENSES": "{{rate}} %, plafonné à <cap/> par an",
       "FAMILY_DEDUCTIONS": "<head/> chef de famille, <child/> par enfant (max {{max}})",
       "IRPP": "{{brackets}} tranches, de {{from}} % à {{to}} %",
-      "CSS": "{{rate}} % si le revenu annuel dépasse <threshold/>"
+      "CSS": "{{rate}} % si le revenu annuel dépasse <threshold/>",
+      "OVERTIME_PREMIUM": "+{{rate}} %",
+      "HOURS_PER_MONTH_one": "{{count}} heure",
+      "HOURS_PER_MONTH_many": "{{count}} heures",
+      "HOURS_PER_MONTH_other": "{{count}} heures",
+      "DAYS_PER_MONTH_one": "{{count}} jour",
+      "DAYS_PER_MONTH_many": "{{count}} jours",
+      "DAYS_PER_MONTH_other": "{{count}} jours"
     }
   },
   "users": {
@@ -400,5 +459,46 @@
     "RUN_NOT_READY": "Un employé n'est pas encore prêt. Vérifiez à nouveau d'abord.",
     "RUN_NOT_CALCULATED": "Calculez la paie avant de l'approuver.",
     "RUN_APPROVED": "Cette paie est déjà approuvée. Elle ne peut plus changer."
+  },
+  "inputs": {
+    "title": "Éléments variables",
+    "count_one": "<strong>{{count}}</strong> élément",
+    "count_many": "<strong>{{count}}</strong> éléments",
+    "count_other": "<strong>{{count}}</strong> éléments",
+    "months": "Mois",
+    "locked": "{{month}} est approuvé et verrouillé.",
+    "leaves": "Sort le {{date}}",
+    "joined": "Entré le {{date}}",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "save": "Enregistrer",
+    "back": "Retour",
+    "remove": "Supprimer",
+    "steps": {
+      "item": "Élément",
+      "value": "Valeur"
+    },
+    "unit": {
+      "HOURS": "h",
+      "DAYS": "jours"
+    },
+    "quantity": {
+      "HOURS": "{{value}} h",
+      "DAYS_one": "{{value}} jour",
+      "DAYS_many": "{{value}} jours",
+      "DAYS_other": "{{value}} jours"
+    },
+    "error": {
+      "AMOUNT_FORMAT": "Saisissez un nombre supérieur à 0, avec 3 décimales au plus.",
+      "QUANTITY_FORMAT": "Saisissez un nombre supérieur à 0, avec 2 décimales au plus.",
+      "ABSENCE_MAX": "L'absence non payée est de 26 jours au plus."
+    },
+    "item": {
+      "BONUS": "Prime",
+      "OVERTIME": "Heures supplémentaires",
+      "UNPAID_ABSENCE": "Absence non payée",
+      "EXPENSE_REIMBURSEMENT": "Remboursement de frais",
+      "SALARY_ADVANCE": "Avance sur salaire"
+    }
   }
 }

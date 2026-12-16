@@ -15,13 +15,36 @@
   font-weight: 600;
 }
 
-.rules__label {
-  flex: 1 1 auto;
+.rules__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 12px 20px;
+  border-block-end: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.rules__row:last-child {
+  border-block-end: 0;
+}
+
+.rules__row--head {
+  align-items: end;
+}
+
+.rules__row--changed {
+  background: var(--lavender);
 }
 
 .rules__value {
   font-weight: 600;
-  text-align: end;
+}
+
+.rules__dates {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .rules__source {

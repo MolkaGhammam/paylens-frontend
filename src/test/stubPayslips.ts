@@ -137,3 +137,99 @@ export function stubPayslips() {
     'GET /api/me/payslips/2025-01': { status: 404, body: { code: 'PAYSLIP_NOT_FOUND' } },
   })
 }
+
+const line = (
+  code: PayslipLine['code'],
+  section: PayslipLine['section'],
+  amount: string,
+  inputs: Record<string, unknown> = {},
+): PayslipLine => ({ code, section, amount, inputs })
+
+const month = (salary: string, to: string, days: number) => ({
+  segments: [{ from: '2027-01-01', to, salary, days }],
+  daysInMonth: 31,
+})
+
+const january = (rest: Pick<Payslip, 'netPay' | 'gross' | 'taxes' | 'comparison' | 'lines'>): Payslip => ({
+  ...rest,
+  period: '2027-01',
+  status: 'APPROVED',
+  employerCost: null,
+  paidOn: '2027-01-31',
+  ruleVersion: '2027.1',
+  ruleValidFrom: '2027-01-01',
+  calculatedAt: '2027-01-28T09:15:00Z',
+})
+
+const css = (annualTaxable: string) => ({ annualTaxable, rate: '0.010000', threshold: '5000.000' })
+
+/** January 2027 as the Phase 2 API returns it: Amira's bonus, and Walid who leaves on 15 January. */
+export const JANUARY_PAYSLIPS: Record<'amira' | 'walid', Payslip> = {
+  amira: {
+    ...january({
+      netPay: '2447.226',
+      gross: '3500.000',
+      taxes: '713.974',
+      comparison: { ...NOVEMBER_RAISE, code: 'NET_CHANGE', previousPeriod: '2026-12', difference: '285.342' },
+      lines: [
+        line('BASE_SALARY', 'EARNINGS', '3000.000', month('3000.000', '2027-01-31', 31)),
+        line('BONUS', 'EARNINGS', '500.000', { amount: '500.000' }),
+        line('CNSS_EMPLOYEE', 'DEDUCTIONS', '338.800', { base: '3500.000', rate: '0.096800' }),
+        line('IRPP', 'DEDUCTIONS', '684.029', {
+          ...NOVEMBER_IRPP,
+          annualTax: '6569.044000000000',
+          regularTax: '535.001',
+          oneOffTax: '149.028',
+          oneOffItems: ['BONUS'],
+        }),
+        line('CSS', 'DEDUCTIONS', '29.945', css('30515.200000')),
+        line('NET_PAY', 'NET', '2447.226'),
+      ],
+    }),
+    daysPaid: 31,
+    daysInPeriod: 31,
+  },
+  walid: {
+    ...january({
+      netPay: '757.939',
+      gross: '1161.290',
+      taxes: '90.938',
+      comparison: {
+        ...NOVEMBER_RAISE,
+        code: 'NET_CHANGE',
+        previousPeriod: '2026-12',
+        difference: '-1038.766',
+      },
+      lines: [
+        line('BASE_SALARY', 'EARNINGS', '1161.290', month('2400.000', '2027-01-15', 15)),
+        line('CNSS_EMPLOYEE', 'DEDUCTIONS', '112.413', { base: '1161.290', rate: '0.096800' }),
+        line('IRPP', 'DEDUCTIONS', '81.831', {
+          annualAfterCnss: '12586.524',
+          professionalExpenses: '1258.652400',
+          familyDeduction: '400.000000',
+          annualTaxable: '10927.871600',
+          annualTax: '981.967900000000',
+          brackets: [
+            bracket('0.000', '5000.000', '0.000000', '0.000000000'),
+            bracket('5000.000', '10000.000', '0.150000', '750.000000000'),
+            bracket('10000.000', '20000.000', '0.250000', '231.967900000000'),
+          ],
+        }),
+        line('CSS', 'DEDUCTIONS', '9.107', css('10927.871600')),
+        line('SALARY_ADVANCE', 'AFTER_TAX', '-200.000', { amount: '200.000' }),
+        line('NET_PAY', 'NET', '757.939'),
+      ],
+    }),
+    daysPaid: 15,
+    daysInPeriod: 31,
+  },
+}
+
+export function stubJanuaryPayslip(who: 'amira' | 'walid') {
+  const payslip = JANUARY_PAYSLIPS[who]
+  const row: PayslipRow = { ...payslip, netPay: payslip.netPay, paidOn: payslip.paidOn }
+  return stubApi({
+    'GET /api/me/payslips': { body: [row, ...ROWS] },
+    'GET /api/me/payslips/2027-01': { body: payslip },
+  })
+}

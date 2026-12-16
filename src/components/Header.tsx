@@ -17,7 +17,10 @@ const NAV: Record<Role, NavItem[]> = {
     { to: '/me', labelKey: 'nav.myPayslips' },
     { to: '/me/details', labelKey: 'nav.myDetails' },
   ],
-  HR: [{ to: '/hr/employees', labelKey: 'nav.employees' }],
+  HR: [
+    { to: '/hr/employees', labelKey: 'nav.employees' },
+    { to: '/hr/inputs/2027-01', labelKey: 'nav.inputs' },
+  ],
   PAYROLL: [
     { to: '/payroll/runs', labelKey: 'nav.runs' },
     { to: '/payroll/runs/2026-11/history', labelKey: 'nav.history' },
