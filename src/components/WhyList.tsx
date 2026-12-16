@@ -1,6 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next'
-import type { WhyItem } from '../fixtures/payslips'
-import { formatRate } from '../i18n/formatRate'
+import type { WhyItem } from '../payslips/payslips'
+import { formatRate, fractionToPercent } from '../i18n/formatRate'
 import { useLanguage } from '../i18n/useLanguage'
 import { MoneyAmount } from './MoneyAmount'
 import './WhyList.css'
@@ -20,7 +20,7 @@ export function WhyList({ items, label }: { items: WhyItem[]; label: string }) {
                 i18nKey="why.CNSS_CALC"
                 components={{
                   base: <MoneyAmount amount={item.base} />,
-                  rate: <span className="money">{formatRate(item.rate, language)}</span>,
+                  rate: <span className="money">{formatRate(fractionToPercent(item.rate), language)}</span>,
                 }}
               />
             ) : (

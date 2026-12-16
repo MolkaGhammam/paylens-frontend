@@ -1,60 +1,35 @@
 import { useState } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { Arch } from '../components/Arch'
 import { Door } from '../components/Door'
 import { MoneyAmount } from '../components/MoneyAmount'
 import { WhyList } from '../components/WhyList'
-import { payslipFor, type Payslip } from '../fixtures/payslips'
 import {
   capitalize,
   formatDayLongMonth,
   formatDayMonth,
+  localTime,
   monthName,
   parsePeriod,
   periodLabel,
 } from '../i18n/dates'
 import { formatMoney } from '../i18n/formatMoney'
 import { useLanguage } from '../i18n/useLanguage'
+import { stepsOf, useMyPayslip, useMyPayslips, type Payslip } from '../payslips/payslips'
 import { PHONE_MAX_WIDTH, useViewportWidth } from '../i18n/useViewportWidth'
 import { NotFoundPage } from './NotFoundPage'
 import './PayslipPage.css'
 
-const TOGGLE_PERIODS = ['2026-10', '2026-11', '2026-12']
-
-function Comparison({ payslip, phone }: { payslip: Payslip; phone: boolean }) {
-  const { t } = useTranslation()
-  const c = payslip.comparison
-  if (c.code === 'NONE') return null
-  const previous = parsePeriod(c.previousPeriod)
-  const month = previous ? monthName(t, previous.month) : c.previousPeriod
-  if (c.code === 'SAME_AS_PREVIOUS') {
-    return <p className="payslip__compare">{t('payslip.compare.SAME_AS_PREVIOUS', { month })}</p>
-  }
-  return (
-    <p className="payslip__compare">
-      <Trans
-        i18nKey={phone ? 'payslip.comparePhone.SALARY_RAISE' : 'payslip.compare.SALARY_RAISE'}
-        values={{ month, since: formatDayLongMonth(t, c.since) }}
-        components={{
-          diff: <MoneyAmount amount={c.difference} sign="difference" />,
-          from: <MoneyAmount amount={c.salaryFrom} />,
-          to: <MoneyAmount amount={c.salaryTo} />,
-        }}
-      />
-    </p>
-  )
-}
-
 function RuleLine({ payslip }: { payslip: Payslip }) {
   const { t } = useTranslation()
-  if (!payslip.rule) return null
-  const at = payslip.rule.calculatedAt
+  if (!payslip.calculatedAt) return null
+  const at = localTime(payslip.calculatedAt)
   return (
     <p className="payslip__rule">
       {t('payslip.rule', {
-        version: payslip.rule.version,
+        version: payslip.ruleVersion,
         date: formatDayMonth(t, at),
         time: at.split('T')[1].slice(0, 5),
       })}
@@ -97,17 +72,24 @@ export function PayslipPage() {
   const width = useViewportWidth()
   const phone = width <= PHONE_MAX_WIDTH
   const [selected, setSelected] = useState(() => (window.innerWidth <= PHONE_MAX_WIDTH ? -1 : 2))
-  const payslip = payslipFor(period)
   const parts = parsePeriod(period)
+  const { data: payslip, error } = useMyPayslip(period)
+  const { data: rows = [] } = useMyPayslips()
 
-  if (!payslip || !parts) return <NotFoundPage />
+  if (!parts || error) return <NotFoundPage />
+  if (!payslip) return phone ? <div className="phone" /> : <AppShell>{null}</AppShell>
 
-  const ready = payslip.status === 'APPROVED' && payslip.netPay !== undefined
+  const ready = payslip.status === 'APPROVED' && payslip.netPay !== null
+  const steps = stepsOf(payslip)
   const month = capitalize(monthName(t, parts.month))
-  const step = payslip.steps[selected]
+  const step = steps[selected]
+  const togglePeriods = rows
+    .slice(0, 3)
+    .map((row) => row.period)
+    .reverse()
   const monthToggle = (
     <div className="payslip__toggle" role="group" aria-label={t('payslip.months')}>
-      {TOGGLE_PERIODS.map((p) => (
+      {togglePeriods.map((p) => (
         <button
           key={p}
           type="button"
@@ -160,9 +142,8 @@ export function PayslipPage() {
           </Door>
           {ready ? (
             <>
-              <Comparison payslip={payslip} phone />
               <div className="phone__steps card">
-                {payslip.steps.map((s, index) => (
+                {steps.map((s, index) => (
                   <div key={s.code} className="phone__step">
                     <button
                       type="button"
@@ -186,7 +167,7 @@ export function PayslipPage() {
                   </div>
                 ))}
               </div>
-              <p className="phone__hint">{t('payslip.tapHint', { version: payslip.rule?.version })}</p>
+              <p className="phone__hint">{t('payslip.tapHint', { version: payslip.ruleVersion })}</p>
             </>
           ) : (
             notReady
@@ -226,9 +207,8 @@ export function PayslipPage() {
         </div>
         {ready && step !== undefined ? (
           <>
-            <Comparison payslip={payslip} phone={false} />
             <div className="payslip__tiles">
-              {payslip.steps.map((s, index) => (
+              {steps.map((s, index) => (
                 <Arch
                   key={s.code}
                   as="button"

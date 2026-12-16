@@ -1,32 +1,32 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
+import { stubPayslips } from '../test/stubPayslips'
 
 describe('Employee home screen', () => {
-  it('greets Amira and says what changed since October', () => {
-    renderApp('/me', 'amira')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hello, Amira')
-    expect(screen.getByText(/Your latest payslip is November/)).toHaveTextContent(
-      'You received 124.256 more than in October.',
-    )
+  beforeEach(() => {
+    stubPayslips()
   })
 
-  it('lists the four months with net pay, December not ready', () => {
+  it('greets Amira by her first name', () => {
     renderApp('/me', 'amira')
-    const december = screen.getByText('December 2026').closest('.row')!
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hello, Amira')
+  })
+
+  it('lists her months with net pay, December not ready', async () => {
+    renderApp('/me', 'amira')
+    const december = (await screen.findByText('December 2026')).closest('.row')!
     expect(within(december as HTMLElement).getByText('Not ready yet')).toBeInTheDocument()
     expect(december.tagName).toBe('DIV')
     const november = screen.getByRole('link', { name: /November 2026/ })
-    expect(november).toHaveTextContent('+124.256 vs October')
     expect(november).toHaveTextContent('2,161.884')
-    expect(screen.getByRole('link', { name: /October 2026/ })).toHaveTextContent('same as September')
     expect(screen.getByRole('link', { name: /October 2026/ })).toHaveTextContent('2,037.628')
-    expect(screen.getByRole('link', { name: /September 2026/ })).toHaveTextContent('2,037.628')
+    expect(screen.queryByText('September 2026')).not.toBeInTheDocument()
   })
 
   it('opens the payslip from a row', async () => {
     renderApp('/me', 'amira')
-    await userEvent.click(screen.getByRole('link', { name: /November 2026/ }))
+    await userEvent.click(await screen.findByRole('link', { name: /November 2026/ }))
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('November 2026')
   })
 
@@ -44,7 +44,7 @@ describe('Employee home screen', () => {
     renderApp('/me', 'amira')
     await userEvent.click(screen.getByRole('button', { name: 'Français' }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Bonjour, Amira')
-    expect(screen.getByText('Pas encore prêt')).toBeInTheDocument()
+    expect(await screen.findByText('Pas encore prêt')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'العربية' }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('مرحباً، أميرة')
     expect(screen.getByText('غير جاهز بعد')).toBeInTheDocument()
