@@ -1,32 +1,54 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ApiError } from '../api'
 import { Button } from '../components/Button'
+import { ErrorLine } from '../components/ErrorLine'
 import { StatusPill } from '../components/StatusPill'
 import { formatDayMonth } from '../i18n/dates'
+import { setEndDate, type Employee } from './employees'
 
-/**
- * Prototype for US-10: the date is kept on this screen only. PR 5 saves it through
- * PUT /api/employees/{number}/end-date.
- */
-export function LeavingDate({ endDate, hireDate }: { endDate: string | null; hireDate: string }) {
+/** The last day paid (US-10). Emptying the field and saving means the person is not leaving. */
+export function LeavingDate({ employee, onSaved }: { employee: Employee; onSaved: () => void }) {
   const { t } = useTranslation()
-  const [value, setValue] = useState(endDate ?? '')
-  const [saved, setSaved] = useState(endDate)
+  const [value, setValue] = useState(employee.endDate ?? '')
+  const [failure, setFailure] = useState<string>()
+  const [saving, setSaving] = useState(false)
+
+  async function save() {
+    setSaving(true)
+    setFailure(undefined)
+    try {
+      await setEndDate(employee.number, value || null)
+      onSaved()
+    } catch (error) {
+      setFailure(error instanceof ApiError ? error.code : 'UNKNOWN')
+    }
+    setSaving(false)
+  }
+
   return (
     <span className="employee__leaving">
       <input
         type="date"
         aria-label={t('employee.leavingDate')}
-        min={hireDate}
+        min={employee.hireDate}
         value={value}
         onChange={(event) => setValue(event.target.value)}
       />
-      <Button size="small" variant="secondary" disabled={!value} onClick={() => setSaved(value)}>
+      <Button
+        size="small"
+        variant="secondary"
+        disabled={saving || value === (employee.endDate ?? '')}
+        onClick={save}
+      >
         {t('employee.save')}
       </Button>
-      {saved && (
-        <StatusPill tone="neutral">{t('inputs.leaves', { date: formatDayMonth(t, saved) })}</StatusPill>
+      {employee.endDate && (
+        <StatusPill tone="neutral">
+          {t('inputs.leaves', { date: formatDayMonth(t, employee.endDate) })}
+        </StatusPill>
       )}
+      {failure && <ErrorLine code={failure} />}
     </span>
   )
 }

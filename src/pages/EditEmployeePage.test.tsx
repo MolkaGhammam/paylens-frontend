@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
 import { API_EMPLOYEES, stubEmployees } from '../test/stubEmployees'
@@ -47,6 +47,23 @@ describe('Edit an employee', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Save' }))
     expect(sent).toEqual([{ monthlyGross: '3100' }])
     expect(await screen.findByRole('alert')).toHaveTextContent('This date falls in an approved month.')
+  })
+
+  it('sends a salary from any day', async () => {
+    const sent: unknown[] = []
+    stubEmployees({
+      'POST /api/employees/0017/salaries': (body) => {
+        sent.push(body)
+        return { body: {} }
+      },
+    })
+    renderApp('/hr/employees/0017/edit?step=3', 'karim')
+    const gross = await screen.findByLabelText(/Monthly gross salary/)
+    await userEvent.clear(gross)
+    await userEvent.type(gross, '3300')
+    fireEvent.change(screen.getByLabelText(/Starts on/), { target: { value: '2027-01-16' } })
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(sent).toEqual([{ monthlyGross: '3300', validFrom: '2027-01-16' }])
   })
 
   it('is for HR only', async () => {
