@@ -140,8 +140,9 @@
     "notReadyTitle": "غير جاهز بعد",
     "notReadyText": "يظهر كشف أجر {{month}} هنا بعد أن يعتمده قسم الأجور، عادةً في آخر يوم عمل.",
     "compare": {
-      "SALARY_RAISE": "<diff/> مقارنة ب{{month}}: ارتفع أجرك من <from/> إلى <to/> منذ {{since}}.",
-      "SAME_AS_PREVIOUS": "مثل {{month}}."
+      "SALARY_CHANGE": "<diff/> مقارنة ب{{month}}: ارتفع أجرك من <from/> إلى <to/> منذ {{since}}.",
+      "SAME_AS_PREVIOUS": "مثل {{month}}.",
+      "NET_CHANGE": "<diff/> مقارنة ب{{month}}."
     },
     "comparePhone": {
       "SALARY_RAISE": "<diff/> مقارنة ب{{month}}: زيادتك منذ {{since}}."
@@ -316,6 +317,9 @@
     "why": "السبب",
     "employerCost": "كلفة المؤجّر",
     "whyRaise": "زيادة {{name}}، من <from/> إلى <to/>",
+    "whySalary": "أجر {{name}}، من <from/> إلى <to/>",
+    "whyJoined": "التحاق {{name}}، <to/>",
+    "whyLeft": "مغادرة {{name}}",
     "approvedBy": "اعتمدها {{name}}، يوم {{date}} على الساعة {{time}}.",
     "door": {
       "employees": "الموظفون",

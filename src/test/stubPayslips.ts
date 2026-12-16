@@ -1,10 +1,26 @@
-import type { Payslip, PayslipLine, PayslipRow } from '../payslips/payslips'
+import type { Comparison, Payslip, PayslipLine, PayslipRow } from '../payslips/payslips'
 import { stubApi } from './stubApi'
 
+/** November against October: Karim raised Amira from 2,800.000 to 3,000.000 on 1 November. */
+const NOVEMBER_RAISE: Comparison = {
+  code: 'SALARY_CHANGE',
+  previousPeriod: '2026-10',
+  difference: '124.256',
+  salaryFrom: '2800.000',
+  salaryTo: '3000.000',
+  since: '2026-11-01',
+}
+
 const ROWS: PayslipRow[] = [
-  { period: '2026-12', status: 'NOT_READY', netPay: null, paidOn: null },
-  { period: '2026-11', status: 'APPROVED', netPay: '2161.884', paidOn: '2026-11-30' },
-  { period: '2026-10', status: 'APPROVED', netPay: '2037.628', paidOn: '2026-10-31' },
+  { period: '2026-12', status: 'NOT_READY', netPay: null, paidOn: null, comparison: null },
+  {
+    period: '2026-11',
+    status: 'APPROVED',
+    netPay: '2161.884',
+    paidOn: '2026-11-30',
+    comparison: NOVEMBER_RAISE,
+  },
+  { period: '2026-10', status: 'APPROVED', netPay: '2037.628', paidOn: '2026-10-31', comparison: null },
 ]
 
 const bracket = (from: string, to: string, rate: string, tax: string) => ({ from, to, rate, tax })
@@ -83,6 +99,7 @@ const notReady = (period: string): Payslip => ({
   ruleVersion: null,
   ruleValidFrom: null,
   calculatedAt: null,
+  comparison: null,
   lines: null,
 })
 
@@ -96,6 +113,7 @@ export const AMIRA_PAYSLIPS: Record<string, Payslip> = {
     taxes: '547.716',
     paidOn: '2026-11-30',
     calculatedAt: '2026-11-26T10:30:00Z',
+    comparison: NOVEMBER_RAISE,
     lines: lines('3000.000', '290.400', '535.001', '12.715', '2161.884', NOVEMBER_IRPP),
   }),
   '2026-10': approved('2026-10', {
@@ -105,6 +123,7 @@ export const AMIRA_PAYSLIPS: Record<string, Payslip> = {
     taxes: '491.332',
     paidOn: '2026-10-31',
     calculatedAt: '2026-10-27T14:05:00Z',
+    comparison: null,
     lines: lines('2800.000', '271.040', '479.521', '11.811', '2037.628', OCTOBER_IRPP),
   }),
 }

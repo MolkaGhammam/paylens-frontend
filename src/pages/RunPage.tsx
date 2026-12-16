@@ -7,15 +7,30 @@ import { Door } from '../components/Door'
 import { MoneyAmount } from '../components/MoneyAmount'
 import { Steps } from '../components/Steps'
 import { ErrorLine } from '../components/ErrorLine'
-import { DECEMBER_RUN } from '../fixtures/runs'
 import { capitalize, formatFullDate, localTime, monthName, parsePeriod, periodLabel } from '../i18n/dates'
 import { CheckStep } from '../runs/CheckStep'
-import { approveRun, calculateRun, useRun } from '../runs/runs'
+import { approveRun, calculateRun, useRun, type RunChange } from '../runs/runs'
 import { ApiError } from '../api'
 import { NotFoundPage } from './NotFoundPage'
 import './RunPage.css'
 
 type Step = 1 | 2 | 3 | 4
+
+function ChangeText({ change }: { change: RunChange }) {
+  const { from, to, employeeName: name } = change
+  if (!to) return <Trans i18nKey="run.whyLeft" values={{ name }} />
+  if (!from)
+    return (
+      <Trans i18nKey="run.whyJoined" values={{ name }} components={{ to: <MoneyAmount amount={to} /> }} />
+    )
+  return (
+    <Trans
+      i18nKey={Number(to) > Number(from) ? 'run.whyRaise' : 'run.whySalary'}
+      values={{ name }}
+      components={{ from: <MoneyAmount amount={from} />, to: <MoneyAmount amount={to} /> }}
+    />
+  )
+}
 
 export function RunPage() {
   const { t, i18n } = useTranslation()
@@ -28,8 +43,8 @@ export function RunPage() {
   const parts = parsePeriod(period)
   if (!parts || error?.status === 404) return <NotFoundPage />
 
-  const run = DECEMBER_RUN
-  const previous = parsePeriod(run.previousPeriod)
+  const comparison = live?.comparison ?? null
+  const previous = comparison ? parsePeriod(comparison.previousPeriod) : null
   const totals = live?.totals ?? null
   const approval = live?.approval ?? null
   // An approved run is final: it always opens on the last step.
@@ -131,27 +146,22 @@ export function RunPage() {
                       <MoneyAmount amount={totals.net} />
                     </b>
                   </div>
-                  <div className="run__summary-row">
-                    <span>
-                      {t('run.comparedWith', { month: previous ? monthName(t, previous.month) : '' })}
-                    </span>
-                    <span>
-                      <MoneyAmount amount={run.difference} sign="difference" />
-                    </span>
-                  </div>
-                  <div className="run__summary-row">
-                    <span>{t('run.why')}</span>
-                    <span>
-                      <Trans
-                        i18nKey="run.whyRaise"
-                        values={{ name: run.reason.employeeName }}
-                        components={{
-                          from: <MoneyAmount amount={run.reason.from} />,
-                          to: <MoneyAmount amount={run.reason.to} />,
-                        }}
-                      />
-                    </span>
-                  </div>
+                  {comparison && previous && (
+                    <div className="run__summary-row">
+                      <span>{t('run.comparedWith', { month: monthName(t, previous.month) })}</span>
+                      <span>
+                        <MoneyAmount amount={comparison.difference} sign="difference" />
+                      </span>
+                    </div>
+                  )}
+                  {comparison?.changes.map((change, index) => (
+                    <div key={change.employeeName} className="run__summary-row">
+                      <span>{index === 0 && t('run.why')}</span>
+                      <span>
+                        <ChangeText change={change} />
+                      </span>
+                    </div>
+                  ))}
                   <div className="run__summary-row">
                     <span>{t('run.employerCost')}</span>
                     <span>

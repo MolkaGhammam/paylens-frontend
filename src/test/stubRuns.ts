@@ -27,6 +27,13 @@ export function decemberRun(sarraFixed = false, calculated = false, approved = f
     total: 6,
     employees: people(sarraFixed),
     totals: calculated ? DECEMBER_TOTALS : null,
+    comparison: calculated
+      ? {
+          previousPeriod: '2026-11',
+          difference: '104.279',
+          changes: [{ employeeName: 'Sarra Mejri', from: '1700.000', to: '1850.000' }],
+        }
+      : null,
     approval: approved
       ? { fullName: 'Leila Trabelsi', fullNameAr: 'ليلى الطرابلسي', at: '2026-12-30T14:20:00Z' }
       : null,

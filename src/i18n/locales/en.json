@@ -140,8 +140,9 @@
     "notReadyTitle": "Not ready yet",
     "notReadyText": "Your {{month}} payslip appears here once payroll approves it, usually on the last working day.",
     "compare": {
-      "SALARY_RAISE": "<diff/> compared with {{month}}: your salary went from <from/> to <to/> on {{since}}.",
-      "SAME_AS_PREVIOUS": "Same as {{month}}."
+      "SALARY_CHANGE": "<diff/> compared with {{month}}: your salary went from <from/> to <to/> on {{since}}.",
+      "SAME_AS_PREVIOUS": "Same as {{month}}.",
+      "NET_CHANGE": "<diff/> compared with {{month}}."
     },
     "comparePhone": {
       "SALARY_RAISE": "<diff/> compared with {{month}}: your raise from {{since}}."
@@ -296,6 +297,9 @@
     "why": "Why",
     "employerCost": "Employer cost",
     "whyRaise": "{{name}}'s raise, <from/> to <to/>",
+    "whySalary": "{{name}}'s salary, <from/> to <to/>",
+    "whyJoined": "{{name}} joined, <to/>",
+    "whyLeft": "{{name}} left",
     "approvedBy": "Approved by {{name}}, {{date}} at {{time}}.",
     "door": {
       "employees": "Employees",

@@ -8,9 +8,12 @@ describe('Employee home screen', () => {
     stubPayslips()
   })
 
-  it('greets Amira by her first name', () => {
+  it('greets Amira and says what changed since October', async () => {
     renderApp('/me', 'amira')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hello, Amira')
+    expect(await screen.findByText(/Your latest payslip is November/)).toHaveTextContent(
+      'You received 124.256 more than in October.',
+    )
   })
 
   it('lists her months with net pay, December not ready', async () => {
@@ -19,6 +22,7 @@ describe('Employee home screen', () => {
     expect(within(december as HTMLElement).getByText('Not ready yet')).toBeInTheDocument()
     expect(december.tagName).toBe('DIV')
     const november = screen.getByRole('link', { name: /November 2026/ })
+    expect(november).toHaveTextContent('+124.256 vs October')
     expect(november).toHaveTextContent('2,161.884')
     expect(screen.getByRole('link', { name: /October 2026/ })).toHaveTextContent('2,037.628')
     expect(screen.queryByText('September 2026')).not.toBeInTheDocument()
