@@ -5,6 +5,7 @@ import { AppShell } from '../components/AppShell'
 import { DetailSection } from '../components/DetailSection'
 import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
+import { LeavingDate } from '../employees/LeavingDate'
 import { readiness, useEmployee, type Employee } from '../employees/employees'
 import { formatFullDate } from '../i18n/dates'
 import { NotFoundPage } from './NotFoundPage'
@@ -55,7 +56,16 @@ function EmployeeDetails({ employee }: { employee: Employee }) {
   const salaryRows: [string, ReactNode][] = employee.salary
     ? [[t('employee.monthlyGross'), amount(employee.salary.gross, employee.salary.since)]]
     : []
-  if (employee.salary?.previousGross)
+  if (employee.salaries && employee.salaries.length > 1)
+    salaryRows.splice(
+      0,
+      1,
+      ...employee.salaries.map((s): [string, ReactNode] => [
+        formatFullDate(t, s.from, true),
+        amount(s.gross),
+      ]),
+    )
+  else if (employee.salary?.previousGross)
     salaryRows.push([t('employee.before'), amount(employee.salary.previousGross)])
 
   return (
@@ -69,6 +79,10 @@ function EmployeeDetails({ employee }: { employee: Employee }) {
           rows={[
             [t('employee.employeeNo'), employee.number],
             [t('employee.hireDate'), formatFullDate(t, employee.hireDate, true)],
+            [
+              t('employee.leavingDate'),
+              <LeavingDate key="leaving" endDate={employee.endDate} hireDate={employee.hireDate} />,
+            ],
           ]}
         />
         <DetailSection

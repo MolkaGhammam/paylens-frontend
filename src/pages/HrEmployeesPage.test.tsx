@@ -1,8 +1,8 @@
-import { screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
 import { stubApi } from '../test/stubApi'
-import { stubEmployees } from '../test/stubEmployees'
+import { API_EMPLOYEES, stubEmployees } from '../test/stubEmployees'
 
 beforeEach(() => stubEmployees())
 
@@ -90,5 +90,36 @@ describe('HR employee screen, Sarra Mejri', () => {
     stubApi({ 'GET /api/employees': { status: 500, body: {} } })
     renderApp('/hr/employees', 'karim')
     expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Try again.')
+  })
+})
+
+describe('HR employee screen, Phase 2', () => {
+  const walid = API_EMPLOYEES.find((e) => e.number === '0023')!
+
+  it('shows "Leaves 15 Jan" in the list for someone with a leaving date', async () => {
+    stubEmployees({ 'GET /api/employees': { body: [{ ...walid, endDate: '2027-01-15' }] } })
+    renderApp('/hr/employees', 'karim')
+    expect(await screen.findByText('Leaves 15 Jan')).toBeInTheDocument()
+  })
+
+  it('takes a leaving date under the hire date', async () => {
+    renderApp('/hr/employees/0023', 'karim')
+    const date = await screen.findByLabelText('Leaving date')
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('aria-disabled', 'true')
+    fireEvent.change(date, { target: { value: '2027-01-15' } })
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(screen.getByText('Leaves 15 Jan')).toBeInTheDocument()
+  })
+
+  it('lists a raise that starts mid-month as its own row', async () => {
+    const salaries = [
+      { gross: '3300.000', from: '2027-01-16' },
+      { gross: '3000.000', from: '2027-01-01' },
+    ]
+    stubEmployees({ 'GET /api/employees/0023': { body: { ...walid, salaries } } })
+    renderApp('/hr/employees/0023', 'karim')
+    expect(await screen.findByText('16 January 2027')).toBeInTheDocument()
+    expect(screen.getByText('16 January 2027').closest('.detail__row')).toHaveTextContent('3,300.000 TND')
+    expect(screen.getByText('1 January 2027').closest('.detail__row')).toHaveTextContent('3,000.000 TND')
   })
 })
