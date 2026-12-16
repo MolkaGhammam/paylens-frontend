@@ -24,30 +24,6 @@
   font-weight: 600;
 }
 
-.payslip__toggle {
-  display: flex;
-  gap: 2px;
-  background: var(--surface);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-pill);
-  padding: 3px;
-}
-
-.payslip__toggle-button {
-  font-size: 14px;
-  background: none;
-  border: 0;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  color: var(--muted);
-}
-
-.payslip__toggle-button[aria-pressed='true'] {
-  background: var(--blue);
-  color: #fff;
-}
-
 .payslip__compare {
   margin: 10px 0 24px;
   font-size: 15px;
@@ -107,6 +83,25 @@ html[lang='ar'] .payslip__tile-label {
   font-size: 19px;
   font-weight: 600;
   margin-block-start: 4px;
+}
+
+.payslip__after {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-start: 14px;
+  padding: 10px 20px;
+  border: 1px dashed var(--guide);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.payslip__after b {
+  font-weight: 600;
+}
+
+.payslip__after-label {
+  color: var(--muted);
 }
 
 .payslip__rule {

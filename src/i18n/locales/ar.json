@@ -28,7 +28,8 @@
     "users": "المستخدمون",
     "company": "الشركة",
     "signOut": "تسجيل الخروج",
-    "signIn": "تسجيل الدخول"
+    "signIn": "تسجيل الدخول",
+    "inputs": "العناصر المتغيرة"
   },
   "welcome": {
     "titleLine1": "أجرك،",
@@ -151,7 +152,8 @@
     "tapHint": "المس خطوة لعرض التفاصيل · قواعد {{version}}",
     "details": "سبب هذه المبالغ",
     "months": "الشهر",
-    "doorTopPhone": "{{period}} · الأجر الصافي، {{currency}}"
+    "doorTopPhone": "{{period}} · الأجر الصافي، {{currency}}",
+    "afterTax": "بعد الضريبة"
   },
   "why": {
     "MONTHLY_SALARY": "الأجر الشهري في عقدك",
@@ -161,6 +163,27 @@
     "IRPP": "الضريبة على الدخل",
     "CSS": "المساهمة الاجتماعية التضامنية",
     "ANNUAL_TAXABLE": "على دخل سنوي خاضع للضريبة قدره",
+    "BASE_SALARY": "الأجر الأساسي",
+    "DAYS_PAID": "{{paid}} من {{days}} يومًا خالصة: {{formula}}",
+    "SEGMENTS": "{{formula}}",
+    "BONUS": "منحة",
+    "OVERTIME": "ساعات إضافية",
+    "OVERTIME_CALC": "{{hours}} س × {{salary}} ÷ {{hoursPerMonth}} × {{factor}} = {{amount}}",
+    "UNPAID_ABSENCE": "غياب غير خالص",
+    "ABSENCE_CALC_zero": "{{days}} يوم × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "ABSENCE_CALC_one": "{{days}} يوم × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "ABSENCE_CALC_two": "{{days}} يوم × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "ABSENCE_CALC_few": "{{days}} أيام × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "ABSENCE_CALC_many": "{{days}} يوم × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "ABSENCE_CALC_other": "{{days}} يوم × {{salary}} ÷ {{daysPerMonth}} = {{amount}}",
+    "IRPP_SPLIT": "{{regular}} على أجرك + {{oneOff}} على {{items}}، تُحتسب مرة واحدة",
+    "IRPP_SPLIT_less": "{{regular}} على أجرك − {{oneOff}} بسبب {{items}}، تُحتسب مرة واحدة",
+    "CSS_RATE": "المساهمة الاجتماعية التضامنية <rate/>٪ (قواعد {{version}})",
+    "oneOff": {
+      "BONUS": "المنحة",
+      "OVERTIME": "الساعات الإضافية",
+      "UNPAID_ABSENCE": "الغياب غير الخالص"
+    },
     "value": {
       "FULL_MONTH": "شهر كامل"
     }
@@ -186,7 +209,9 @@
       "ANNUAL_TAXABLE": "الدخل السنوي الخاضع للضريبة",
       "THRESHOLD": "غير مستوجبة حتى",
       "ANNUAL_TAX": "الضريبة السنوية",
-      "THIS_MONTH": "هذا الشهر"
+      "THIS_MONTH": "هذا الشهر",
+      "REGULAR_TAX": "الضريبة على الأجر، هذا الشهر",
+      "ONE_OFF_TAX": "الضريبة على المبالغ الاستثنائية"
     },
     "bracket": "من <from/> إلى <to/> بنسبة <rate/>٪",
     "bracketTop": "ما فوق <from/> بنسبة <rate/>٪",
@@ -194,7 +219,8 @@
       "BASE_SALARY": "أجرك الشهري عن شهر عمل كامل.",
       "CNSS_EMPLOYEE": "الأجر الخام × النسبة، مع التقريب إلى المليم.",
       "IRPP": "الدخل السنوي بعد الضمان الاجتماعي، مطروحاً منه المصاريف المهنية والخصم بعنوان الحالة العائلية، يعطي الدخل السنوي الخاضع للضريبة. تُطبَّق على كل شريحة نسبتها. ضريبة الشهر هي الضريبة السنوية ÷ 12، مع التقريب إلى المليم.",
-      "CSS": "الدخل السنوي الخاضع للضريبة × النسبة ÷ 12، مع التقريب إلى المليم، إذا تجاوز الدخل السنوي الخاضع للضريبة الحد الأدنى."
+      "CSS": "الدخل السنوي الخاضع للضريبة × النسبة ÷ 12، مع التقريب إلى المليم، إذا تجاوز الدخل السنوي الخاضع للضريبة الحد الأدنى.",
+      "IRPP_ONE_OFF": "يُخضع الأجر للضريبة كما في كل شهر: الضريبة السنوية ÷ 12. أما المبالغ الاستثنائية فتُخضع للضريبة مرة واحدة بنسبتك: الضريبة السنوية معها ناقص الضريبة السنوية دونها. يُقرَّب كل جزء إلى المليم."
     }
   },
   "hr": {
@@ -226,7 +252,9 @@
       "SINGLE": "أعزب",
       "HEAD_OF_HOUSEHOLD": "رب أسرة"
     },
-    "since": "منذ {{date}}"
+    "since": "منذ {{date}}",
+    "leavingDate": "تاريخ المغادرة",
+    "save": "حفظ"
   },
   "addEmployee": {
     "title": "إضافة <strong>موظف</strong>",
@@ -338,6 +366,31 @@
       "READY": "جاهز",
       "FAMILY_SITUATION_MISSING": "الوضعية العائلية ناقصة",
       "SALARY_MISSING": "الأجر ناقص"
+    },
+    "readyCount": "{{ready}} من {{total}} جاهزون",
+    "inputsLine_zero": "{{count}} عناصر من الموارد البشرية · قواعد {{version}}",
+    "inputsLine_one": "{{count}} عناصر من الموارد البشرية · قواعد {{version}}",
+    "inputsLine_two": "{{count}} عناصر من الموارد البشرية · قواعد {{version}}",
+    "inputsLine_few": "{{count}} عناصر من الموارد البشرية · قواعد {{version}}",
+    "inputsLine_many": "{{count}} عناصر من الموارد البشرية · قواعد {{version}}",
+    "inputsLine_other": "{{count}} عناصر من الموارد البشرية · قواعد {{version}}",
+    "whatChanged": "ما الذي تغيّر",
+    "hideChanges": "إخفاء",
+    "negativeNet": "{{names}}: سيكون الصافي للدفع سالباً. تحقّق من التسبقة على الأجر.",
+    "changes": {
+      "JOINED": "التحق {{name}} في {{date}}",
+      "LEFT": "غادر {{name}} في {{date}}",
+      "INPUT": "{{name}}: {{items}}",
+      "item": {
+        "BONUS": "منحة {{value}}",
+        "OVERTIME": "ساعات إضافية {{value}}",
+        "UNPAID_ABSENCE": "غياب غير خالص {{value}}",
+        "EXPENSE_REIMBURSEMENT": "استرجاع مصاريف {{value}}",
+        "SALARY_ADVANCE": "تسبقة على الأجر {{value}}"
+      },
+      "rule": {
+        "CSS_RATE": "CSS من {{from}}٪ إلى {{to}}٪ (قواعد {{version}})"
+      }
     }
   },
   "history": {
@@ -376,22 +429,40 @@
   },
   "rules": {
     "title": "قواعد <strong>الأجور</strong>",
-    "inForce": "الإصدار <strong>{{version}}</strong>، ساري المفعول من {{from}} إلى {{to}}.",
-    "source": "المصدر: قانون المالية 2026 (الرائد الرسمي) ونسب الصندوق الوطني للضمان الاجتماعي. يبدأ الإصدار {{next}} في {{date}}، مع المساهمة التضامنية بنسبة {{cssRate}}٪.",
+    "byPeriod": "كل شهر يستعمل الإصدار الساري في أول يوم منه.",
+    "tableLabel": "إصدارات القواعد",
+    "validity": "من {{from}} إلى {{to}}",
+    "source": "المصادر: قانونا المالية 2026 و2027 (الرائد الرسمي) ونسب الصندوق الوطني للضمان الاجتماعي. للاطلاع فقط.",
     "label": {
       "CNSS_EMPLOYEE": "CNSS، الأجير",
       "CNSS_EMPLOYER": "CNSS، المؤجّر",
       "PROFESSIONAL_EXPENSES": "المصاريف المهنية",
       "FAMILY_DEDUCTIONS": "الطرح العائلي",
       "IRPP": "الضريبة على الدخل",
-      "CSS": "التضامن، CSS"
+      "CSS": "التضامن، CSS",
+      "HOURS_PER_MONTH": "ساعات العمل في الشهر",
+      "OVERTIME_PREMIUM": "منحة الساعات الإضافية",
+      "DAYS_PER_MONTH": "أيام العمل في الشهر"
     },
     "value": {
       "RATE": "{{rate}}٪",
       "PROFESSIONAL_EXPENSES": "{{rate}}٪، بحد أقصى <cap/> في السنة",
       "FAMILY_DEDUCTIONS": "<head/> رب أسرة، <child/> لكل طفل (حتى {{max}})",
       "IRPP": "{{brackets}} شرائح، من {{from}}٪ إلى {{to}}٪",
-      "CSS": "{{rate}}٪ إذا تجاوز الدخل السنوي <threshold/>"
+      "CSS": "{{rate}}٪ إذا تجاوز الدخل السنوي <threshold/>",
+      "OVERTIME_PREMIUM": "+{{rate}}٪",
+      "HOURS_PER_MONTH_zero": "{{count}} ساعة",
+      "HOURS_PER_MONTH_one": "{{count}} ساعة",
+      "HOURS_PER_MONTH_two": "{{count}} ساعة",
+      "HOURS_PER_MONTH_few": "{{count}} ساعة",
+      "HOURS_PER_MONTH_many": "{{count}} ساعة",
+      "HOURS_PER_MONTH_other": "{{count}} ساعة",
+      "DAYS_PER_MONTH_zero": "{{count}} يوماً",
+      "DAYS_PER_MONTH_one": "{{count}} يوماً",
+      "DAYS_PER_MONTH_two": "{{count}} يوماً",
+      "DAYS_PER_MONTH_few": "{{count}} يوماً",
+      "DAYS_PER_MONTH_many": "{{count}} يوماً",
+      "DAYS_PER_MONTH_other": "{{count}} يوماً"
     }
   },
   "users": {
@@ -421,5 +492,52 @@
     "RUN_NOT_READY": "أحد الموظفين ليس جاهزاً بعد. أعد التحقق أولاً.",
     "RUN_NOT_CALCULATED": "احسب الدورة قبل اعتمادها.",
     "RUN_APPROVED": "هذه الدورة معتمدة. لم يعد بالإمكان تغييرها."
+  },
+  "inputs": {
+    "title": "العناصر المتغيرة",
+    "count_zero": "<strong>{{count}}</strong> عناصر",
+    "count_one": "<strong>{{count}}</strong> عناصر",
+    "count_two": "<strong>{{count}}</strong> عناصر",
+    "count_few": "<strong>{{count}}</strong> عناصر",
+    "count_many": "<strong>{{count}}</strong> عناصر",
+    "count_other": "<strong>{{count}}</strong> عناصر",
+    "months": "الشهر",
+    "locked": "{{month}} مصادق عليه ومُقفل.",
+    "leaves": "يغادر في {{date}}",
+    "joined": "التحق في {{date}}",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "save": "حفظ",
+    "back": "رجوع",
+    "remove": "حذف",
+    "steps": {
+      "item": "العنصر",
+      "value": "القيمة"
+    },
+    "unit": {
+      "HOURS": "س",
+      "DAYS": "أيام"
+    },
+    "quantity": {
+      "HOURS": "{{value}} س",
+      "DAYS_zero": "{{value}} أيام",
+      "DAYS_one": "{{value}} أيام",
+      "DAYS_two": "{{value}} أيام",
+      "DAYS_few": "{{value}} أيام",
+      "DAYS_many": "{{value}} أيام",
+      "DAYS_other": "{{value}} أيام"
+    },
+    "error": {
+      "AMOUNT_FORMAT": "أدخل عدداً أكبر من 0، بثلاثة أرقام عشرية على الأكثر.",
+      "QUANTITY_FORMAT": "أدخل عدداً أكبر من 0، برقمين عشريين على الأكثر.",
+      "ABSENCE_MAX": "لا يتجاوز الغياب غير الخالص 26 يوماً."
+    },
+    "item": {
+      "BONUS": "منحة",
+      "OVERTIME": "ساعات إضافية",
+      "UNPAID_ABSENCE": "غياب غير خالص",
+      "EXPENSE_REIMBURSEMENT": "استرجاع مصاريف",
+      "SALARY_ADVANCE": "تسبقة على الأجر"
+    }
   }
 }
