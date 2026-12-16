@@ -102,13 +102,32 @@ describe('HR employee screen, Phase 2', () => {
     expect(await screen.findByText('Leaves 15 Jan')).toBeInTheDocument()
   })
 
-  it('takes a leaving date under the hire date', async () => {
+  it('saves a leaving date and shows it', async () => {
+    let saved: unknown = null
+    stubEmployees({
+      'GET /api/employees/0023': () => ({ body: { ...walid, endDate: saved } }),
+      'PUT /api/employees/0023/end-date': (body) => {
+        saved = (body as { endDate: string }).endDate
+        return { body: { ...walid, endDate: saved } }
+      },
+    })
     renderApp('/hr/employees/0023', 'karim')
     const date = await screen.findByLabelText('Leaving date')
     expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('aria-disabled', 'true')
     fireEvent.change(date, { target: { value: '2027-01-15' } })
     await userEvent.click(screen.getByRole('button', { name: 'Save' }))
-    expect(screen.getByText('Leaves 15 Jan')).toBeInTheDocument()
+    expect(await screen.findByText('Leaves 15 Jan')).toBeInTheDocument()
+    expect(saved).toBe('2027-01-15')
+  })
+
+  it('says why a leaving date is refused', async () => {
+    stubEmployees({
+      'PUT /api/employees/0023/end-date': { status: 409, body: { code: 'END_DATE_IN_LOCKED_PERIOD' } },
+    })
+    renderApp('/hr/employees/0023', 'karim')
+    fireEvent.change(await screen.findByLabelText('Leaving date'), { target: { value: '2026-11-20' } })
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('This date falls in an approved month.')
   })
 
   it('lists a raise that starts mid-month as its own row', async () => {

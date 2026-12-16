@@ -14,7 +14,7 @@ import './HrEmployeePage.css'
 export function HrEmployeePage() {
   const { t } = useTranslation()
   const { id = '' } = useParams()
-  const { data: employee, error } = useEmployee(id)
+  const { data: employee, error, reload } = useEmployee(id)
   if (error?.status === 404) return <NotFoundPage />
 
   return (
@@ -24,7 +24,7 @@ export function HrEmployeePage() {
           <Link to="/hr/employees">{t('employee.crumb')}</Link>
         </div>
         {error && <ErrorLine code={error.code} />}
-        {employee && <EmployeeDetails employee={employee} />}
+        {employee && <EmployeeDetails employee={employee} onSaved={reload} />}
       </div>
     </AppShell>
   )
@@ -39,7 +39,7 @@ export function EmployeeName({ fullName, className }: { fullName: string; classN
   )
 }
 
-function EmployeeDetails({ employee }: { employee: Employee }) {
+function EmployeeDetails({ employee, onSaved }: { employee: Employee; onSaved: () => void }) {
   const { t } = useTranslation()
   const familyMissing = readiness(employee) === 'FAMILY_MISSING'
   const edit = (step: number) => ({
@@ -81,7 +81,7 @@ function EmployeeDetails({ employee }: { employee: Employee }) {
             [t('employee.hireDate'), formatFullDate(t, employee.hireDate, true)],
             [
               t('employee.leavingDate'),
-              <LeavingDate key="leaving" endDate={employee.endDate} hireDate={employee.hireDate} />,
+              <LeavingDate key={employee.endDate ?? 'none'} employee={employee} onSaved={onSaved} />,
             ],
           ]}
         />

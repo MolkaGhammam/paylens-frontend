@@ -4,6 +4,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ApiError } from '../api'
 import { AppShell } from '../components/AppShell'
 import { Button } from '../components/Button'
+import { Field } from '../components/Field'
 import { ErrorLine } from '../components/ErrorLine'
 import { Steps } from '../components/Steps'
 import { changeSalary, updateEmployee, useEmployee, type Employee } from '../employees/employees'
@@ -38,6 +39,7 @@ function EditForm({ employee, step }: { employee: Employee; step: number }) {
   const [family, setFamily] = useState(employee.familySituation ?? 'SINGLE')
   const [children, setChildren] = useState(employee.children ?? 0)
   const [salary, setSalary] = useState(employee.salary?.gross ?? '')
+  const [validFrom, setValidFrom] = useState('')
   const [tried, setTried] = useState(false)
   const [saving, setSaving] = useState(false)
   const [failure, setFailure] = useState<string>()
@@ -45,7 +47,7 @@ function EditForm({ employee, step }: { employee: Employee; step: number }) {
   const back = `/hr/employees/${employee.number}`
 
   function request() {
-    if (step === 3) return changeSalary(employee.number, gross.value!)
+    if (step === 3) return changeSalary(employee.number, gross.value!, validFrom || undefined)
     const keepFamily = { familySituation: employee.familySituation, children: employee.children }
     return updateEmployee(employee.number, {
       fullName: person.name.trim(),
@@ -100,6 +102,16 @@ function EditForm({ employee, step }: { employee: Employee; step: number }) {
               grossError={gross.error}
               estimate={gross.estimate}
               onSalary={setSalary}
+            />
+          )}
+          {step === 3 && (
+            <Field
+              id="validFrom"
+              type="date"
+              label={t('employee.startsOn')}
+              min={employee.hireDate}
+              value={validFrom}
+              onChange={(event) => setValidFrom(event.target.value)}
             />
           )}
         </div>

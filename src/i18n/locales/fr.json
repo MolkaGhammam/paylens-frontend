@@ -251,7 +251,8 @@
     },
     "since": "depuis le {{date}}",
     "leavingDate": "Date de sortie",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "startsOn": "Commence le (vide : premier mois ouvert)"
   },
   "addEmployee": {
     "title": "Ajouter un <strong>employé</strong>",
@@ -458,7 +459,11 @@
     "GROSS_INVALID": "Utilisez uniquement des chiffres, avec 3 décimales au plus, comme 2700.500.",
     "RUN_NOT_READY": "Un employé n'est pas encore prêt. Vérifiez à nouveau d'abord.",
     "RUN_NOT_CALCULATED": "Calculez la paie avant de l'approuver.",
-    "RUN_APPROVED": "Cette paie est déjà approuvée. Elle ne peut plus changer."
+    "RUN_APPROVED": "Cette paie est déjà approuvée. Elle ne peut plus changer.",
+    "END_DATE_BEFORE_HIRE": "La date de sortie est avant la date d'embauche.",
+    "END_DATE_IN_LOCKED_PERIOD": "Cette date tombe dans un mois approuvé. Choisissez une date plus tard.",
+    "SALARY_IN_LOCKED_PERIOD": "Ce salaire commencerait dans un mois approuvé. Choisissez une date plus tard.",
+    "SALARY_BEFORE_HIRE": "Le salaire ne peut pas commencer avant la date d'embauche."
   },
   "inputs": {
     "title": "Éléments variables",

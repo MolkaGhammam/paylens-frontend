@@ -45,5 +45,14 @@ export const createEmployee = (details: EmployeeDetails & { number: string; mont
 export const updateEmployee = (number: string, details: EmployeeDetails) =>
   api<Employee>(`/api/employees/${encodeURIComponent(number)}`, { method: 'PUT', body: details })
 
-export const changeSalary = (number: string, monthlyGross: string) =>
-  api<Employee>(`/api/employees/${encodeURIComponent(number)}/salaries`, { body: { monthlyGross } })
+/** Without validFrom the salary starts on the first day no approved run covers. */
+export const changeSalary = (number: string, monthlyGross: string, validFrom?: string) =>
+  api<Employee>(`/api/employees/${encodeURIComponent(number)}/salaries`, {
+    body: validFrom ? { monthlyGross, validFrom } : { monthlyGross },
+  })
+
+export const setEndDate = (number: string, endDate: string | null) =>
+  api<Employee>(`/api/employees/${encodeURIComponent(number)}/end-date`, {
+    method: 'PUT',
+    body: { endDate },
+  })

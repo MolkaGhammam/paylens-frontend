@@ -250,7 +250,8 @@
     },
     "since": "from {{date}}",
     "leavingDate": "Leaving date",
-    "save": "Save"
+    "save": "Save",
+    "startsOn": "Starts on (empty: first open month)"
   },
   "addEmployee": {
     "title": "Add an <strong>employee</strong>",
@@ -447,7 +448,11 @@
     "GROSS_INVALID": "Use numbers only, with up to 3 decimals, like 2700.500.",
     "RUN_NOT_READY": "Someone is not ready yet. Check again first.",
     "RUN_NOT_CALCULATED": "Calculate the run before approving it.",
-    "RUN_APPROVED": "This run is already approved. It can no longer change."
+    "RUN_APPROVED": "This run is already approved. It can no longer change.",
+    "END_DATE_BEFORE_HIRE": "The leaving date is before the hire date.",
+    "END_DATE_IN_LOCKED_PERIOD": "This date falls in an approved month. Choose a later date.",
+    "SALARY_IN_LOCKED_PERIOD": "This salary would start in an approved month. Choose a later date.",
+    "SALARY_BEFORE_HIRE": "The salary cannot start before the hire date."
   },
   "inputs": {
     "title": "Monthly inputs",
