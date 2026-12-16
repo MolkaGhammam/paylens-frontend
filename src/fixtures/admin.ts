@@ -30,23 +30,34 @@ export const COMPANY = {
 }
 
 export type RuleItem =
-  | { code: 'CNSS_EMPLOYEE' | 'CNSS_EMPLOYER'; rate: string }
+  | { code: 'CNSS_EMPLOYEE' | 'CNSS_EMPLOYER' | 'OVERTIME_PREMIUM'; rate: string }
   | { code: 'PROFESSIONAL_EXPENSES'; rate: string; yearlyCap: string }
   | { code: 'FAMILY_DEDUCTIONS'; headOfHousehold: string; perChild: string; maxChildren: number }
   | { code: 'IRPP'; brackets: number; fromRate: string; toRate: string }
   | { code: 'CSS'; rate: string; threshold: string }
+  | { code: 'HOURS_PER_MONTH' | 'DAYS_PER_MONTH'; count: string }
 
-export const RULES = {
-  version: RULE_VERSION,
-  validFrom: '2026-01-01',
-  validTo: '2026-12-31',
-  next: { version: '2027.1', validFrom: '2027-01-01', cssRate: '1' },
-  items: [
-    { code: 'CNSS_EMPLOYEE', rate: '9.68' },
-    { code: 'CNSS_EMPLOYER', rate: '17.07' },
-    { code: 'PROFESSIONAL_EXPENSES', rate: '10', yearlyCap: '2000.000' },
-    { code: 'FAMILY_DEDUCTIONS', headOfHousehold: '300.000', perChild: '100.000', maxChildren: 4 },
-    { code: 'IRPP', brackets: 8, fromRate: '0', toRate: '40' },
-    { code: 'CSS', rate: '0.5', threshold: '5000.000' },
-  ] as RuleItem[],
+export interface RuleVersion {
+  version: string
+  validFrom: string
+  validTo: string
+  items: RuleItem[]
 }
+
+const items = (cssRate: string): RuleItem[] => [
+  { code: 'CNSS_EMPLOYEE', rate: '9.68' },
+  { code: 'CNSS_EMPLOYER', rate: '17.07' },
+  { code: 'PROFESSIONAL_EXPENSES', rate: '10', yearlyCap: '2000.000' },
+  { code: 'FAMILY_DEDUCTIONS', headOfHousehold: '300.000', perChild: '100.000', maxChildren: 4 },
+  { code: 'IRPP', brackets: 8, fromRate: '0', toRate: '40' },
+  { code: 'CSS', rate: cssRate, threshold: '5000.000' },
+  { code: 'HOURS_PER_MONTH', count: '208' },
+  { code: 'OVERTIME_PREMIUM', rate: '75' },
+  { code: 'DAYS_PER_MONTH', count: '26' },
+]
+
+/** The two rule versions, as GET /api/rule-versions will return them. */
+export const RULE_VERSIONS: RuleVersion[] = [
+  { version: RULE_VERSION, validFrom: '2026-01-01', validTo: '2026-12-31', items: items('0.5') },
+  { version: '2027.1', validFrom: '2027-01-01', validTo: '2027-12-31', items: items('1') },
+]
