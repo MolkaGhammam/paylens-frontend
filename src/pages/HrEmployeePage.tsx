@@ -5,6 +5,7 @@ import { AppShell } from '../components/AppShell'
 import { DetailSection } from '../components/DetailSection'
 import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
+import { BankAccount } from '../employees/BankAccount'
 import { LeavingDate } from '../employees/LeavingDate'
 import { readiness, useEmployee, type Employee } from '../employees/employees'
 import { formatFullDate } from '../i18n/dates'
@@ -71,6 +72,7 @@ function EmployeeDetails({ employee, onSaved }: { employee: Employee; onSaved: (
   return (
     <>
       <EmployeeName fullName={employee.fullName} className="employee__name" />
+      {!employee.rib && <p className="employee__alert">{t('employee.ribMissing')}</p>}
       <div className="card">
         <DetailSection
           number={1}
@@ -78,6 +80,7 @@ function EmployeeDetails({ employee, onSaved }: { employee: Employee; onSaved: (
           edit={edit(1)}
           rows={[
             [t('employee.employeeNo'), employee.number],
+            [t('employee.jobTitle'), employee.jobTitle ?? '—'],
             [t('employee.hireDate'), formatFullDate(t, employee.hireDate, true)],
             [
               t('employee.leavingDate'),
@@ -98,7 +101,15 @@ function EmployeeDetails({ employee, onSaved }: { employee: Employee; onSaved: (
             [t('employee.children'), employee.children ?? missing],
           ]}
         />
-        <DetailSection number={3} title={t('employee.salary')} edit={edit(3)} rows={salaryRows} />
+        <DetailSection
+          number={3}
+          title={t('employee.salaryAndPayment')}
+          edit={edit(3)}
+          attention={!employee.rib}
+          rows={salaryRows}
+        >
+          <BankAccount employee={employee} onSaved={onSaved} />
+        </DetailSection>
       </div>
       {familyMissing && <p className="employee__warning">{t('employee.waiting')}</p>}
     </>

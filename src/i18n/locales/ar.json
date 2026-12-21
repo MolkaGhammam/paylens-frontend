@@ -255,7 +255,15 @@
     "since": "منذ {{date}}",
     "leavingDate": "تاريخ المغادرة",
     "save": "حفظ",
-    "startsOn": "يبدأ في (فارغ: أول شهر مفتوح)"
+    "startsOn": "يبدأ في (فارغ: أول شهر مفتوح)",
+    "jobTitle": "الوظيفة",
+    "rib": "الحساب البنكي (RIB)",
+    "ribPlaceholder": "20 رقمًا",
+    "saved": "محفوظ",
+    "change": "تغيير",
+    "salaryAndPayment": "الأجر والخلاص",
+    "ribMissing": "الحساب البنكي ناقص. لا يمكن تحويل أجر هذا الشخص قبل إضافته.",
+    "saveRib": "حفظ الحساب البنكي"
   },
   "addEmployee": {
     "title": "إضافة <strong>موظف</strong>",

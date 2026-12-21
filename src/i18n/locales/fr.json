@@ -252,7 +252,15 @@
     "since": "depuis le {{date}}",
     "leavingDate": "Date de sortie",
     "save": "Enregistrer",
-    "startsOn": "Commence le (vide : premier mois ouvert)"
+    "startsOn": "Commence le (vide : premier mois ouvert)",
+    "jobTitle": "Poste",
+    "rib": "Compte bancaire (RIB)",
+    "ribPlaceholder": "20 chiffres",
+    "saved": "Enregistré",
+    "change": "Modifier",
+    "salaryAndPayment": "Salaire et paiement",
+    "ribMissing": "RIB manquant. Le salaire de cette personne ne peut pas être viré tant qu'il n'est pas ajouté.",
+    "saveRib": "Enregistrer le RIB"
   },
   "addEmployee": {
     "title": "Ajouter un <strong>employé</strong>",
