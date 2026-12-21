@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
@@ -16,6 +16,25 @@ import { NotFoundPage } from './NotFoundPage'
 import './RunPage.css'
 
 type Step = 1 | 2 | 3 | 4
+
+interface DoorText {
+  top: ReactNode
+  big: ReactNode
+  sub: ReactNode
+}
+
+/** The run's door; a correction is a run too, so it shows the same door. */
+export function RunDoor({ text, dark }: { text: DoorText; dark: boolean }) {
+  return (
+    <Door width={300} height={420} textTop={140} tone={dark ? 'admin' : 'blue'}>
+      <div className="door__top" data-testid="door-top">
+        {text.top}
+      </div>
+      <div className="door__big run__door-big">{text.big}</div>
+      <div className="door__sub">{text.sub}</div>
+    </Door>
+  )
+}
 
 /** A refused calculation names the people to check; any other error is one short line. */
 function ActionError({ error }: { error: ApiError }) {
@@ -102,13 +121,7 @@ export function RunPage() {
 
   return (
     <AppShell>
-      <Door width={300} height={420} textTop={140} tone={shown === 4 ? 'admin' : 'blue'}>
-        <div className="door__top" data-testid="door-top">
-          {doorText.top}
-        </div>
-        <div className="door__big run__door-big">{doorText.big}</div>
-        <div className="door__sub">{doorText.sub}</div>
-      </Door>
+      <RunDoor text={doorText} dark={shown === 4} />
       <div className="run__content">
         <div className="crumb">
           <Link to="/payroll/runs">{t('run.crumb')}</Link>

@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { AddEmployeePage } from './pages/AddEmployeePage'
 import { AdminCompanyPage } from './pages/AdminCompanyPage'
 import { AdminUsersPage } from './pages/AdminUsersPage'
+import { CorrectionPage } from './pages/CorrectionPage'
 import { EditEmployeePage } from './pages/EditEmployeePage'
 import { EmployeeHomePage } from './pages/EmployeeHomePage'
 import { HelloPage } from './pages/HelloPage'
@@ -13,6 +14,7 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { PayrollRulesPage } from './pages/PayrollRulesPage'
 import { PayrollRunsPage } from './pages/PayrollRunsPage'
 import { PayslipPage } from './pages/PayslipPage'
+import { PayslipPrintPage } from './pages/PayslipPrintPage'
 import { RunHistoryPage } from './pages/RunHistoryPage'
 import { RunPage } from './pages/RunPage'
 import { SignInPage } from './pages/SignInPage'
@@ -45,6 +47,14 @@ export function AppRoutes() {
         element={
           <RequireRole role="EMPLOYEE">
             <PayslipPage />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/me/payslips/:period/print"
+        element={
+          <RequireRole role="EMPLOYEE">
+            <PayslipPrintPage />
           </RequireRole>
         }
       />
@@ -117,6 +127,14 @@ export function AppRoutes() {
         element={
           <RequireRole role="PAYROLL">
             <RunHistoryPage />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/payroll/runs/:period/corrections/:no"
+        element={
+          <RequireRole role="PAYROLL">
+            <CorrectionPage />
           </RequireRole>
         }
       />
