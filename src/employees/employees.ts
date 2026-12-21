@@ -45,8 +45,9 @@ export const useEmployees = () => useApi<Employee[]>('/api/employees')
 export const useEmployee = (number: string) =>
   useApi<Employee>(`/api/employees/${encodeURIComponent(number)}`)
 
-export const createEmployee = (details: EmployeeDetails & { number: string; monthlyGross: string }) =>
-  api<Employee>('/api/employees', { body: details })
+export const createEmployee = (
+  details: EmployeeDetails & { number: string; monthlyGross: string; rib?: string },
+) => api<Employee>('/api/employees', { body: details })
 
 export const updateEmployee = (number: string, details: EmployeeDetails) =>
   api<Employee>(`/api/employees/${encodeURIComponent(number)}`, { method: 'PUT', body: details })
