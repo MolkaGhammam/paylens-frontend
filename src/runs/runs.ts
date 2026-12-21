@@ -2,7 +2,7 @@ import { api } from '../api'
 import type { ItemCode, PayInput } from '../inputs/inputs'
 import { useApi } from '../useApi'
 
-export type RunStatus = 'DRAFT' | 'CALCULATED' | 'APPROVED'
+export type RunStatus = 'DRAFT' | 'CALCULATED' | 'APPROVED' | 'PAID'
 
 export type PersonStatus = 'READY' | 'SALARY_MISSING' | 'FAMILY_SITUATION_MISSING'
 
@@ -40,6 +40,8 @@ export interface Run {
   comparison: RunComparison | null
   /** Null until the run is approved. */
   approval: RunApproval | null
+  /** Phase 3: the month's corrections, oldest first. */
+  corrections?: { number: number; status: string }[]
 }
 
 export type ChangeReason = 'JOINED' | 'LEFT' | 'INPUT' | 'SALARY_CHANGED' | 'RULE_VERSION_CHANGED' | 'OTHER'

@@ -460,7 +460,21 @@
     "PAY_ITEM_NOT_FOUND": "This item does not exist.",
     "NO_RULE_VERSION": "No payroll rules exist for this month yet.",
     "RUN_ALREADY_EXISTS": "This month is already open.",
-    "NEGATIVE_NET": "Someone would get a negative net pay."
+    "NEGATIVE_NET": "Someone would get a negative net pay.",
+    "CORRECTION_REASON_REQUIRED": "Write what was wrong, in one line.",
+    "CORRECTION_EMPLOYEES_REQUIRED": "Choose at least one employee.",
+    "CORRECTION_NO_CHANGE": "Nothing changed: the corrected inputs give the same pay. Ask HR to check them.",
+    "RUN_NOT_APPROVED": "Only an approved month can be paid or corrected.",
+    "CORRECTION_ALREADY_OPEN": "A correction is already open for this month. Finish it first.",
+    "EMPLOYEE_NOT_IN_RUN": "This person was not paid in this month.",
+    "EMPLOYEE_NOT_IN_CORRECTION": "This person is not part of the correction.",
+    "CORRECTION_LOCKED": "This correction is approved. It can no longer change.",
+    "RIB_MISSING": "A bank account is missing. HR can add it on the employee's page.",
+    "RIB_FORMAT_INVALID": "A RIB has 20 digits.",
+    "RIB_KEY_INVALID": "The last 2 digits (the key) don't match. Check the number.",
+    "PAYMENT_FILE_REQUIRED": "Download the bank file first.",
+    "PAYMENT_DATE_INVALID": "This payment date is not possible. Check it.",
+    "RUN_ALREADY_PAID": "This run is already paid."
   },
   "inputs": {
     "title": "Monthly inputs",
@@ -500,5 +514,103 @@
       "EXPENSE_REIMBURSEMENT": "Expense reimbursement",
       "SALARY_ADVANCE": "Salary advance"
     }
+  },
+  "correction": {
+    "word": "Correction",
+    "title": "Correction {{number}}",
+    "steps": {
+      "choose": "Choose"
+    },
+    "reasonLabel": "Reason (for payroll and HR only)",
+    "reasonPlaceholder": "What was wrong?",
+    "employees": "Employees to correct",
+    "cancel": "Cancel",
+    "open": "Open correction",
+    "waitLine": "Correction {{number}} is open. HR can now change the {{month}} inputs of {{names}}.",
+    "hrChanged": "Inputs changed by HR",
+    "ofTotal": "{{done}} of {{total}}",
+    "originalsStay": "The approved {{month}} payslips stay as they are.",
+    "fromTo": "{{from}} → {{to}}",
+    "calculatePrompt_one": "Calculate {{month}} again for {{count}} employee, with rules {{version}}.",
+    "calculatePrompt_other": "Calculate {{month}} again for {{count}} employees, with rules {{version}}.",
+    "toPay": "To pay on top of {{month}}, TND",
+    "toRecover": "To recover from {{month}}, TND",
+    "approvePrompt_one": "Approving locks correction {{number}}. {{names}} sees the corrected {{month}} payslip right away. The original stays in the history.",
+    "approvePrompt_other": "Approving locks correction {{number}}. {{names}} see their corrected {{month}} payslip right away. The original stays in the history.",
+    "periodNetNow": "{{month}} total net pay is now <amount/>.",
+    "door": {
+      "title": "Correction",
+      "notOpened": "not opened yet",
+      "toFix_one": "{{count}} to fix",
+      "toFix_other": "{{count}} to fix",
+      "waiting": "waiting for HR",
+      "difference": "Difference",
+      "toPay": "TND to pay",
+      "rules": "rules {{version}}",
+      "paid": "Paid",
+      "notPaid": "not paid yet"
+    }
+  },
+  "pay": {
+    "download": "Download bank file",
+    "paidOnLabel": "Paid on",
+    "markPaid": "Mark as paid",
+    "paidOn": "Paid on {{date}}.",
+    "transfers_one": "{{count}} transfer",
+    "transfers_other": "{{count}} transfers",
+    "missing": "{{names}}: bank account missing. HR can add it on the employee's page.",
+    "dateRequired": "Choose a date.",
+    "dateBeforeApproval": "The payment date can't be before the approval, {{date}}.",
+    "dateInFuture": "The payment date can't be in the future."
+  },
+  "print": {
+    "version": "Version",
+    "corrected": "Corrected",
+    "original": "Original",
+    "print": "Print or save as PDF",
+    "title": "Payslip",
+    "correction": "Correction {{number}}, {{date}}",
+    "employer": "Employer",
+    "employee": "Employee",
+    "cnssNo": "CNSS employer no.",
+    "taxId": "Tax ID",
+    "no": "No.",
+    "family": {
+      "SINGLE": "Single",
+      "HEAD_OF_HOUSEHOLD": "Head of household"
+    },
+    "children_zero": "no children",
+    "children_one": "{{count}} child",
+    "children_other": "{{count}} children",
+    "days": "1 to {{last}} {{month}} {{year}} · {{paid}} of {{last}} days paid",
+    "column": {
+      "item": "Item",
+      "base": "Base",
+      "rate": "Rate",
+      "earnings": "Earnings",
+      "deductions": "Deductions"
+    },
+    "line": {
+      "BASE_SALARY": "Base salary",
+      "BONUS": "Bonus",
+      "OVERTIME": "Overtime",
+      "UNPAID_ABSENCE": "Unpaid absence",
+      "GROSS": "Gross salary",
+      "CNSS_EMPLOYEE": "CNSS, employee share",
+      "IRPP": "Income tax, IRPP",
+      "CSS": "Solidarity contribution, CSS",
+      "EXPENSE_REIMBURSEMENT": "Expense reimbursement",
+      "SALARY_ADVANCE": "Salary advance"
+    },
+    "total": "Total",
+    "net": "Net to pay",
+    "paidBy": "Paid by your employer",
+    "cnssEmployer": "CNSS, employer share",
+    "employerCost": "Employer cost",
+    "payment": "Payment",
+    "transfer": "Bank transfer, RIB ending {{end}}",
+    "paid": "Paid {{date}}",
+    "replaces": "Correction {{number}} replaces the payslip of {{date}}.",
+    "rule": "Rules {{version}} · calculated {{date}} at {{time}} · never recalculated"
   }
 }
