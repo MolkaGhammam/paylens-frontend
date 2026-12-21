@@ -15,6 +15,10 @@ export interface Employee {
   salary: { gross: string; since: string; previousGross: string | null } | null
   /** Phase 2: every salary, newest first; a raise can start on any day. */
   salaries?: { gross: string; from: string }[]
+  /** Phase 3: printed on the payslip. */
+  jobTitle?: string | null
+  /** Phase 3: 20 digits, HR sees it in full; null until entered. */
+  rib?: string | null
 }
 
 export interface EmployeeDetails {
@@ -22,6 +26,8 @@ export interface EmployeeDetails {
   hireDate: string
   familySituation: FamilySituation | null
   children: number | null
+  /** Phase 3: left out, the job title stays as it is. */
+  jobTitle?: string
 }
 
 export type ReadinessCode = 'READY' | 'FAMILY_MISSING' | 'STARTS_LATER'
@@ -55,4 +61,11 @@ export const setEndDate = (number: string, endDate: string | null) =>
   api<Employee>(`/api/employees/${encodeURIComponent(number)}/end-date`, {
     method: 'PUT',
     body: { endDate },
+  })
+
+/** Spaces are fine: the server removes them and checks the key. */
+export const setBankAccount = (number: string, rib: string) =>
+  api<Employee>(`/api/employees/${encodeURIComponent(number)}/bank-account`, {
+    method: 'PUT',
+    body: { rib },
   })

@@ -251,7 +251,15 @@
     "since": "from {{date}}",
     "leavingDate": "Leaving date",
     "save": "Save",
-    "startsOn": "Starts on (empty: first open month)"
+    "startsOn": "Starts on (empty: first open month)",
+    "jobTitle": "Job title",
+    "rib": "Bank account (RIB)",
+    "ribPlaceholder": "20 digits",
+    "saved": "Saved",
+    "change": "Change",
+    "salaryAndPayment": "Salary and payment",
+    "ribMissing": "Bank account missing. Salaries can't be paid to this person until it's added.",
+    "saveRib": "Save bank account"
   },
   "addEmployee": {
     "title": "Add an <strong>employee</strong>",
