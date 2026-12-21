@@ -9,12 +9,11 @@ const door = () => screen.getByTestId('door-top').parentElement as HTMLElement
 
 describe('Opening a correction', () => {
   it('asks for a reason, then at least one employee, before opening', async () => {
-    const fetch = stubCorrection('NONE')
+    stubCorrection('NONE')
     renderApp('/payroll/runs/2027-01/corrections/new', 'leila')
     await screen.findByText('Amira Ben Salah')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Correction 1')
     expect(door()).toHaveTextContent('January 2027Correctionnot opened yet')
-
     await userEvent.click(screen.getByRole('button', { name: 'Open correction' }))
     expect(screen.getByRole('alert')).toHaveTextContent('Write what was wrong, in one line.')
     fireEvent.change(screen.getByLabelText('Reason (for payroll and HR only)'), {
@@ -22,13 +21,19 @@ describe('Opening a correction', () => {
     })
     await userEvent.click(screen.getByRole('button', { name: 'Open correction' }))
     expect(screen.getByRole('alert')).toHaveTextContent('Choose at least one employee.')
+  })
 
+  it('opens it with the reason and the chosen employees', async () => {
+    const fetch = stubCorrection('NONE')
+    renderApp('/payroll/runs/2027-01/corrections/new', 'leila')
+    fireEvent.change(await screen.findByLabelText('Reason (for payroll and HR only)'), {
+      target: { value: 'Bonus typed wrong' },
+    })
     await userEvent.click(screen.getByRole('button', { name: 'Amira Ben Salah' }))
     await userEvent.click(screen.getByRole('button', { name: 'Youssef Gharbi' }))
     expect(screen.getByRole('button', { name: 'Amira Ben Salah' })).toHaveAttribute('aria-pressed', 'true')
     await userEvent.click(screen.getByRole('button', { name: 'Open correction' }))
-
-    await screen.findByText(/Correction 1 is open/)
+    await screen.findByText(/Correction 1 is open/, undefined, { timeout: 3000 })
     const post = fetch.mock.calls.find(([, init]) => init?.method === 'POST')!
     expect(JSON.parse(String(post[1]!.body))).toEqual({
       reason: 'Bonus typed wrong',

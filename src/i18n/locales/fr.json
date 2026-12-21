@@ -291,7 +291,8 @@
       "REQUIRED": "Saisissez le salaire brut mensuel.",
       "FORMAT": "Utilisez uniquement des chiffres, avec 3 décimales au plus, comme 2700.500.",
       "POSITIVE": "Le salaire doit être supérieur à 0."
-    }
+    },
+    "ribOptional": "Compte bancaire (RIB), facultatif"
   },
   "runs": {
     "draftToFix_one": "Brouillon · {{count}} employé à corriger",

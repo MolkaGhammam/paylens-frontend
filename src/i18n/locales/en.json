@@ -290,7 +290,8 @@
       "REQUIRED": "Enter the monthly gross salary.",
       "FORMAT": "Use numbers only, with up to 3 decimals, like 2700.500.",
       "POSITIVE": "Salary must be more than 0."
-    }
+    },
+    "ribOptional": "Bank account (RIB), optional"
   },
   "runs": {
     "draftToFix_one": "Draft · {{count}} employee to fix",
