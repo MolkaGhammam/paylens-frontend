@@ -406,6 +406,7 @@
     "PAYMENT_FILE_CREATED": "Fichier bancaire téléchargé, <total/>",
     "PAID": "Payé le {{date}}",
     "CORRECTION_OPENED": "Correction {{number}} ouverte : « {{reason}} »",
+    "CORRECTION_INPUTS_CHANGED": "Éléments modifiés : {{name}}, {{what}}",
     "correctionOf": "Correction {{number}} : "
   },
   "myDetails": {
@@ -513,6 +514,10 @@
     "count_other": "<strong>{{count}}</strong> éléments",
     "months": "Mois",
     "locked": "{{month}} est approuvé et verrouillé.",
+    "correctionKicker": "Éléments variables · {{month}}",
+    "correctionBanner": "{{month}} est approuvé. La correction {{number}} est ouverte : modifiez les éléments des personnes qui ne sont pas grisées.",
+    "correctionReason": "Motif : {{reason}}",
+    "was": "avant",
     "leaves": "Sort le {{date}}",
     "joined": "Entré le {{date}}",
     "edit": "Modifier",

@@ -111,6 +111,11 @@ describe('Run history screen, January with a payment and a correction', () => {
             correction: 1,
             reason: 'Bonus typed wrong',
           }),
+          event('CORRECTION_INPUTS_CHANGED', '2027-02-03T10:00:00Z', {
+            correction: 1,
+            fullName: 'Karim Haddad',
+            change: { employeeName: 'Amira Ben Salah', item: 'BONUS', from: '500.000', to: '700.000' },
+          }),
           event('PAID', '2027-01-31T14:00:00Z', {
             payment: { transfers: null, total: null, paidOn: '2027-01-31' },
           }),
@@ -125,8 +130,11 @@ describe('Run history screen, January with a payment and a correction', () => {
     renderApp('/payroll/runs/2027-01/history', 'leila')
     const items = await within(screen.getByRole('list', { name: 'Changes' })).findAllByRole('listitem')
     expect(items[0]).toHaveTextContent('Correction 1 opened: “Bonus typed wrong”')
-    expect(items[1]).toHaveTextContent('Paid on 31 January')
-    expect(items[2]).toHaveTextContent('Bank file downloaded, 12,760.198')
-    expect(items[3]).toHaveTextContent('Correction 1: Calculated, 2 employees')
+    expect(items[1]).toHaveTextContent(
+      'Correction 1: Inputs changed: Amira Ben Salah, bonus 500.000 → 700.000',
+    )
+    expect(items[2]).toHaveTextContent('Paid on 31 January')
+    expect(items[3]).toHaveTextContent('Bank file downloaded, 12,760.198')
+    expect(items[4]).toHaveTextContent('Correction 1: Calculated, 2 employees')
   })
 })

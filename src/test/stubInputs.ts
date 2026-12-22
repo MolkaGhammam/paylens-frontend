@@ -92,3 +92,34 @@ export function stubInputs() {
   }
   return stubApi(routes)
 }
+
+/** January approved with correction 1 open for Youssef and Amira; saving moves the value, not "was". */
+export function stubCorrectionInputs() {
+  const month: PeriodInputs = structuredClone(PERIOD_INPUTS['2027-01'])
+  month.locked = true
+  const row = (number: string, fullName: string, itemCode: 'OVERTIME' | 'BONUS', was: string) => ({
+    number,
+    fullName,
+    inputs: [{ itemCode, value: was, was }],
+  })
+  month.correction = {
+    number: 1,
+    status: 'DRAFT',
+    reason: 'Bonus and overtime typed wrong',
+    employees: [
+      row('0017', 'Youssef Gharbi', 'OVERTIME', '10.00'),
+      row('0042', 'Amira Ben Salah', 'BONUS', '500.000'),
+    ],
+  }
+  const save = (number: string) => (body: unknown) => {
+    const person = month.correction!.employees.find((e) => e.number === number)!
+    person.inputs[0].value = (body as { value: string }).value + (number === '0042' ? '.000' : '.00')
+    return { body: month }
+  }
+  return stubApi({
+    'GET /api/pay-items': { body: PAY_ITEMS },
+    'GET /api/periods/2027-01/inputs': () => ({ body: month }),
+    'PUT /api/runs/2027-01/corrections/1/inputs/0042/BONUS': save('0042'),
+    'PUT /api/runs/2027-01/corrections/1/inputs/0017/OVERTIME': save('0017'),
+  })
+}

@@ -23,6 +23,15 @@
   padding: 10px 14px;
 }
 
+.inputs__muted {
+  color: var(--muted);
+}
+
+.inputs__was {
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .inputs__person {
   border-block-end: 1px solid var(--line);
 }
