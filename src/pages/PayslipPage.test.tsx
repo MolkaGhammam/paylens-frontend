@@ -1,7 +1,7 @@
 import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
-import { stubJanuaryPayslip, stubPayslips } from '../test/stubPayslips'
+import { stubCorrectedJanuary, stubJanuaryPayslip, stubPayslips } from '../test/stubPayslips'
 
 function setWidth(width: number) {
   Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: width })
@@ -216,5 +216,62 @@ describe('Payslip screen, January 2027', () => {
     await userEvent.click(screen.getByRole('button', { name: 'العربية' }))
     expect(screen.getByText(/بعد الضريبة/).closest('.payslip__after')).toHaveTextContent('تسبقة على الأجر')
     expect(document.querySelector('.why')).toHaveTextContent('15 من 31 يومًا خالصة')
+  })
+})
+
+describe('Payslip screen, January corrected', () => {
+  beforeEach(() => {
+    stubCorrectedJanuary()
+  })
+
+  it('opens on the corrected version and says what changed and when it was paid', async () => {
+    renderApp('/me/payslips/2027-01', 'amira')
+    expect(await screen.findByText('2,566.447')).toBeInTheDocument()
+    expect(screen.getByText('Paid 31 Jan + 5 Feb')).toBeInTheDocument()
+    expect(screen.getByText(/Corrected on 4 February: your bonus is/)).toHaveTextContent(
+      'Corrected on 4 February: your bonus is 700.000, not 500.000. The difference, +119.221, was paid on 5 February.',
+    )
+    expect(screen.getByRole('button', { name: 'Corrected 4 Feb' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Original 28 Jan' })).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('lists every line that moved, with what it was on the original', async () => {
+    renderApp('/me/payslips/2027-01', 'amira')
+    const changed = await screen.findByRole('region', { name: 'What changed' })
+    expect(within(changed).getByText(/Bonus · Was 500\.000 on the original payslip/)).toBeInTheDocument()
+    expect(within(changed).getByText(/Net pay · Was 2,447\.226 on the original payslip/)).toBeInTheDocument()
+    expect(changed).toHaveTextContent('+200.000')
+    expect(changed).toHaveTextContent('+119.221')
+    expect(within(changed).queryByText(/Base salary|Gross/)).not.toBeInTheDocument()
+  })
+
+  it('shows the original with a note that it was corrected, one click away', async () => {
+    renderApp('/me/payslips/2027-01', 'amira')
+    await userEvent.click(await screen.findByRole('button', { name: 'Original 28 Jan' }))
+    expect(await screen.findByText('2,447.226')).toBeInTheDocument()
+    expect(
+      screen.getByText('This is the original payslip of 28 January. It was corrected on 4 February.'),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'What changed' })).not.toBeInTheDocument()
+    expect(screen.getByText('Paid 31 January')).toBeInTheDocument()
+  })
+
+  it('offers the corrected payslip as a PDF and the original as another', async () => {
+    renderApp('/me/payslips/2027-01', 'amira')
+    const download = await screen.findByRole('link', { name: 'Download PDF' })
+    expect(download).toHaveAttribute('href', '/me/payslips/2027-01/print?version=1&print=1')
+    await userEvent.click(screen.getByRole('button', { name: 'Original 28 Jan' }))
+    await screen.findByText('2,447.226')
+    expect(screen.getByRole('link', { name: 'Download PDF' })).toHaveAttribute(
+      'href',
+      '/me/payslips/2027-01/print?version=0&print=1',
+    )
+  })
+
+  it('has no switch when the month was never corrected', async () => {
+    stubPayslips()
+    renderApp('/me/payslips/2026-11', 'amira')
+    await screen.findByText('2,161.884')
+    expect(screen.queryByRole('group', { name: 'Version' })).not.toBeInTheDocument()
   })
 })

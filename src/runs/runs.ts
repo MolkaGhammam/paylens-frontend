@@ -2,7 +2,7 @@ import { api } from '../api'
 import type { ItemCode, PayInput } from '../inputs/inputs'
 import { useApi } from '../useApi'
 
-export type RunStatus = 'DRAFT' | 'CALCULATED' | 'APPROVED'
+export type RunStatus = 'DRAFT' | 'CALCULATED' | 'APPROVED' | 'PAID'
 
 export type PersonStatus = 'READY' | 'SALARY_MISSING' | 'FAMILY_SITUATION_MISSING'
 
@@ -10,8 +10,22 @@ export interface RunRow {
   period: string
   status: RunStatus
   approvedAt: string | null
+  /** The day the bank paid; absent or null until the run is paid. */
+  paidOn?: string | null
   totalNet: string | null
   toFix: number
+  /** Phase 3: the month's corrections, oldest first. */
+  corrections?: CorrectionSummary[]
+}
+
+/** A correction in short: the items HR changed and the net difference once calculated. */
+export interface CorrectionSummary {
+  number: number
+  status: RunStatus
+  items: ItemCode[]
+  difference: string | null
+  paidOn: string | null
+  approvedAt: string | null
 }
 
 export interface RunPerson {
@@ -40,6 +54,8 @@ export interface Run {
   comparison: RunComparison | null
   /** Null until the run is approved. */
   approval: RunApproval | null
+  /** Phase 3: the month's corrections, oldest first. */
+  corrections?: CorrectionSummary[]
 }
 
 export type ChangeReason = 'JOINED' | 'LEFT' | 'INPUT' | 'SALARY_CHANGED' | 'RULE_VERSION_CHANGED' | 'OTHER'
@@ -96,7 +112,16 @@ export const calculateRun = (period: string) =>
 export const approveRun = (period: string) =>
   api<Run>(`/api/runs/${encodeURIComponent(period)}/approve`, { method: 'POST' })
 
-export type RunEventCode = 'OPENED' | 'CALCULATED' | 'CALCULATED_AGAIN' | 'BACK_TO_DRAFT' | 'APPROVED'
+export type RunEventCode =
+  | 'OPENED'
+  | 'CALCULATED'
+  | 'CALCULATED_AGAIN'
+  | 'BACK_TO_DRAFT'
+  | 'APPROVED'
+  | 'PAYMENT_FILE_CREATED'
+  | 'PAID'
+  | 'CORRECTION_OPENED'
+  | 'CORRECTION_INPUTS_CHANGED'
 
 /** One step of a run's history, newest first. at is an instant (UTC). */
 export interface RunEvent {
@@ -110,6 +135,12 @@ export interface RunEvent {
    * salary, item only for an input.
    */
   change: { employeeName: string; from: string | null; to: string | null; item?: ItemCode | null } | null
+  /** A bank file's count and total, or the day a run was paid. */
+  payment?: { transfers: number | null; total: string | null; paidOn: string | null } | null
+  /** The number of the correction the step belongs to; null for the regular run. */
+  correction?: number | null
+  /** Why a correction was opened. */
+  reason?: string | null
 }
 
 export const useRunEvents = (period: string) =>

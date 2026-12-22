@@ -2,7 +2,7 @@
 
 The interface of Paylens, a payroll app for Tunisia that explains every line of a payslip in English, French and Arabic (right to left). The API lives in [paylens-backend](https://github.com/MolkaGhammam/paylens-backend).
 
-**Status: Phase 2 done.** The January 2027 payroll runs on the real API: leaving dates and dated raises, the Monthly inputs screen, the run with "What changed", payslips with the new lines and the one-off tax explained, and the payroll Rules screen. Phase 1 (v0.1.0) built sign-in, employees, the run and payslips with "Why?". The [demo script](https://github.com/MolkaGhammam/paylens-backend/blob/main/docs/DEMO.md) walks through January in 3 minutes; the [Phase 2 report](https://github.com/MolkaGhammam/paylens-backend/blob/main/docs/PHASE_2_REPORT.md) says what was built and what is left.
+**Status: Phase 3 done.** Payroll pays an approved run (bank file, then the payment date), opens correction runs for mistakes found afterwards, and employees read the corrected payslip and download it as a PDF (a print page in their language). Phase 2 built the January 2027 payroll and Phase 1 (v0.1.0) sign-in, employees, the run and payslips. The [demo script](https://github.com/MolkaGhammam/paylens-backend/blob/main/docs/DEMO.md) walks through it in 4 minutes; the [Phase 3 report](https://github.com/MolkaGhammam/paylens-backend/blob/main/docs/PHASE_3_REPORT.md) says what was built and what is left.
 
 Stack: React 19, TypeScript, Vite, React Router, i18next, plain CSS variables, Vitest, Testing Library, oxlint and Prettier.
 

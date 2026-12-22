@@ -26,11 +26,34 @@ export interface InputRow {
   inputs: PayInput[]
 }
 
+/** was is the approved value, value the corrected one; null when the item is absent there. */
+export interface CorrectedInput {
+  itemCode: ItemCode
+  value: string | null
+  was: string | null
+}
+
+export interface CorrectionRow {
+  number: string
+  fullName: string
+  inputs: CorrectedInput[]
+}
+
+/** The month's open correction: only these employees can be changed. */
+export interface CorrectionInputs {
+  number: number
+  status: 'DRAFT' | 'CALCULATED'
+  /** For payroll and HR only. */
+  reason: string
+  employees: CorrectionRow[]
+}
+
 /** One period as GET /api/periods/{period}/inputs returns it. */
 export interface PeriodInputs {
   period: string
   locked: boolean
   employees: InputRow[]
+  correction?: CorrectionInputs | null
 }
 
 export type InputError = 'AMOUNT_FORMAT' | 'QUANTITY_FORMAT' | 'ABSENCE_MAX'
@@ -73,3 +96,12 @@ export const saveInput = (period: string, number: string, input: PayInput) =>
 
 export const removeInput = (period: string, number: string, item: ItemCode) =>
   api<PeriodInputs>(inputPath(period, number, item), { method: 'DELETE' })
+
+const correctionPath = (period: string, no: number, number: string, item: ItemCode) =>
+  `/api/runs/${encodeURIComponent(period)}/corrections/${no}/inputs/${encodeURIComponent(number)}/${item}`
+
+export const saveCorrectionInput = (period: string, no: number, number: string, input: PayInput) =>
+  api<PeriodInputs>(correctionPath(period, no, number, input.itemCode), {
+    method: 'PUT',
+    body: { value: input.value },
+  })

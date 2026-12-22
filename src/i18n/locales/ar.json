@@ -121,7 +121,8 @@
     "notReady": "غير جاهز بعد",
     "vs": "<diff/> مقابل {{month}}",
     "sameAs": "مثل {{month}}",
-    "open": "فتح"
+    "open": "فتح",
+    "corrected": "صُحّح في {{date}}"
   },
   "payslip": {
     "steps": {
@@ -153,7 +154,33 @@
     "details": "سبب هذه المبالغ",
     "months": "الشهر",
     "doorTopPhone": "{{period}} · الأجر الصافي، {{currency}}",
-    "afterTax": "بعد الضريبة"
+    "afterTax": "بعد الضريبة",
+    "payDay": "يوم الدفع {{date}}",
+    "download": "تنزيل PDF",
+    "paidMany": "دُفع يوم {{dates}}",
+    "version": {
+      "label": "النسخة",
+      "original": "الأصلية {{date}}",
+      "corrected": "المصحّحة {{date}}"
+    },
+    "originalNote": "هذا كشف الأجر الأصلي بتاريخ {{date}}. جرى تصحيحه في {{corrected}}.",
+    "change": {
+      "CHANGED": "{{item}} لديك هو {{to}} وليس {{from}}",
+      "ADDED": "أُضيف {{item}} بقيمة {{to}}",
+      "REMOVED": "حُذف {{item}} بقيمة {{from}}"
+    },
+    "corrected": {
+      "paid": "صُحّح في {{date}}: {{changes}}. الفرق، <diff/>، دُفع يوم {{paidOn}}.",
+      "unpaid": "صُحّح في {{date}}: {{changes}}. الفرق، <diff/>، لم يُدفع بعد.",
+      "lowered": "صُحّح في {{date}}: {{changes}}. الفرق هو <diff/>. ستخبرك الموارد البشرية بما سيحدث بعد ذلك."
+    },
+    "which": {
+      "original": "كشف الأجر الأصلي",
+      "correction": "كشف أجر التصحيح {{number}}"
+    },
+    "wasOn": "كان {{amount}} في {{which}}",
+    "changedTitle": "ما الذي تغيّر",
+    "netLine": "صافي الأجر"
   },
   "why": {
     "MONTHLY_SALARY": "الأجر الشهري في عقدك",
@@ -255,7 +282,15 @@
     "since": "منذ {{date}}",
     "leavingDate": "تاريخ المغادرة",
     "save": "حفظ",
-    "startsOn": "يبدأ في (فارغ: أول شهر مفتوح)"
+    "startsOn": "يبدأ في (فارغ: أول شهر مفتوح)",
+    "jobTitle": "الوظيفة",
+    "rib": "الحساب البنكي (RIB)",
+    "ribPlaceholder": "20 رقمًا",
+    "saved": "محفوظ",
+    "change": "تغيير",
+    "salaryAndPayment": "الأجر والخلاص",
+    "ribMissing": "الحساب البنكي ناقص. لا يمكن تحويل أجر هذا الشخص قبل إضافته.",
+    "saveRib": "حفظ الحساب البنكي"
   },
   "addEmployee": {
     "title": "إضافة <strong>موظف</strong>",
@@ -286,7 +321,8 @@
       "REQUIRED": "أدخل الأجر الخام الشهري.",
       "FORMAT": "استعمل أرقاماً فقط، مع 3 فواصل عشرية على الأكثر، مثل 2700.500.",
       "POSITIVE": "يجب أن يكون الأجر أكبر من 0."
-    }
+    },
+    "ribOptional": "الحساب البنكي (RIB)، اختياري"
   },
   "runs": {
     "draftToFix_zero": "مسودة · لا موظفين للتصحيح",
@@ -299,10 +335,14 @@
     "continue": "متابعة {{month}}",
     "approved": "اعتُمدت في {{date}}",
     "draftNet": "—",
-    "note": "مجموع الأجور الصافية بالدينار. يُفتح الشهر بعد اعتماد الشهر الذي قبله.",
+    "note": "مجموع الأجور الصافية بالدينار. يُفتح الشهر بعد اعتماد الشهر الذي قبله. يُظهر التصحيح الفرق الذي يدفعه.",
     "draft": "مسودة",
     "calculated": "محسوبة",
-    "open": "فتح {{month}}"
+    "open": "فتح {{month}}",
+    "paid": "دُفعت {{date}}",
+    "approvedNotPaid": "اعتُمدت {{date}} · لم تُدفع",
+    "correctionItems": "التصحيح {{number}} · {{items}}",
+    "pay": "دفع {{month}}"
   },
   "run": {
     "toFix_zero": "<strong>لا موظفين للتصحيح.</strong> تم إعلام الموارد البشرية.",
@@ -359,7 +399,9 @@
       "currency": "د.ت",
       "readyToApprove": "جاهزة للاعتماد",
       "approved": "معتمدة",
-      "locked": "مقفلة"
+      "locked": "مقفلة",
+      "paid": "مدفوعة",
+      "notPaid": "معتمدة · لم تُدفع بعد"
     },
     "status": {
       "READY": "جاهز",
@@ -414,7 +456,12 @@
     "BACK_TO_DRAFT": "عودة إلى المسودة: أجر {{name}} من <from/> إلى <to/>",
     "list": "التغييرات",
     "BACK_TO_DRAFT_DETAILS": "عودة إلى المسودة: تغيّرت بيانات {{name}}",
-    "INPUTS_CHANGED": "رجوع إلى المسودة: تغيّر عنصر {{item}} لـ{{name}}"
+    "INPUTS_CHANGED": "رجوع إلى المسودة: تغيّر عنصر {{item}} لـ{{name}}",
+    "PAYMENT_FILE_CREATED": "نُزّل الملف البنكي، <total/>",
+    "PAID": "دُفع يوم {{date}}",
+    "CORRECTION_OPENED": "فُتح التصحيح {{number}}: «{{reason}}»",
+    "CORRECTION_INPUTS_CHANGED": "تغيّرت العناصر: {{name}}، {{what}}",
+    "correctionOf": "التصحيح {{number}}: "
   },
   "myDetails": {
     "title": "<strong>معطياتي</strong>",
@@ -504,7 +551,21 @@
     "PAY_ITEM_NOT_FOUND": "هذا العنصر غير موجود.",
     "NO_RULE_VERSION": "لا توجد قواعد أجور لهذا الشهر بعد.",
     "RUN_ALREADY_EXISTS": "هذا الشهر مفتوح بالفعل.",
-    "NEGATIVE_NET": "سيكون الصافي لأحد الموظفين سالبًا."
+    "NEGATIVE_NET": "سيكون الصافي لأحد الموظفين سالبًا.",
+    "CORRECTION_REASON_REQUIRED": "اكتب ما كان خاطئًا، في سطر واحد.",
+    "CORRECTION_EMPLOYEES_REQUIRED": "اختر موظفًا واحدًا على الأقل.",
+    "CORRECTION_NO_CHANGE": "لم يتغيّر شيء: العناصر المصحّحة تعطي نفس الأجر. اطلب من الموارد البشرية مراجعتها.",
+    "RUN_NOT_APPROVED": "لا يمكن دفع أو تصحيح إلا شهر معتمد.",
+    "CORRECTION_ALREADY_OPEN": "يوجد تصحيح مفتوح لهذا الشهر. أنهِه أولًا.",
+    "EMPLOYEE_NOT_IN_RUN": "هذا الشخص لم يتقاضَ أجرًا في هذا الشهر.",
+    "EMPLOYEE_NOT_IN_CORRECTION": "هذا الشخص ليس ضمن التصحيح.",
+    "CORRECTION_LOCKED": "هذا التصحيح معتمد. لم يعد ممكنًا تغييره.",
+    "RIB_MISSING": "حساب بنكي ناقص. يمكن للموارد البشرية إضافته في صفحة الموظف.",
+    "RIB_FORMAT_INVALID": "الـ RIB يتكوّن من 20 رقمًا.",
+    "RIB_KEY_INVALID": "الرقمان الأخيران (المفتاح) غير مطابقين. تثبّت من الرقم.",
+    "PAYMENT_FILE_REQUIRED": "نزّل الملف البنكي أولًا.",
+    "PAYMENT_DATE_INVALID": "تاريخ الدفع هذا غير ممكن. تثبّت منه.",
+    "RUN_ALREADY_PAID": "هذه الأجور مدفوعة بالفعل."
   },
   "inputs": {
     "title": "العناصر المتغيرة",
@@ -516,6 +577,10 @@
     "count_other": "<strong>{{count}}</strong> عناصر",
     "months": "الشهر",
     "locked": "{{month}} مصادق عليه ومُقفل.",
+    "correctionKicker": "العناصر المتغيرة · {{month}}",
+    "correctionBanner": "{{month}} مصادق عليه. التصحيح {{number}} مفتوح: عدّل عناصر الأشخاص غير المظلّلين.",
+    "correctionReason": "السبب: {{reason}}",
+    "was": "كان",
     "leaves": "يغادر في {{date}}",
     "joined": "التحق في {{date}}",
     "edit": "تعديل",
@@ -552,5 +617,139 @@
       "EXPENSE_REIMBURSEMENT": "استرجاع مصاريف",
       "SALARY_ADVANCE": "تسبقة على الأجر"
     }
+  },
+  "correction": {
+    "word": "التصحيح",
+    "title": "التصحيح {{number}}",
+    "steps": {
+      "choose": "اختيار"
+    },
+    "reasonLabel": "السبب (للأجور والموارد البشرية فقط)",
+    "reasonPlaceholder": "ما الخطأ؟",
+    "employees": "الموظفون المعنيون بالتصحيح",
+    "cancel": "إلغاء",
+    "open": "فتح التصحيح",
+    "waitLine": "التصحيح {{number}} مفتوح. يمكن للموارد البشرية الآن تعديل عناصر {{month}} الخاصة بـ {{names}}.",
+    "hrChanged": "عناصر عدّلتها الموارد البشرية",
+    "ofTotal": "{{done}} من {{total}}",
+    "originalsStay": "كشوف {{month}} المعتمدة تبقى كما هي.",
+    "fromTo": "{{from}} ← {{to}}",
+    "calculatePrompt_zero": "إعادة احتساب {{month}} لـ {{count}} موظف، بقواعد {{version}}.",
+    "calculatePrompt_one": "إعادة احتساب {{month}} لموظف واحد، بقواعد {{version}}.",
+    "calculatePrompt_two": "إعادة احتساب {{month}} لموظفَين اثنين، بقواعد {{version}}.",
+    "calculatePrompt_few": "إعادة احتساب {{month}} لـ {{count}} موظفين، بقواعد {{version}}.",
+    "calculatePrompt_many": "إعادة احتساب {{month}} لـ {{count}} موظفًا، بقواعد {{version}}.",
+    "calculatePrompt_other": "إعادة احتساب {{month}} لـ {{count}} موظف، بقواعد {{version}}.",
+    "toPay": "للدفع زيادة على {{month}}، د.ت",
+    "toRecover": "للاسترجاع من {{month}}، د.ت",
+    "approvePrompt_zero": "الاعتماد يقفل التصحيح {{number}}. يرى {{names}} كشوف {{month}} المصحّحة فورًا. يبقى الأصل في السجل.",
+    "approvePrompt_one": "الاعتماد يقفل التصحيح {{number}}. يرى {{names}} كشف {{month}} المصحّح فورًا. يبقى الأصل في السجل.",
+    "approvePrompt_two": "الاعتماد يقفل التصحيح {{number}}. يرى {{names}} كشفَي {{month}} المصحّحين فورًا. يبقى الأصل في السجل.",
+    "approvePrompt_few": "الاعتماد يقفل التصحيح {{number}}. يرى {{names}} كشوف {{month}} المصحّحة فورًا. يبقى الأصل في السجل.",
+    "approvePrompt_many": "الاعتماد يقفل التصحيح {{number}}. يرى {{names}} كشوف {{month}} المصحّحة فورًا. يبقى الأصل في السجل.",
+    "approvePrompt_other": "الاعتماد يقفل التصحيح {{number}}. يرى {{names}} كشوف {{month}} المصحّحة فورًا. يبقى الأصل في السجل.",
+    "periodNetNow": "مجموع الأجور الصافية لشهر {{month}} أصبح الآن <amount/>.",
+    "door": {
+      "title": "تصحيح",
+      "notOpened": "لم يُفتح بعد",
+      "toFix_zero": "{{count}} للتصحيح",
+      "toFix_one": "{{count}} للتصحيح",
+      "toFix_two": "{{count}} للتصحيح",
+      "toFix_few": "{{count}} للتصحيح",
+      "toFix_many": "{{count}} للتصحيح",
+      "toFix_other": "{{count}} للتصحيح",
+      "waiting": "في انتظار الموارد البشرية",
+      "difference": "الفارق",
+      "toPay": "د.ت للدفع",
+      "rules": "قواعد {{version}}",
+      "paid": "خالص",
+      "notPaid": "لم يُدفع بعد"
+    }
+  },
+  "pay": {
+    "download": "تنزيل الملف البنكي",
+    "paidOnLabel": "دُفع يوم",
+    "markPaid": "تسجيل الدفع",
+    "paidOn": "دُفع يوم {{date}}.",
+    "transfers_zero": "{{count}} تحويل",
+    "transfers_one": "تحويل واحد",
+    "transfers_two": "تحويلان",
+    "transfers_few": "{{count}} تحويلات",
+    "transfers_many": "{{count}} تحويلًا",
+    "transfers_other": "{{count}} تحويل",
+    "missing": "{{names}}: الحساب البنكي ناقص. يمكن للموارد البشرية إضافته في صفحة الموظف.",
+    "dateRequired": "اختر تاريخًا.",
+    "dateBeforeApproval": "لا يمكن أن يسبق تاريخ الدفع تاريخ الاعتماد، {{date}}.",
+    "dateInFuture": "لا يمكن أن يكون تاريخ الدفع في المستقبل.",
+    "title": "دفع {{month}}",
+    "tabFile": "1 الملف البنكي",
+    "tabDate": "2 تاريخ الدفع",
+    "from": "من",
+    "accountsReady": "{{ready}} من {{total}} حسابات بنكية جاهزة",
+    "downloaded": "{{name}} · نُزّل {{date}} على {{time}}",
+    "nextDate": "التالي: تاريخ الدفع",
+    "bankPaidOn": "دفع البنك الأجور يوم",
+    "employeesSee_zero": "لا يرى أي موظف «دُفع {{date}}» في كشف أجره.",
+    "employeesSee_one": "يرى موظف واحد «دُفع {{date}}» في كشف أجره.",
+    "employeesSee_two": "يرى موظفان «دُفع {{date}}» في كشف أجرهما.",
+    "employeesSee_few": "يرى {{count}} موظفين «دُفع {{date}}» في كشف أجرهم.",
+    "employeesSee_many": "يرى {{count}} موظفًا «دُفع {{date}}» في كشف أجرهم.",
+    "employeesSee_other": "يرى {{count}} موظف «دُفع {{date}}» في كشف أجرهم.",
+    "mistake": "هل وجدت خطأً في {{month}}؟",
+    "openCorrection": "فتح تصحيح",
+    "continueCorrection": "متابعة التصحيح {{number}}"
+  },
+  "print": {
+    "version": "النسخة",
+    "corrected": "المصحَّح",
+    "original": "الأصلي",
+    "print": "طباعة أو حفظ PDF",
+    "title": "كشف الأجر",
+    "correction": "التصحيح {{number}} بتاريخ {{date}}",
+    "employer": "المؤجر",
+    "employee": "الأجير",
+    "cnssNo": "رقم المؤجر بالضمان الاجتماعي",
+    "taxId": "المعرّف الجبائي",
+    "no": "الرقم",
+    "family": {
+      "SINGLE": "أعزب",
+      "HEAD_OF_HOUSEHOLD": "رب أسرة"
+    },
+    "children_zero": "دون أطفال",
+    "children_one": "طفل واحد",
+    "children_two": "طفلان",
+    "children_few": "{{count}} أطفال",
+    "children_many": "{{count}} طفلًا",
+    "children_other": "{{count}} طفل",
+    "days": "من 1 إلى {{last}} {{month}} {{year}} · {{paid}} يومًا خالصًا من {{last}}",
+    "column": {
+      "item": "البيان",
+      "base": "الأساس",
+      "rate": "النسبة",
+      "earnings": "المستحقات",
+      "deductions": "الاقتطاعات"
+    },
+    "line": {
+      "BASE_SALARY": "الأجر الأساسي",
+      "BONUS": "منحة",
+      "OVERTIME": "ساعات إضافية",
+      "UNPAID_ABSENCE": "غياب غير خالص",
+      "GROSS": "الأجر الخام",
+      "CNSS_EMPLOYEE": "الضمان الاجتماعي، حصة الأجير",
+      "IRPP": "الضريبة على الدخل",
+      "CSS": "المساهمة الاجتماعية التضامنية",
+      "EXPENSE_REIMBURSEMENT": "استرجاع مصاريف",
+      "SALARY_ADVANCE": "تسبقة على الأجر"
+    },
+    "total": "المجموع",
+    "net": "الصافي للدفع",
+    "paidBy": "على حساب المؤجر",
+    "cnssEmployer": "الضمان الاجتماعي، حصة المؤجر",
+    "employerCost": "كلفة المؤجر",
+    "payment": "الخلاص",
+    "transfer": "تحويل بنكي، RIB ينتهي بـ {{end}}",
+    "paid": "دُفع يوم {{date}}",
+    "replaces": "التصحيح {{number}} يعوّض كشف {{date}}.",
+    "rule": "قواعد {{version}} · احتُسب يوم {{date}} على الساعة {{time}} · لا يُعاد احتسابه"
   }
 }

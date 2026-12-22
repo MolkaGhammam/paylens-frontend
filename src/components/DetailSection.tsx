@@ -9,9 +9,11 @@ interface Props {
   rows: [label: string, value: ReactNode][]
   attention?: boolean
   edit?: { to: string; label: string }
+  /** Shown under the rows, like the bank account form. */
+  children?: ReactNode
 }
 
-export function DetailSection({ number, title, rows, attention = false, edit }: Props) {
+export function DetailSection({ number, title, rows, attention = false, edit, children }: Props) {
   return (
     <div className="detail">
       <Arch shape="badge" className={attention ? 'detail__badge detail__badge--attention' : 'detail__badge'}>
@@ -28,6 +30,7 @@ export function DetailSection({ number, title, rows, attention = false, edit }: 
             <span>{value}</span>
           </div>
         ))}
+        {children}
       </div>
     </div>
   )

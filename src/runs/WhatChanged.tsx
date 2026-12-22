@@ -1,25 +1,17 @@
 import { Trans, useTranslation } from 'react-i18next'
 import { MoneyAmount } from '../components/MoneyAmount'
 import { formatDayLongMonth } from '../i18n/dates'
-import { formatMoney } from '../i18n/formatMoney'
-import { formatQuantity, formatRate, fractionToPercent } from '../i18n/formatRate'
 import { useLanguage } from '../i18n/useLanguage'
+import { formatRate, fractionToPercent } from '../i18n/formatRate'
+import { useInputValue } from '../inputs/useInputValue'
 import type { PayInput } from '../inputs/inputs'
 import type { ChangeLine, RuleChange } from './runs'
 
 function useInputText() {
   const { t } = useTranslation()
-  const language = useLanguage()
-  return (input: PayInput) => {
-    const value =
-      input.itemCode === 'OVERTIME' || input.itemCode === 'UNPAID_ABSENCE'
-        ? t(`inputs.quantity.${input.itemCode === 'OVERTIME' ? 'HOURS' : 'DAYS'}`, {
-            value: formatQuantity(input.value, language),
-            count: Number(input.value),
-          })
-        : formatMoney(input.value, language)
-    return t(`run.changes.item.${input.itemCode}`, { value })
-  }
+  const inputValue = useInputValue()
+  return (input: PayInput) =>
+    t(`run.changes.item.${input.itemCode}`, { value: inputValue(input.itemCode, input.value) })
 }
 
 function Reason({ line }: { line: ChangeLine }) {

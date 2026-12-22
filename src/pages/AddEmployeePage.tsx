@@ -4,6 +4,7 @@ import { ApiError } from '../api'
 import { AppShell } from '../components/AppShell'
 import { Button } from '../components/Button'
 import { ErrorLine } from '../components/ErrorLine'
+import { Field } from '../components/Field'
 import { Steps } from '../components/Steps'
 import { createEmployee, type FamilySituation } from '../employees/employees'
 import { FamilyStep, PersonStep, SalaryStep } from '../employees/EmployeeSteps'
@@ -23,6 +24,8 @@ export function AddEmployeePage() {
   const [family, setFamily] = useState<FamilySituation>('SINGLE')
   const [children, setChildren] = useState(0)
   const [salary, setSalary] = useState('')
+  const [jobTitle, setJobTitle] = useState('')
+  const [rib, setRib] = useState('')
   const [tried, setTried] = useState(false)
   const [saving, setSaving] = useState(false)
   const [failure, setFailure] = useState<string>()
@@ -41,6 +44,8 @@ export function AddEmployeePage() {
         familySituation: family,
         children,
         monthlyGross,
+        ...(jobTitle.trim() ? { jobTitle: jobTitle.trim() } : {}),
+        ...(rib.trim() ? { rib: rib.trim() } : {}),
       })
       setStep(4)
     } catch (error) {
@@ -57,6 +62,8 @@ export function AddEmployeePage() {
     if (step === 4) {
       setStep(1)
       setSalary('')
+      setJobTitle('')
+      setRib('')
       setPerson({ ...person, name: '' })
       setTried(false)
       return
@@ -91,6 +98,15 @@ export function AddEmployeePage() {
                 onChange={(change) => setPerson({ ...person, ...change })}
               />
             )}
+            {step === 1 && (
+              <Field
+                id="jobTitle"
+                label={t('employee.jobTitle')}
+                maxLength={80}
+                value={jobTitle}
+                onChange={(event) => setJobTitle(event.target.value)}
+              />
+            )}
             {step === 2 && (
               <FamilyStep
                 family={family}
@@ -105,6 +121,18 @@ export function AddEmployeePage() {
                 grossError={gross.error}
                 estimate={gross.estimate}
                 onSalary={setSalary}
+              />
+            )}
+            {step === 3 && (
+              <Field
+                id="rib"
+                dir="ltr"
+                inputMode="numeric"
+                autoComplete="off"
+                label={t('addEmployee.ribOptional')}
+                placeholder={t('employee.ribPlaceholder')}
+                value={rib}
+                onChange={(event) => setRib(event.target.value)}
               />
             )}
             {step === 4 && (

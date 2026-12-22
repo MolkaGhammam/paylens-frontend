@@ -36,6 +36,7 @@ function EditForm({ employee, step }: { employee: Employee; step: number }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [person, setPerson] = useState({ name: employee.fullName, startDate: employee.hireDate })
+  const [jobTitle, setJobTitle] = useState(employee.jobTitle ?? '')
   const [family, setFamily] = useState(employee.familySituation ?? 'SINGLE')
   const [children, setChildren] = useState(employee.children ?? 0)
   const [salary, setSalary] = useState(employee.salary?.gross ?? '')
@@ -53,6 +54,7 @@ function EditForm({ employee, step }: { employee: Employee; step: number }) {
       fullName: person.name.trim(),
       hireDate: person.startDate,
       ...(step === 2 ? { familySituation: family, children } : keepFamily),
+      ...(step === 1 ? { jobTitle } : {}),
     })
   }
 
@@ -91,6 +93,15 @@ function EditForm({ employee, step }: { employee: Employee; step: number }) {
               numberFixed
               nameError={tried && !person.name.trim() ? t('addEmployee.errors.name') : undefined}
               onChange={(change) => setPerson({ ...person, ...change })}
+            />
+          )}
+          {step === 1 && (
+            <Field
+              id="jobTitle"
+              label={t('employee.jobTitle')}
+              maxLength={80}
+              value={jobTitle}
+              onChange={(event) => setJobTitle(event.target.value)}
             />
           )}
           {step === 2 && (

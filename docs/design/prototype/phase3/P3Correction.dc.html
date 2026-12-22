@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>January 2027, correction 1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF7}
+a{color:#1F5FB0}
+.b1{font:inherit;font-weight:500;font-size:15px;background:#1F5FB0;color:#fff;border:2px solid #1F5FB0;border-radius:99px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:hover{background:#184C8F;color:#fff}
+.b1:disabled{background:#B9C3DB;border-color:#B9C3DB;cursor:not-allowed}
+.b2{font:inherit;font-weight:500;font-size:15px;background:transparent;color:#18204A;border:2px solid #D9D5EC;border-radius:99px;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:focus-visible,.b2:focus-visible,a:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #F0EEF6;color:#18204A;text-decoration:none}
+a.row:hover{background:#F6F5FC}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.lg{font:inherit;font-size:13px;border:0;background:none;padding:4px 8px;border-radius:5px;cursor:pointer}
+.mo{font:inherit;font-size:14px;background:none;border:0;padding:6px 14px;border-radius:99px;cursor:pointer}
+.lk{font:inherit;font-size:14px;background:none;border:0;padding:4px 0;color:#1F5FB0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#B9C8E6}
+.opt{font:inherit;font-size:14px;padding:9px 16px;border-radius:99px;cursor:pointer}
+.lg:focus-visible,.mo:focus-visible,.lk:focus-visible,.opt:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.proto{margin:28px 0 0;padding-top:12px;border-top:1px dashed #D9D5EC;font-size:13px;color:#5A5F7E}
+.proto button{font:inherit;background:none;border:0;padding:0;color:#1F5FB0;text-decoration:underline;cursor:pointer}
+input,textarea{box-sizing:border-box;font:inherit;font-size:16px;padding:8px 2px;border:0;border-bottom:2px solid #D9D5EC;background:transparent;color:#18204A}
+textarea{width:100%;resize:none}
+input:focus,textarea:focus{outline:none;border-bottom-color:#1F5FB0}
+
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FBFAF7; color: #18204A; font-family: 'Readex Pro', system-ui, sans-serif; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums">
+  <header style="max-width: 1120px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap">
+    <div style="font-weight: 600; font-size: 22px; color: #1F5FB0">Paylens</div>
+    <nav style="display: flex; gap: 24px; flex: 1 1 auto"><a href="P3Runs.dc.html" style="color: #5A5F7E; text-decoration: none">Payroll runs</a><a href="P3History.dc.html" style="color: #5A5F7E; text-decoration: none">History</a><a href="P2Rules.dc.html" style="color: #5A5F7E; text-decoration: none">Rules</a></nav>
+    <div style="display: flex; gap: 2px; font-size: 13px"><span style="padding: 4px 8px; border-radius: 5px; background: #E8E5F6; color: #1F5FB0; font-weight: 600">EN</span><a href="#" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">FR</a><a href="#" style="padding: 4px 8px; color: #5A5F7E; text-decoration: none">ع</a></div>
+    <div style="font-size: 14px">Leila Trabelsi · <a href="SbsLogin.dc.html" style="color: #5A5F7E">Sign out</a></div>
+  </header>
+  <main style="max-width: 1120px; margin: 0 auto; padding: 16px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 0 0 300px; position: relative; height: 420px; background: {{ doorBg }}; border-radius: 150px 150px 10px 10px; color: #FFFFFF; overflow: hidden">
+      <svg aria-hidden="true" width="300" height="420" viewBox="0 0 300 420" style="position: absolute; inset: 0" fill="#FFFFFF" opacity="0.28"><circle cx="24.0" cy="160.0" r="4"></circle><circle cx="26.4" cy="135.4" r="4"></circle><circle cx="33.6" cy="111.8" r="4"></circle><circle cx="45.2" cy="90.0" r="4"></circle><circle cx="60.9" cy="70.9" r="4"></circle><circle cx="80.0" cy="55.2" r="4"></circle><circle cx="101.8" cy="43.6" r="4"></circle><circle cx="125.4" cy="36.4" r="4"></circle><circle cx="150.0" cy="34.0" r="4"></circle><circle cx="174.6" cy="36.4" r="4"></circle><circle cx="198.2" cy="43.6" r="4"></circle><circle cx="220.0" cy="55.2" r="4"></circle><circle cx="239.1" cy="70.9" r="4"></circle><circle cx="254.8" cy="90.0" r="4"></circle><circle cx="266.4" cy="111.8" r="4"></circle><circle cx="273.6" cy="135.4" r="4"></circle><circle cx="276.0" cy="160.0" r="4"></circle><circle cx="24.0" cy="190.0" r="4"></circle><circle cx="276.0" cy="190.0" r="4"></circle><circle cx="24.0" cy="220.0" r="4"></circle><circle cx="276.0" cy="220.0" r="4"></circle><circle cx="24.0" cy="250.0" r="4"></circle><circle cx="276.0" cy="250.0" r="4"></circle><circle cx="24.0" cy="280.0" r="4"></circle><circle cx="276.0" cy="280.0" r="4"></circle><circle cx="24.0" cy="310.0" r="4"></circle><circle cx="276.0" cy="310.0" r="4"></circle><circle cx="24.0" cy="340.0" r="4"></circle><circle cx="276.0" cy="340.0" r="4"></circle><circle cx="24.0" cy="370.0" r="4"></circle><circle cx="276.0" cy="370.0" r="4"></circle><circle cx="24.0" cy="400.0" r="4"></circle><circle cx="276.0" cy="400.0" r="4"></circle></svg>
+      <div style="position: absolute; left: 24px; right: 24px; top: 140px; text-align: center">
+        <div style="font-size: 14px; font-weight: 300; letter-spacing: 0.04em">{{ doorTop }}</div>
+        <div style="font-size: 38px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-top: 8px">{{ doorBig }}</div>
+        <div style="font-size: 14px; font-weight: 300; margin-top: 6px">{{ doorSub }}</div>
+      </div>
+    </div>
+    <div style="flex: 1 1 520px; min-width: 0; padding-top: 4px">
+      <div style="font-size: 14px; margin-bottom: 6px"><a href="P3Run.dc.html" style="color: #5A5F7E">January 2027</a></div>
+      <h1 style="margin: 0 0 22px; font-size: 44px; font-weight: 300; letter-spacing: -0.02em">Correction <span style="font-weight: 600">1</span></h1>
+      <ol style="list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{ stepper }}" as="t" hint-placeholder-count="3">
+          <li style="border-radius: 60px 60px 6px 6px; padding: 16px 10px 10px; text-align: center; background: {{ t.bg }}; color: {{ t.fg }}">
+            <div style="font-size: 24px; font-weight: 600; line-height: 1">{{ t.n }}</div>
+            <div style="font-size: 14px; margin-top: 4px; font-weight: {{ t.w }}">{{ t.label }}</div>
+          </li>
+        </sc-for>
+      </ol>
+
+      <sc-if value="{{ s1form }}" hint-placeholder-val="{{ true }}">
+        <div style="background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 10px; overflow: hidden; padding: 22px 24px">
+          <label for="why" style="display: block; font-size: 14px; color: #5A5F7E; margin-bottom: 4px">Reason (for payroll and HR only)</label>
+          <textarea id="why" rows="2" value="{{ reason }}" onChange="{{ setReason }}" placeholder="What was wrong?"></textarea>
+          <div style="font-size: 14px; color: #5A5F7E; margin: 18px 0 8px">Employees to correct</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ people }}" as="p" hint-placeholder-count="7"><button class="opt" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="background: {{ p.bg }}; color: {{ p.fg }}; border: 2px solid {{ p.bd }}">{{ p.name }}</button></sc-for>
+          </div>
+          <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; font-size: 14px; color: #B42318">{{ err }}</p></sc-if>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 18px"><a href="P3Run.dc.html" class="b2">Cancel</a><button class="b1" onClick="{{ open }}">Open correction</button></div>
+      </sc-if>
+
+      <sc-if value="{{ s1wait }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 10px; overflow: hidden; padding: 22px 24px">
+          <p style="margin: 0 0 12px; font-size: 17px">{{ waitLine }}</p>
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #F0EEF6"><span>Inputs changed by HR</span><b style="font-weight: 600">{{ hrDone }}</b></div>
+          <p style="margin: 6px 0 0; font-size: 14px; color: #5A5F7E">The approved January payslips stay as they are.</p>
+        </div>
+        <div style="display: flex; justify-content: flex-end; margin-top: 18px"><sc-if value="{{ hrReady }}" hint-placeholder-val="{{ false }}"><button class="b1" onClick="{{ go2 }}">Next: calculate</button></sc-if></div>
+        <p class="proto">Prototype: <button onClick="{{ simulateHr }}">simulate Karim's changes</button> (Amira bonus 700.000, Youssef 16 h)</p>
+      </sc-if>
+
+      <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 10px; overflow: hidden; padding: 22px 24px">
+          <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}">
+            <p style="margin: 0 0 18px; font-size: 17px">Calculate January again for 2 employees, with rules 2027.1.</p>
+            <button class="b1" onClick="{{ calc }}">Calculate</button>
+          </sc-if>
+          <sc-if value="{{ nochange }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; background: #FFF1E6; color: #8A3A0E; border: 1px solid #F3C7A6; border-radius: 8px; padding: 12px 16px">Nothing changed: the corrected inputs give the same pay. Ask HR to check them.</p>
+          </sc-if>
+          <sc-if value="{{ calculated }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 14px; color: #5A5F7E">To pay on top of January, TND</div>
+            <div style="font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2">+209.498</div>
+            <div style="margin-top: 14px; border-top: 1px solid #F0EEF6">
+              <div style="display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #F0EEF6"><span>Amira Ben Salah: bonus 500.000 → 700.000</span><b style="font-weight: 600; white-space: nowrap">+119.221</b></div>
+              <div style="display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #F0EEF6"><span>Youssef Gharbi: overtime 10 h → 16 h</span><b style="font-weight: 600; white-space: nowrap">+90.277</b></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding: 10px 0 0"><span>Employer cost</span><span>+411.434</span></div>
+          </sc-if>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 18px"><button class="b2" onClick="{{ go1 }}">Back</button><sc-if value="{{ calculated }}" hint-placeholder-val="{{ false }}"><button class="b1" onClick="{{ go3 }}">Next: approve</button></sc-if></div>
+        <p class="proto">Prototype: <button onClick="{{ tryNoChange }}">show the refused case</button> (HR typed the same values)</p>
+      </sc-if>
+
+      <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 10px; overflow: hidden; padding: 22px 24px"><p style="margin: 0; font-size: 17px">Approving locks correction 1. Amira and Youssef see their corrected January payslip right away. The original stays in the history.</p></div>
+        <div style="display: flex; justify-content: space-between; margin-top: 18px"><button class="b2" onClick="{{ go2 }}">Back</button><button class="b1" onClick="{{ approve }}">Approve and lock</button></div>
+      </sc-if>
+
+      <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0 0 14px; color: #5A5F7E">Approved by Leila Trabelsi, 4 Feb 2027 at 11:20.</p>
+        <div style="background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 10px; overflow: hidden; padding: 22px 24px">
+          <sc-if value="{{ unpaid }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding: 0 0 12px"><span>2 transfers</span><b style="font-weight: 600">209.498 TND</b></div>
+            <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+              <button class="{{ dlClass }}" onClick="{{ download }}">Download bank file</button>
+              <sc-if value="{{ downloaded }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: flex-end; gap: 14px">
+                  <div><label for="pd" style="display: block; font-size: 14px; color: #5A5F7E">Paid on</label><input id="pd" type="date" value="2027-02-05" style="font-size: 16px"></div>
+                  <button class="b1" onClick="{{ pay }}">Mark as paid</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isPaid }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0 0 4px; font-size: 17px">Paid on 5 February 2027.</p>
+            <p style="margin: 0; color: #5A5F7E">January total net pay is now 12,969.696.</p>
+          </sc-if>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 18px"><button class="b2" onClick="{{ reset }}">Replay</button><a href="P3Payslip.dc.html" class="b1">See Amira's payslip</a></div>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = this.initial(); }
+  initial() { return { step: 1, sub: 'form', reason: '', picked: [], err: '', hr: 0, calc: 'idle', downloaded: false, paid: false }; }
+  renderVals() {
+    const { step, sub, reason, picked, err, hr, calc, downloaded, paid } = this.state;
+    const names = ['Hichem Jaziri', 'Youssef Gharbi', 'Walid Chaabane', 'Sarra Mejri', 'Amira Ben Salah', 'Nour Ayari', 'Mehdi Karoui'];
+    const stepper = ['Choose', 'Calculate', 'Approve'].map((label, i) => {
+      const n = i + 1, active = step === n, done = step > n;
+      return { n, label, w: active ? 600 : 400, bg: active ? '#1F5FB0' : done ? '#E8E5F6' : 'transparent', fg: active ? '#FFFFFF' : done ? '#1F5FB0' : '#8A8EA8' };
+    });
+    const people = names.map((name) => {
+      const on = picked.includes(name);
+      return { name, on, bg: on ? '#E8E5F6' : '#FFFFFF', fg: on ? '#1F5FB0' : '#18204A', bd: on ? '#1F5FB0' : '#D9D5EC',
+        pick: () => this.setState({ picked: on ? picked.filter((n) => n !== name) : picked.concat([name]), err: '' }) };
+    });
+    const open = () => {
+      if (!reason.trim()) return this.setState({ err: 'Write what was wrong, in one line.' });
+      if (!picked.length) return this.setState({ err: 'Choose at least one employee.' });
+      this.setState({ sub: 'wait', err: '' });
+    };
+    const n = picked.length || 2;
+    const door = step === 1 ? ['January 2027', sub === 'form' ? 'Correction' : n + ' to fix', sub === 'form' ? 'not opened yet' : 'waiting for HR']
+      : step === 2 ? (calc === 'done' ? ['Difference', '+209.498', 'TND to pay'] : ['Not calculated', 'Draft', 'rules 2027.1'])
+      : step === 3 ? ['Difference', '+209.498', 'ready to approve']
+      : paid ? ['Correction 1', 'Paid', '5 February 2027'] : ['Correction 1', 'Approved', 'not paid yet'];
+    const go = (s) => () => this.setState({ step: s });
+    return { stepper, people, reason, err, hasErr: !!err,
+      s1form: step === 1 && sub === 'form', s1wait: step === 1 && sub === 'wait', s2: step === 2, s3: step === 3, s4: step === 4,
+      waitLine: 'Correction 1 is open. Karim (HR) can now change the January inputs of ' + (picked.length ? picked.join(' and ') : 'Amira Ben Salah and Youssef Gharbi') + '.',
+      hrDone: hr + ' of ' + n, hrReady: hr > 0,
+      idle: calc === 'idle', nochange: calc === 'nochange', calculated: calc === 'done',
+      unpaid: !paid, isPaid: paid, downloaded, dlClass: downloaded ? 'b2' : 'b1',
+      doorTop: door[0], doorBig: door[1], doorSub: door[2], doorBg: step === 4 ? '#2A2F6E' : '#1F5FB0',
+      setReason: (e) => this.setState({ reason: e.target.value, err: '' }), open,
+      simulateHr: () => this.setState({ hr: n }), go1: go(1), go2: go(2), go3: go(3), approve: go(4),
+      calc: () => this.setState({ calc: 'done' }), tryNoChange: () => this.setState({ calc: 'nochange' }),
+      download: () => this.setState({ downloaded: true }), pay: () => this.setState({ paid: true }),
+      reset: () => this.setState(this.initial()) };
+  }
+}
+</script>
+</body>
+</html>

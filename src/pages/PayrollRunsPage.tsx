@@ -1,5 +1,5 @@
 import { Trans, useTranslation } from 'react-i18next'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ApiError } from '../api'
 import { AppShell } from '../components/AppShell'
@@ -8,13 +8,14 @@ import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
 import { StatusPill } from '../components/StatusPill'
 import { formatDayMonth, localTime, monthName, parsePeriod, periodLabel, shiftPeriod } from '../i18n/dates'
-import { openRun, useRuns, type RunRow } from '../runs/runs'
+import { openRun, useRuns, type CorrectionSummary, type RunRow } from '../runs/runs'
 import './PayrollRunsPage.css'
 
 export function PayrollRunsPage() {
   const { t } = useTranslation()
   const { data: runs = [], error } = useRuns()
-  const current = runs.find((run) => run.status !== 'APPROVED')
+  const current = runs.find((run) => !closed(run))
+  const toPay = runs.find((run) => run.status === 'APPROVED' && run === runs[0])
   const next = !current && runs.length > 0 ? shiftPeriod(runs[0].period, 1) : null
 
   return (
@@ -29,12 +30,22 @@ export function PayrollRunsPage() {
               {t('runs.continue', { month: monthName(t, parsePeriod(current.period)!.month) })}
             </Button>
           )}
+          {toPay && (
+            <Button variant={next ? 'secondary' : 'primary'} to={`/payroll/runs/${toPay.period}`}>
+              {t('runs.pay', { month: monthName(t, parsePeriod(toPay.period)!.month) })}
+            </Button>
+          )}
           {next && <OpenNext period={next} />}
         </div>
         {error && <ErrorLine code={error.code} />}
         <div className="card">
           {runs.map((run) => (
-            <RunLink key={run.period} run={run} />
+            <Fragment key={run.period}>
+              <RunLink run={run} />
+              {run.corrections?.map((c) => (
+                <CorrectionLink key={c.number} period={run.period} correction={c} />
+              ))}
+            </Fragment>
           ))}
         </div>
         <p className="runs__note">{t('runs.note')}</p>
@@ -64,11 +75,18 @@ function OpenNext({ period }: { period: string }) {
   )
 }
 
+const closed = (run: RunRow) => run.status === 'APPROVED' || run.status === 'PAID'
+
+/** An open or paid month opens on its run page; an approved one not yet paid, on its history. */
 function RunLink({ run }: { run: RunRow }) {
   const { t } = useTranslation()
-  const open = run.status !== 'APPROVED'
+  const open = !closed(run)
+  const toHistory = run.status === 'APPROVED'
   return (
-    <Link to={open ? `/payroll/runs/${run.period}` : `/payroll/runs/${run.period}/history`} className="row">
+    <Link
+      to={toHistory ? `/payroll/runs/${run.period}/history` : `/payroll/runs/${run.period}`}
+      className="row"
+    >
       <span className={open ? 'runs__period runs__period--open' : 'runs__period'}>
         {periodLabel(t, run.period)}
       </span>
@@ -78,13 +96,49 @@ function RunLink({ run }: { run: RunRow }) {
             ? t('runs.draftToFix', { count: run.toFix })
             : t(run.status === 'CALCULATED' ? 'runs.calculated' : 'runs.draft')}
         </StatusPill>
+      ) : run.paidOn ? (
+        <StatusPill tone="ready">{t('runs.paid', { date: formatDayMonth(t, run.paidOn) })}</StatusPill>
       ) : (
         <StatusPill tone="ready">
-          {t('runs.approved', { date: formatDayMonth(t, localTime(run.approvedAt ?? '')) })}
+          {t('runs.approvedNotPaid', { date: formatDayMonth(t, localTime(run.approvedAt ?? '')) })}
         </StatusPill>
       )}
       <span className="runs__net numeric-end">
         {run.totalNet ? <MoneyAmount amount={run.totalNet} /> : t('runs.draftNet')}
+      </span>
+    </Link>
+  )
+}
+
+/** A correction sits under its month: its changed items, its state and the difference it pays. */
+function CorrectionLink({ period, correction }: { period: string; correction: CorrectionSummary }) {
+  const { t } = useTranslation()
+  const items = correction.items.map((code) => t(`inputs.item.${code}`).toLowerCase()).join(', ')
+  const settled = correction.status === 'APPROVED' || correction.status === 'PAID'
+  return (
+    <Link to={`/payroll/runs/${period}/corrections/${correction.number}`} className="row runs__correction">
+      <span className="runs__period">
+        {items
+          ? t('runs.correctionItems', { number: correction.number, items })
+          : t('correction.title', { number: correction.number })}
+      </span>
+      {settled ? (
+        <StatusPill tone="ready">
+          {correction.paidOn
+            ? t('runs.paid', { date: formatDayMonth(t, correction.paidOn) })
+            : t('runs.approvedNotPaid', { date: formatDayMonth(t, localTime(correction.approvedAt ?? '')) })}
+        </StatusPill>
+      ) : (
+        <StatusPill tone="neutral">
+          {t(correction.status === 'CALCULATED' ? 'runs.calculated' : 'runs.draft')}
+        </StatusPill>
+      )}
+      <span className="runs__net numeric-end">
+        {correction.difference ? (
+          <MoneyAmount amount={correction.difference} sign="difference" />
+        ) : (
+          t('runs.draftNet')
+        )}
       </span>
     </Link>
   )

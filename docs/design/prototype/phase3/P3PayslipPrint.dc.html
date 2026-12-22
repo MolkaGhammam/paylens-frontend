@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payslip, PDF</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF7}
+a{color:#1F5FB0}
+.b1{font:inherit;font-weight:500;font-size:15px;background:#1F5FB0;color:#fff;border:2px solid #1F5FB0;border-radius:99px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:hover{background:#184C8F;color:#fff}
+.b1:disabled{background:#B9C3DB;border-color:#B9C3DB;cursor:not-allowed}
+.b2{font:inherit;font-weight:500;font-size:15px;background:transparent;color:#18204A;border:2px solid #D9D5EC;border-radius:99px;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.b1:focus-visible,.b2:focus-visible,a:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #F0EEF6;color:#18204A;text-decoration:none}
+a.row:hover{background:#F6F5FC}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.lg{font:inherit;font-size:13px;border:0;background:none;padding:4px 8px;border-radius:5px;cursor:pointer}
+.mo{font:inherit;font-size:14px;background:none;border:0;padding:6px 14px;border-radius:99px;cursor:pointer}
+.lk{font:inherit;font-size:14px;background:none;border:0;padding:4px 0;color:#1F5FB0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#B9C8E6}
+.opt{font:inherit;font-size:14px;padding:9px 16px;border-radius:99px;cursor:pointer}
+.lg:focus-visible,.mo:focus-visible,.lk:focus-visible,.opt:focus-visible{outline:3px solid #7C6FD8;outline-offset:3px}
+.proto{margin:28px 0 0;padding-top:12px;border-top:1px dashed #D9D5EC;font-size:13px;color:#5A5F7E}
+.proto button{font:inherit;background:none;border:0;padding:0;color:#1F5FB0;text-decoration:underline;cursor:pointer}
+.sheet{width:794px;min-height:1123px;box-sizing:border-box;margin:0 auto;background:#FFFFFF;padding:56px 60px;box-shadow:0 1px 3px rgba(24,32,74,.12);font-size:12.5px;line-height:1.45}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet th{font-weight:500;color:#5A5F7E;font-size:11.5px;text-align:start;padding:6px 8px;border-bottom:1.5px solid #18204A}
+.sheet td{padding:6px 8px;border-bottom:1px solid #E6E3F0}
+.sheet .n{text-align:end;white-space:nowrap}
+.sheet .tot td{font-weight:600;border-bottom:1.5px solid #18204A}
+@media print{.toolbar{display:none}.sheet{box-shadow:none;margin:0}}
+
+</style>
+</helmet>
+<div dir="{{ dir }}" style="min-height: 100vh; background: #FBFAF7; color: #18204A; font-family: 'Readex Pro', system-ui, sans-serif; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; background: #EEEDF3">
+  <div class="toolbar" style="max-width: 794px; margin: 0 auto; padding: 22px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+    <a href="P3Payslip.dc.html" class="b2" style="padding: 8px 20px; font-size: 14px">{{ t.back }}</a>
+    <div style="display: flex; gap: 2px; background: #FFFFFF; border: 1px solid #E2DFEF; border-radius: 99px; padding: 3px">
+      <sc-for list="{{ versions }}" as="v" hint-placeholder-count="2"><button class="mo" onClick="{{ v.pick }}" style="background: {{ v.bg }}; color: {{ v.fg }}">{{ v.label }}</button></sc-for>
+    </div>
+    <div style="display: flex; gap: 2px; margin-inline-start: auto">
+      <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3"><button class="lg" onClick="{{ l.pick }}" style="background: {{ l.bg }}; color: {{ l.fg }}; font-weight: {{ l.w }}">{{ l.label }}</button></sc-for>
+    </div>
+    <button class="b1" style="padding: 8px 20px; font-size: 14px">{{ t.print }}</button>
+  </div>
+  <div class="sheet">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px">
+      <div style="font-weight: 600; font-size: 18px; color: #1F5FB0">Paylens</div>
+      <div style="text-align: end"><div style="font-size: 22px; font-weight: 600; letter-spacing: -0.01em">{{ t.title }}</div><div style="color: #5A5F7E">{{ t.period }}</div><sc-if value="{{ corrected }}" hint-placeholder-val="{{ true }}"><div style="font-weight: 500">{{ t.corr }}</div></sc-if></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 28px 0 22px">
+      <div style="border-top: 1.5px solid #18204A; padding-top: 8px">
+        <div style="color: #5A5F7E; font-size: 11.5px">{{ t.employer }}</div>
+        <div style="font-weight: 600">Medina Co. SARL</div>
+        <div>Rue Hédi Zarrouk, 2026 Sidi Bou Said</div>
+        <div>{{ t.cnssNo }} <span dir="ltr">0123456-78</span></div>
+        <div>{{ t.taxId }} <span dir="ltr">1234567/A/M/000</span></div>
+      </div>
+      <div style="border-top: 1.5px solid #18204A; padding-top: 8px">
+        <div style="color: #5A5F7E; font-size: 11.5px">{{ t.employee }}</div>
+        <div style="font-weight: 600">{{ t.name }}</div>
+        <div>{{ t.no }} 0042 · {{ t.job }}</div>
+        <div>{{ t.family }}</div>
+        <div>{{ t.days }}</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>{{ t.cItem }}</th><th class="n">{{ t.cBase }}</th><th class="n">{{ t.cRate }}</th><th class="n">{{ t.cEarn }}</th><th class="n">{{ t.cDed }}</th></tr></thead>
+      <tbody>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+          <tr style="font-weight: {{ r.w }}"><td>{{ r.label }}</td><td class="n">{{ r.base }}</td><td class="n">{{ r.rate }}</td><td class="n">{{ r.earn }}</td><td class="n">{{ r.ded }}</td></tr>
+        </sc-for>
+        <tr class="tot"><td>{{ t.total }}</td><td></td><td></td><td class="n">{{ gross }}</td><td class="n">{{ ded }}</td></tr>
+      </tbody>
+    </table>
+    <div style="display: flex; justify-content: flex-end; margin: 18px 0 26px">
+      <div style="border: 1.5px solid #18204A; border-radius: 6px; padding: 10px 18px; display: flex; gap: 28px; align-items: baseline"><span style="font-weight: 500">{{ t.net }}</span><span style="font-size: 22px; font-weight: 600">{{ net }} {{ t.tnd }}</span></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+      <div>
+        <div style="color: #5A5F7E; font-size: 11.5px; border-bottom: 1px solid #E6E3F0; padding-bottom: 4px; margin-bottom: 6px">{{ t.paidBy }}</div>
+        <div style="display: flex; justify-content: space-between"><span>{{ t.cnssEr }} · 17.07%</span><span>{{ er }}</span></div>
+        <div style="display: flex; justify-content: space-between; font-weight: 600"><span>{{ t.cost }}</span><span>{{ cost }}</span></div>
+      </div>
+      <div>
+        <div style="color: #5A5F7E; font-size: 11.5px; border-bottom: 1px solid #E6E3F0; padding-bottom: 4px; margin-bottom: 6px">{{ t.payment }}</div>
+        <div>{{ t.transfer }}</div>
+        <sc-for list="{{ pays }}" as="p" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between"><span>{{ p.l }}</span><span>{{ p.v }}</span></div></sc-for>
+      </div>
+    </div>
+    <div style="margin-top: 40px; padding-top: 8px; border-top: 1px solid #E6E3F0; color: #5A5F7E; font-size: 11px">
+      <sc-if value="{{ corrected }}" hint-placeholder-val="{{ true }}"><div>{{ t.replaces }}</div></sc-if>
+      <div>{{ rule }}</div>
+    </div>
+  </div>
+  <div style="height: 40px"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'fr', v: 'c1' }; }
+  renderVals() {
+    const T = {
+      en: { back: 'Back', print: 'Print or save as PDF', title: 'Payslip', period: 'January 2027', corr: 'Correction 1, 4 Feb 2027', employer: 'Employer', employee: 'Employee',
+        cnssNo: 'CNSS employer no.', taxId: 'Tax ID', name: 'Amira Ben Salah', no: 'No.', job: 'Comptable', family: 'Single, no children', days: '1 to 31 January 2027 · 31 of 31 days paid',
+        cItem: 'Item', cBase: 'Base', cRate: 'Rate', cEarn: 'Earnings', cDed: 'Deductions', base: 'Base salary', bonus: 'Bonus', gross: 'Gross salary', cnss: 'CNSS, employee share', irpp: 'Income tax, IRPP', css: 'Solidarity contribution, CSS',
+        total: 'Total', net: 'Net to pay', tnd: 'TND', paidBy: 'Paid by your employer', cnssEr: 'CNSS, employer share', cost: 'Employer cost', payment: 'Payment', transfer: 'Bank transfer, RIB ending 4260',
+        paid1: 'Paid 31 Jan 2027', paid2: 'Paid 5 Feb 2027', replaces: 'Correction 1 replaces the payslip of 28 Jan 2027.',
+        rule0: 'Rules 2027.1 · calculated 28 Jan 2027 at 10:15 · never recalculated', rule1: 'Rules 2027.1 · calculated 4 Feb 2027 at 11:10 · never recalculated', vC: 'Corrected', vO: 'Original' },
+      fr: { back: 'Retour', print: 'Imprimer ou enregistrer en PDF', title: 'Bulletin de paie', period: 'Janvier 2027', corr: 'Correction 1 du 4 févr. 2027', employer: 'Employeur', employee: 'Salarié',
+        cnssNo: 'N° employeur CNSS', taxId: 'Matricule fiscal', name: 'Amira Ben Salah', no: 'Matricule', job: 'Comptable', family: 'Célibataire, sans enfant', days: 'Du 1er au 31 janvier 2027 · 31 jours payés sur 31',
+        cItem: 'Rubrique', cBase: 'Base', cRate: 'Taux', cEarn: 'Gains', cDed: 'Retenues', base: 'Salaire de base', bonus: 'Prime', gross: 'Salaire brut', cnss: 'Cotisation CNSS salariale', irpp: 'Impôt sur le revenu, IRPP', css: 'Contribution sociale de solidarité, CSS',
+        total: 'Total', net: 'Net à payer', tnd: 'TND', paidBy: 'À la charge de l’employeur', cnssEr: 'Cotisation CNSS patronale', cost: 'Coût employeur', payment: 'Paiement', transfer: 'Virement bancaire, RIB se terminant par 4260',
+        paid1: 'Payé le 31 janv. 2027', paid2: 'Payé le 5 févr. 2027', replaces: 'La correction 1 remplace le bulletin du 28 janv. 2027.',
+        rule0: 'Règles 2027.1 · calculé le 28 janv. 2027 à 10:15 · jamais recalculé', rule1: 'Règles 2027.1 · calculé le 4 févr. 2027 à 11:10 · jamais recalculé', vC: 'Corrigé', vO: 'Original' },
+      ar: { back: 'رجوع', print: 'طباعة أو حفظ PDF', title: 'كشف الأجر', period: 'جانفي 2027', corr: 'التصحيح 1 بتاريخ 4 فيفري 2027', employer: 'المؤجر', employee: 'الأجير',
+        cnssNo: 'رقم المؤجر بالضمان الاجتماعي', taxId: 'المعرّف الجبائي', name: 'أميرة بن صالح', no: 'الرقم', job: 'Comptable', family: 'عزباء، دون أطفال', days: 'من 1 إلى 31 جانفي 2027 · 31 يوماً خالصاً من 31',
+        cItem: 'البيان', cBase: 'الأساس', cRate: 'النسبة', cEarn: 'المستحقات', cDed: 'الاقتطاعات', base: 'الأجر الأساسي', bonus: 'منحة', gross: 'الأجر الخام', cnss: 'الضمان الاجتماعي، حصة الأجير', irpp: 'الضريبة على الدخل', css: 'المساهمة الاجتماعية التضامنية',
+        total: 'المجموع', net: 'الصافي للدفع', tnd: 'د.ت', paidBy: 'على حساب المؤجر', cnssEr: 'الضمان الاجتماعي، حصة المؤجر', cost: 'كلفة المؤجر', payment: 'الخلاص', transfer: 'تحويل بنكي، RIB ينتهي بـ 4260',
+        paid1: 'دُفع يوم 31 جانفي 2027', paid2: 'دُفع يوم 5 فيفري 2027', replaces: 'التصحيح 1 يعوّض كشف 28 جانفي 2027.',
+        rule0: 'قواعد 2027.1 · احتُسب يوم 28 جانفي 2027 على الساعة 10:15 · لا يُعاد احتسابه', rule1: 'قواعد 2027.1 · احتُسب يوم 4 فيفري 2027 على الساعة 11:10 · لا يُعاد احتسابه', vC: 'المصحَّح', vO: 'الأصلي' }
+    };
+    const N = { c1: { bonus: 700, gross: 3700, cnss: 358.16, irpp: 743.641, css: 31.752, ded: 1133.553, net: 2566.447, er: 631.59, cost: 4331.59, pays: [2447.226, 119.221] },
+                o: { bonus: 500, gross: 3500, cnss: 338.8, irpp: 684.029, css: 29.945, ded: 1052.774, net: 2447.226, er: 597.45, cost: 4097.45, pays: [2447.226] } };
+    const { lang, v } = this.state, t = T[lang], n = N[v];
+    const loc = { en: 'en-US', fr: 'fr-FR', ar: 'ar-TN' }[lang];
+    const f = (x) => x.toLocaleString(loc, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    const pct = (x) => x.toLocaleString(loc, { maximumFractionDigits: 2 }) + '%';
+    const rows = [
+      { label: t.base, base: '', rate: '', earn: f(3000), ded: '', w: 400 },
+      { label: t.bonus, base: '', rate: '', earn: f(n.bonus), ded: '', w: 400 },
+      { label: t.gross, base: '', rate: '', earn: f(n.gross), ded: '', w: 600 },
+      { label: t.cnss, base: f(n.gross), rate: pct(9.68), earn: '', ded: f(n.cnss), w: 400 },
+      { label: t.irpp, base: '', rate: '', earn: '', ded: f(n.irpp), w: 400 },
+      { label: t.css, base: '', rate: pct(1), earn: '', ded: f(n.css), w: 400 }
+    ];
+    const pays = n.pays.map((x, i) => ({ l: i ? t.paid2 : t.paid1, v: (i ? '+' : '') + f(x) }));
+    const versions = [['c1', t.vC], ['o', t.vO]].map(([id, label]) => ({ label, bg: id === v ? '#1F5FB0' : 'transparent', fg: id === v ? '#FFFFFF' : '#5A5F7E', pick: () => this.setState({ v: id }) }));
+    const langs = [['en', 'EN'], ['fr', 'FR'], ['ar', 'ع']].map(([id, label]) => ({ label, bg: id === lang ? '#E8E5F6' : 'transparent', fg: id === lang ? '#1F5FB0' : '#5A5F7E', w: id === lang ? 600 : 400, pick: () => this.setState({ lang: id }) }));
+    return { t, dir: lang === 'ar' ? 'rtl' : 'ltr', rows, pays, versions, langs, corrected: v === 'c1',
+      gross: f(n.gross), ded: f(n.ded), net: f(n.net), er: f(n.er), cost: f(n.cost), rule: v === 'c1' ? t.rule1 : t.rule0 };
+  }
+}
+</script>
+</body>
+</html>
