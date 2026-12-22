@@ -271,3 +271,16 @@ html[lang='ar'] .payslip__tile-label {
 .payslip__changed {
   margin-block-start: 14px;
 }
+
+.payslip__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-block-start: 14px;
+}
+
+.payslip__foot .payslip__rule {
+  margin: 0;
+}

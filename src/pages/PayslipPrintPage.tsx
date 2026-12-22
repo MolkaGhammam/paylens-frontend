@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { Button } from '../components/Button'
@@ -96,6 +96,15 @@ export function PayslipPrintPage() {
   const [search, setSearch] = useSearchParams()
   const { data: doc, error } = usePayslipDocument(period, search.get('version'))
   const corrected = doc && doc.version > 0
+  const autoprint = search.get('print') !== null
+  const printed = useRef(false)
+
+  // "Download PDF" lands here with print=1: open the browser's print dialog once the sheet is there.
+  useEffect(() => {
+    if (!doc || !autoprint || printed.current) return
+    printed.current = true
+    window.print()
+  }, [doc, autoprint])
 
   // The title becomes the PDF's file name when the browser saves the page.
   useEffect(() => {

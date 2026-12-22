@@ -5,6 +5,7 @@ import { AppShell } from '../components/AppShell'
 import { Arch } from '../components/Arch'
 import { Door } from '../components/Door'
 import { MoneyAmount } from '../components/MoneyAmount'
+import { Button } from '../components/Button'
 import { MonthToggle } from '../components/MonthToggle'
 import { WhyList } from '../components/WhyList'
 import {
@@ -78,14 +79,20 @@ function RuleLine({ payslip }: { payslip: Payslip }) {
   const { t } = useTranslation()
   if (!payslip.calculatedAt) return null
   const at = localTime(payslip.calculatedAt)
+  const version = payslip.version === undefined ? '' : `version=${payslip.version}&`
   return (
-    <p className="payslip__rule">
-      {t('payslip.rule', {
-        version: payslip.ruleVersion,
-        date: formatDayMonth(t, at),
-        time: at.split('T')[1].slice(0, 5),
-      })}
-    </p>
+    <div className="payslip__foot">
+      <p className="payslip__rule">
+        {t('payslip.rule', {
+          version: payslip.ruleVersion,
+          date: formatDayMonth(t, at),
+          time: at.split('T')[1].slice(0, 5),
+        })}
+      </p>
+      <Button variant="secondary" size="small" to={`/me/payslips/${payslip.period}/print?${version}print=1`}>
+        {t('payslip.download')}
+      </Button>
+    </div>
   )
 }
 
@@ -231,6 +238,7 @@ export function PayslipPage() {
               </div>
               <ChangedLines payslip={payslip} />
               <AfterTax payslip={payslip} />
+              <RuleLine payslip={payslip} />
               <p className="phone__hint">{t('payslip.tapHint', { version: payslip.ruleVersion })}</p>
             </>
           ) : (

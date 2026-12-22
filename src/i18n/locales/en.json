@@ -156,6 +156,7 @@
     "doorTopPhone": "{{period}} · net pay, {{currency}}",
     "afterTax": "After tax",
     "payDay": "Pay day {{date}}",
+    "download": "Download PDF",
     "paidMany": "Paid {{dates}}",
     "version": {
       "label": "Version",

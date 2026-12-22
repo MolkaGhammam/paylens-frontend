@@ -156,6 +156,7 @@
     "doorTopPhone": "{{period}} · الأجر الصافي، {{currency}}",
     "afterTax": "بعد الضريبة",
     "payDay": "يوم الدفع {{date}}",
+    "download": "تنزيل PDF",
     "paidMany": "دُفع يوم {{dates}}",
     "version": {
       "label": "النسخة",
