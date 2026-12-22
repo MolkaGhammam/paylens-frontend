@@ -11,6 +11,8 @@ import { capitalize, formatFullDate, localTime, monthName, parsePeriod, periodLa
 import { CheckStep } from '../runs/CheckStep'
 import { approveRun, calculateRun, useRun } from '../runs/runs'
 import { WhatChanged } from '../runs/WhatChanged'
+import { RunPay } from '../runs/RunPay'
+import { usePayment } from '../payments/payments'
 import { ApiError } from '../api'
 import { NotFoundPage } from './NotFoundPage'
 import './RunPage.css'
@@ -56,6 +58,9 @@ export function RunPage() {
   const [actionError, setActionError] = useState<ApiError>()
   const [changesOpen, setChangesOpen] = useState(true)
   const { data: live, error, reload } = useRun(period)
+  // An approved run is final: it always opens on the last step, where it gets paid.
+  const approved = live?.status === 'APPROVED' || live?.status === 'PAID'
+  const { data: payment, reload: reloadPayment } = usePayment(approved ? `/api/runs/${period}` : null)
 
   const parts = parsePeriod(period)
   if (!parts || error?.status === 404) return <NotFoundPage />
@@ -69,8 +74,7 @@ export function RunPage() {
     .map((e) => e.fullName)
     .sort((a, b) => a.localeCompare(b))[0]
     ?.split(' ')[0]
-  // An approved run is final: it always opens on the last step.
-  const shown: Step = live?.status === 'APPROVED' ? 4 : step
+  const shown: Step = approved ? 4 : step
 
   function go(next: Step) {
     setActionError(undefined)
@@ -115,13 +119,33 @@ export function RunPage() {
         sub: t('run.door.readyToApprove'),
       }
     }
+    if (payment?.paidOn)
+      return {
+        top: periodLabel(t, period),
+        big: t('run.door.paid'),
+        sub: formatFullDate(t, payment.paidOn, true),
+      }
+    if (payment && totals)
+      return {
+        top: t('run.door.totalNet'),
+        big: <MoneyAmount amount={totals.net} />,
+        sub: t('run.door.notPaid'),
+      }
+    // Until the payment is known the door only says what is certain: approved and locked.
     return { top: periodLabel(t, period), big: t('run.door.approved'), sub: t('run.door.locked') }
   }
   const doorText = door()
+  const approvedLine =
+    approval &&
+    t('run.approvedBy', {
+      name: i18n.language === 'ar' ? approval.fullNameAr : approval.fullName,
+      date: formatFullDate(t, localTime(approval.at)),
+      time: localTime(approval.at).slice(11, 16),
+    })
 
   return (
     <AppShell>
-      <RunDoor text={doorText} dark={shown === 4} />
+      <RunDoor text={doorText} dark={shown === 4 && (!payment || !!payment.paidOn)} />
       <div className="run__content">
         <div className="crumb">
           <Link to="/payroll/runs">{t('run.crumb')}</Link>
@@ -220,17 +244,32 @@ export function RunPage() {
           </>
         )}
 
-        {shown === 4 && (
+        {shown === 4 && payment && (
+          <>
+            <p className="run__approved">{approvedLine}</p>
+            <RunPay
+              period={period}
+              payment={payment}
+              onChange={() => {
+                reloadPayment()
+                reload()
+              }}
+            />
+            {payment.paidOn && (
+              <div className="pay__more">
+                <span>{t('pay.mistake', { month: monthName(t, parts.month) })}</span>
+                <Button variant="secondary" to={`/payroll/runs/${period}/corrections/new`}>
+                  {t('pay.openCorrection')}
+                </Button>
+              </div>
+            )}
+          </>
+        )}
+
+        {shown === 4 && !payment && (
           <>
             <div className="card run__panel">
-              <p className="run__prompt run__prompt--tight">
-                {approval &&
-                  t('run.approvedBy', {
-                    name: i18n.language === 'ar' ? approval.fullNameAr : approval.fullName,
-                    date: formatFullDate(t, localTime(approval.at)),
-                    time: localTime(approval.at).slice(11, 16),
-                  })}
-              </p>
+              <p className="run__prompt run__prompt--tight">{approvedLine}</p>
               <p className="run__readable">
                 {firstName &&
                   t('run.readable', {

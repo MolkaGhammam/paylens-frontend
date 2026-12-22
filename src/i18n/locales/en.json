@@ -153,7 +153,8 @@
     "details": "Why these amounts",
     "months": "Month",
     "doorTopPhone": "{{period}} · net pay, {{currency}}",
-    "afterTax": "After tax"
+    "afterTax": "After tax",
+    "payDay": "Pay day {{date}}"
   },
   "why": {
     "MONTHLY_SALARY": "Monthly salary in your contract",
@@ -303,7 +304,10 @@
     "note": "Total net pay in TND. A month opens once the one before is approved.",
     "draft": "Draft",
     "calculated": "Calculated",
-    "open": "Open {{month}}"
+    "open": "Open {{month}}",
+    "paid": "Paid {{date}}",
+    "approvedNotPaid": "Approved {{date}} · not paid",
+    "pay": "Pay {{month}}"
   },
   "run": {
     "toFix_one": "<strong>{{count}} employee to fix.</strong> HR has been told.",
@@ -344,7 +348,9 @@
       "currency": "TND",
       "readyToApprove": "ready to approve",
       "approved": "Approved",
-      "locked": "locked"
+      "locked": "locked",
+      "paid": "Paid",
+      "notPaid": "approved · not paid yet"
     },
     "status": {
       "READY": "Ready",
@@ -570,7 +576,19 @@
     "missing": "{{names}}: bank account missing. HR can add it on the employee's page.",
     "dateRequired": "Choose a date.",
     "dateBeforeApproval": "The payment date can't be before the approval, {{date}}.",
-    "dateInFuture": "The payment date can't be in the future."
+    "dateInFuture": "The payment date can't be in the future.",
+    "title": "Pay {{month}}",
+    "tabFile": "1 Bank file",
+    "tabDate": "2 Payment date",
+    "from": "From",
+    "accountsReady": "{{ready}} of {{total}} bank accounts ready",
+    "downloaded": "{{name}} · downloaded {{date}} at {{time}}",
+    "nextDate": "Next: payment date",
+    "bankPaidOn": "The bank paid the salaries on",
+    "employeesSee_one": "{{count}} employee sees \"Paid {{date}}\" on their payslip.",
+    "employeesSee_other": "{{count}} employees see \"Paid {{date}}\" on their payslip.",
+    "mistake": "Found a mistake in {{month}}?",
+    "openCorrection": "Open a correction"
   },
   "print": {
     "version": "Version",

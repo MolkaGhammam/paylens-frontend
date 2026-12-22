@@ -4,6 +4,7 @@ import { ErrorLine } from '../components/ErrorLine'
 import { capitalize, formatFullDate, monthName, parsePeriod } from '../i18n/dates'
 import { BankFileButton } from '../payments/BankFileButton'
 import { PaidOnForm } from '../payments/PaidOnForm'
+import '../payments/Pay.css'
 import { bankFileName, usePayment } from '../payments/payments'
 import { correctionPath, type Correction } from './corrections'
 

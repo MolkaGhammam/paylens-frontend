@@ -153,7 +153,8 @@
     "details": "Pourquoi ces montants",
     "months": "Mois",
     "doorTopPhone": "{{period}} · net à payer, {{currency}}",
-    "afterTax": "Après impôt"
+    "afterTax": "Après impôt",
+    "payDay": "Jour de paie : {{date}}"
   },
   "why": {
     "MONTHLY_SALARY": "Salaire mensuel de votre contrat",
@@ -305,7 +306,10 @@
     "note": "Total du net à payer en TND. Un mois s'ouvre une fois le précédent approuvé.",
     "draft": "Brouillon",
     "calculated": "Calculé",
-    "open": "Ouvrir {{month}}"
+    "open": "Ouvrir {{month}}",
+    "paid": "Payée le {{date}}",
+    "approvedNotPaid": "Approuvée le {{date}} · non payée",
+    "pay": "Payer {{month}}"
   },
   "run": {
     "toFix_one": "<strong>{{count}} employé à corriger.</strong> Les RH sont prévenues.",
@@ -350,7 +354,9 @@
       "currency": "TND",
       "readyToApprove": "prêt à approuver",
       "approved": "Approuvée",
-      "locked": "verrouillée"
+      "locked": "verrouillée",
+      "paid": "Payée",
+      "notPaid": "approuvée · pas encore payée"
     },
     "status": {
       "READY": "Prêt",
@@ -587,7 +593,20 @@
     "missing": "{{names}} : RIB manquant. Les RH peuvent l’ajouter sur la fiche de l’employé.",
     "dateRequired": "Choisissez une date.",
     "dateBeforeApproval": "La date de paiement ne peut pas précéder l'approbation, le {{date}}.",
-    "dateInFuture": "La date de paiement ne peut pas être dans le futur."
+    "dateInFuture": "La date de paiement ne peut pas être dans le futur.",
+    "title": "Payer {{month}}",
+    "tabFile": "1 Fichier bancaire",
+    "tabDate": "2 Date de paiement",
+    "from": "Depuis",
+    "accountsReady": "{{ready}} comptes bancaires prêts sur {{total}}",
+    "downloaded": "{{name}} · téléchargé le {{date}} à {{time}}",
+    "nextDate": "Suite : date de paiement",
+    "bankPaidOn": "La banque a versé les salaires le",
+    "employeesSee_one": "{{count}} employé voit « Payé le {{date}} » sur son bulletin.",
+    "employeesSee_many": "{{count}} employés voient « Payé le {{date}} » sur leur bulletin.",
+    "employeesSee_other": "{{count}} employés voient « Payé le {{date}} » sur leur bulletin.",
+    "mistake": "Une erreur en {{month}} ?",
+    "openCorrection": "Ouvrir une correction"
   },
   "print": {
     "version": "Version",

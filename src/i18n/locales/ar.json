@@ -153,7 +153,8 @@
     "details": "سبب هذه المبالغ",
     "months": "الشهر",
     "doorTopPhone": "{{period}} · الأجر الصافي، {{currency}}",
-    "afterTax": "بعد الضريبة"
+    "afterTax": "بعد الضريبة",
+    "payDay": "يوم الدفع {{date}}"
   },
   "why": {
     "MONTHLY_SALARY": "الأجر الشهري في عقدك",
@@ -311,7 +312,10 @@
     "note": "مجموع الأجور الصافية بالدينار. يُفتح الشهر بعد اعتماد الشهر الذي قبله.",
     "draft": "مسودة",
     "calculated": "محسوبة",
-    "open": "فتح {{month}}"
+    "open": "فتح {{month}}",
+    "paid": "دُفعت {{date}}",
+    "approvedNotPaid": "اعتُمدت {{date}} · لم تُدفع",
+    "pay": "دفع {{month}}"
   },
   "run": {
     "toFix_zero": "<strong>لا موظفين للتصحيح.</strong> تم إعلام الموارد البشرية.",
@@ -368,7 +372,9 @@
       "currency": "د.ت",
       "readyToApprove": "جاهزة للاعتماد",
       "approved": "معتمدة",
-      "locked": "مقفلة"
+      "locked": "مقفلة",
+      "paid": "مدفوعة",
+      "notPaid": "معتمدة · لم تُدفع بعد"
     },
     "status": {
       "READY": "جاهز",
@@ -638,7 +644,23 @@
     "missing": "{{names}}: الحساب البنكي ناقص. يمكن للموارد البشرية إضافته في صفحة الموظف.",
     "dateRequired": "اختر تاريخًا.",
     "dateBeforeApproval": "لا يمكن أن يسبق تاريخ الدفع تاريخ الاعتماد، {{date}}.",
-    "dateInFuture": "لا يمكن أن يكون تاريخ الدفع في المستقبل."
+    "dateInFuture": "لا يمكن أن يكون تاريخ الدفع في المستقبل.",
+    "title": "دفع {{month}}",
+    "tabFile": "1 الملف البنكي",
+    "tabDate": "2 تاريخ الدفع",
+    "from": "من",
+    "accountsReady": "{{ready}} من {{total}} حسابات بنكية جاهزة",
+    "downloaded": "{{name}} · نُزّل {{date}} على {{time}}",
+    "nextDate": "التالي: تاريخ الدفع",
+    "bankPaidOn": "دفع البنك الأجور يوم",
+    "employeesSee_zero": "لا يرى أي موظف «دُفع {{date}}» في كشف أجره.",
+    "employeesSee_one": "يرى موظف واحد «دُفع {{date}}» في كشف أجره.",
+    "employeesSee_two": "يرى موظفان «دُفع {{date}}» في كشف أجرهما.",
+    "employeesSee_few": "يرى {{count}} موظفين «دُفع {{date}}» في كشف أجرهم.",
+    "employeesSee_many": "يرى {{count}} موظفًا «دُفع {{date}}» في كشف أجرهم.",
+    "employeesSee_other": "يرى {{count}} موظف «دُفع {{date}}» في كشف أجرهم.",
+    "mistake": "هل وجدت خطأً في {{month}}؟",
+    "openCorrection": "فتح تصحيح"
   },
   "print": {
     "version": "النسخة",
