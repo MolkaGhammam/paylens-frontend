@@ -2,7 +2,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { MoneyAmount } from '../components/MoneyAmount'
-import { monthName, parsePeriod, periodLabel } from '../i18n/dates'
+import { formatDayMonth, localTime, monthName, parsePeriod, periodLabel } from '../i18n/dates'
 import { useMyPayslips, type PayslipRow } from '../payslips/payslips'
 import { useLanguage } from '../i18n/useLanguage'
 import { useSession } from '../session/SessionContext'
@@ -15,6 +15,8 @@ function previousMonthName(t: ReturnType<typeof useTranslation>['t'], period: st
 
 function Note({ payslip }: { payslip: PayslipRow }) {
   const { t } = useTranslation()
+  if (payslip.version && payslip.correctedAt)
+    return <>{t('home.corrected', { date: formatDayMonth(t, localTime(payslip.correctedAt)) })}</>
   const c = payslip.comparison
   if (!c) return null
   const month = previousMonthName(t, c.previousPeriod)

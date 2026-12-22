@@ -1,3 +1,4 @@
+import type { ItemCode } from '../inputs/inputs'
 import { useApi } from '../useApi'
 import { grossWhy, irppSplit, irppSplitRows } from './lines'
 
@@ -22,6 +23,9 @@ export interface PayslipRow {
   comparison: Comparison | null
   /** False while the month is approved but not paid yet: paidOn is then the pay day. */
   paid?: boolean | null
+  /** Phase 3: the latest approved version (0 is the original) and when it was approved. */
+  version?: number
+  correctedAt?: string | null
 }
 
 /** A stored line. inputs hold exact decimal strings, as saved at calculation time. */
@@ -43,6 +47,30 @@ export interface PayslipLine {
   /** Signed: unpaid absence and salary advance are negative. */
   amount: string
   inputs: Record<string, unknown>
+  /** Phase 3: the amount on the version this one replaced, only when it differs. */
+  was?: string | null
+}
+
+/** A version of the month, newest first; at is when it was approved. */
+export interface PayslipVersion {
+  version: number
+  at: string
+}
+
+/** What a correction changed for this person: codes, never the reason. */
+export interface PayslipCorrection {
+  number: number
+  at: string
+  changes: { itemCode: ItemCode; from: string | null; to: string | null }[]
+  /** What was paid on top; negative when the payslip went down. */
+  difference: string
+  paidOn: string | null
+}
+
+/** One transfer of the month: the original net, then each positive difference. */
+export interface PayslipPayment {
+  paidOn: string | null
+  amount: string
 }
 
 /** Only period and status are set while the month is not approved. */
@@ -64,6 +92,12 @@ export interface Payslip {
   /** Phase 2: calendar days employed in the month, and days in the month. */
   daysPaid?: number
   daysInPeriod?: number
+  /** Phase 3 */
+  version?: number
+  versions?: PayslipVersion[]
+  correction?: PayslipCorrection | null
+  previousVersion?: number | null
+  payments?: PayslipPayment[]
 }
 
 /** One salary over part of the month, as stored on BASE_SALARY. */
@@ -158,8 +192,11 @@ export interface PayslipStep {
 
 export const useMyPayslips = () => useApi<PayslipRow[]>('/api/me/payslips')
 
-export const useMyPayslip = (period: string) =>
-  useApi<Payslip>(`/api/me/payslips/${encodeURIComponent(period)}`)
+/** version is null for the latest approved one. */
+export const useMyPayslip = (period: string, version?: number | null) =>
+  useApi<Payslip>(
+    `/api/me/payslips/${encodeURIComponent(period)}${version == null ? '' : `?version=${version}`}`,
+  )
 
 /**
  * The three steps the payslip screen shows, read from the stored lines. Every amount comes from

@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
-import { stubPayslips } from '../test/stubPayslips'
+import { stubCorrectedJanuary, stubPayslips } from '../test/stubPayslips'
 
 describe('Employee home screen', () => {
   beforeEach(() => {
@@ -53,5 +53,15 @@ describe('Employee home screen', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('مرحباً، أميرة')
     expect(screen.getByText('غير جاهز بعد')).toBeInTheDocument()
     expect(document.documentElement).toHaveAttribute('dir', 'rtl')
+  })
+})
+
+describe('Employee home screen, January corrected', () => {
+  it('shows the latest net pay and when the month was corrected', async () => {
+    stubCorrectedJanuary()
+    renderApp('/me', 'amira')
+    const january = await screen.findByRole('link', { name: /January 2027/ })
+    expect(january).toHaveTextContent('2,566.447')
+    expect(january).toHaveTextContent('corrected 4 Feb')
   })
 })

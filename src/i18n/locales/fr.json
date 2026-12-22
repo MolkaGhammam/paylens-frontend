@@ -121,7 +121,8 @@
     "notReady": "Pas encore prêt",
     "vs": "<diff/> vs {{month}}",
     "sameAs": "identique à {{month}}",
-    "open": "Ouvrir"
+    "open": "Ouvrir",
+    "corrected": "corrigé le {{date}}"
   },
   "payslip": {
     "steps": {
@@ -154,7 +155,31 @@
     "months": "Mois",
     "doorTopPhone": "{{period}} · net à payer, {{currency}}",
     "afterTax": "Après impôt",
-    "payDay": "Jour de paie : {{date}}"
+    "payDay": "Jour de paie : {{date}}",
+    "paidMany": "Payé le {{dates}}",
+    "version": {
+      "label": "Version",
+      "original": "Originale du {{date}}",
+      "corrected": "Corrigée le {{date}}"
+    },
+    "originalNote": "Voici le bulletin original du {{date}}. Il a été corrigé le {{corrected}}.",
+    "change": {
+      "CHANGED": "votre {{item}} est de {{to}}, et non de {{from}}",
+      "ADDED": "un(e) {{item}} de {{to}} a été ajouté(e)",
+      "REMOVED": "votre {{item}} de {{from}} a été retiré(e)"
+    },
+    "corrected": {
+      "paid": "Corrigé le {{date}} : {{changes}}. La différence, <diff/>, a été payée le {{paidOn}}.",
+      "unpaid": "Corrigé le {{date}} : {{changes}}. La différence, <diff/>, n'est pas encore payée.",
+      "lowered": "Corrigé le {{date}} : {{changes}}. La différence est de <diff/>. Les RH vous diront la suite."
+    },
+    "which": {
+      "original": "bulletin original",
+      "correction": "bulletin de la correction {{number}}"
+    },
+    "wasOn": "Était de {{amount}} sur le {{which}}",
+    "changedTitle": "Ce qui a changé",
+    "netLine": "Net à payer"
   },
   "why": {
     "MONTHLY_SALARY": "Salaire mensuel de votre contrat",

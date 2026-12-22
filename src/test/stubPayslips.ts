@@ -233,3 +233,75 @@ export function stubJanuaryPayslip(who: 'amira' | 'walid') {
     'GET /api/me/payslips/2027-01': { body: payslip },
   })
 }
+
+/** Amira's January after correction 1: bonus 700.000 (was 500.000), the original one click away. */
+export function amiraCorrected(): Payslip {
+  const original = JANUARY_PAYSLIPS.amira
+  const was = (l: PayslipLine, amount: string): PayslipLine => ({ ...l, amount, was: l.amount })
+  const amounts: Record<string, string> = {
+    BONUS: '700.000',
+    CNSS_EMPLOYEE: '358.160',
+    IRPP: '743.641',
+    CSS: '31.752',
+    NET_PAY: '2566.447',
+  }
+  return {
+    ...original,
+    netPay: '2566.447',
+    gross: '3700.000',
+    taxes: '775.393',
+    paidOn: '2027-02-05',
+    paid: true,
+    calculatedAt: '2027-02-04T10:10:00Z',
+    lines: (original.lines ?? []).map((l) => (amounts[l.code] ? was(l, amounts[l.code]) : l)),
+    version: 1,
+    versions: [
+      { version: 1, at: '2027-02-04T10:20:00Z' },
+      { version: 0, at: '2027-01-28T09:20:00Z' },
+    ],
+    previousVersion: 0,
+    correction: {
+      number: 1,
+      at: '2027-02-04T10:20:00Z',
+      changes: [{ itemCode: 'BONUS', from: '500.000', to: '700.000' }],
+      difference: '119.221',
+      paidOn: '2027-02-05',
+    },
+    payments: [
+      { paidOn: '2027-01-31', amount: '2447.226' },
+      { paidOn: '2027-02-05', amount: '119.221' },
+    ],
+  }
+}
+
+/** The month of the original payslip, once corrected: the same lines, no "was". */
+export function amiraOriginal(): Payslip {
+  return {
+    ...JANUARY_PAYSLIPS.amira,
+    comparison: null,
+    version: 0,
+    versions: amiraCorrected().versions,
+    previousVersion: null,
+    correction: null,
+    payments: [{ paidOn: '2027-01-31', amount: '2447.226' }],
+  }
+}
+
+export function stubCorrectedJanuary() {
+  const corrected = amiraCorrected()
+  const row: PayslipRow = {
+    period: '2027-01',
+    status: 'APPROVED',
+    netPay: corrected.netPay,
+    paidOn: '2027-01-31',
+    comparison: corrected.comparison,
+    version: 1,
+    correctedAt: '2027-02-04T10:20:00Z',
+  }
+  return stubApi({
+    'GET /api/me/payslips': { body: [row, ...ROWS] },
+    'GET /api/me/payslips/2027-01': { body: corrected },
+    'GET /api/me/payslips/2027-01?version=1': { body: corrected },
+    'GET /api/me/payslips/2027-01?version=0': { body: amiraOriginal() },
+  })
+}

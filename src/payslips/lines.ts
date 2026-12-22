@@ -78,3 +78,36 @@ export function irppSplitRows(irpp: PayslipLine): ExplainRow[] {
 
 /** Expense reimbursement and salary advance: paid or taken back after tax. */
 export const afterTaxOf = (payslip: Payslip) => (payslip.lines ?? []).filter((l) => l.section === 'AFTER_TAX')
+
+const millimes = (amount: string) => {
+  const negative = amount.startsWith('-')
+  const [whole, decimals = ''] = amount.replace('-', '').split('.')
+  const value = BigInt(whole + decimals.padEnd(3, '0').slice(0, 3))
+  return negative ? -value : value
+}
+
+/** now minus was, both exact 3-decimal strings: no float touches an amount. */
+export function difference(now: string, was: string): string {
+  const d = millimes(now) - millimes(was)
+  const digits = (d < 0n ? -d : d).toString().padStart(4, '0')
+  return `${d < 0n ? '-' : ''}${digits.slice(0, -3)}.${digits.slice(-3)}`
+}
+
+const SHOWN_CHANGES: PayslipLine['code'][] = [
+  'BONUS',
+  'OVERTIME',
+  'UNPAID_ABSENCE',
+  'EXPENSE_REIMBURSEMENT',
+  'SALARY_ADVANCE',
+  'CNSS_EMPLOYEE',
+  'IRPP',
+  'CSS',
+  'NET_PAY',
+]
+
+/** The lines whose amount moved since the version this one replaced, as the API stored them. */
+export function changedLines(payslip: Payslip): (PayslipLine & { was: string; by: string })[] {
+  return (payslip.lines ?? [])
+    .filter((l) => l.was && SHOWN_CHANGES.includes(l.code))
+    .map((l) => ({ ...l, was: l.was!, by: difference(l.amount, l.was!) }))
+}
