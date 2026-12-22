@@ -433,6 +433,7 @@
     "PAYMENT_FILE_CREATED": "نُزّل الملف البنكي، <total/>",
     "PAID": "دُفع يوم {{date}}",
     "CORRECTION_OPENED": "فُتح التصحيح {{number}}: «{{reason}}»",
+    "CORRECTION_INPUTS_CHANGED": "تغيّرت العناصر: {{name}}، {{what}}",
     "correctionOf": "التصحيح {{number}}: "
   },
   "myDetails": {
@@ -549,6 +550,10 @@
     "count_other": "<strong>{{count}}</strong> عناصر",
     "months": "الشهر",
     "locked": "{{month}} مصادق عليه ومُقفل.",
+    "correctionKicker": "العناصر المتغيرة · {{month}}",
+    "correctionBanner": "{{month}} مصادق عليه. التصحيح {{number}} مفتوح: عدّل عناصر الأشخاص غير المظلّلين.",
+    "correctionReason": "السبب: {{reason}}",
+    "was": "كان",
     "leaves": "يغادر في {{date}}",
     "joined": "التحق في {{date}}",
     "edit": "تعديل",

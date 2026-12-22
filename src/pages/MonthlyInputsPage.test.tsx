@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
 import { stubApi } from '../test/stubApi'
-import { stubInputs } from '../test/stubInputs'
+import { stubCorrectionInputs, stubInputs } from '../test/stubInputs'
 
 const row = (name: string) => screen.getByText(name).closest('.inputs__person') as HTMLElement
 const heading = () => screen.getByRole('heading', { level: 1 })
@@ -99,5 +99,48 @@ describe('Monthly inputs screen', () => {
     stubInputs()
     renderApp('/hr/inputs/2027-01', 'leila')
     expect(screen.queryByText('Hichem Jaziri')).not.toBeInTheDocument()
+  })
+})
+
+describe('Monthly inputs screen, correction 1 open', () => {
+  it('names the correction and lets HR change only the people in it', async () => {
+    stubCorrectionInputs()
+    renderApp('/hr/inputs/2027-01', 'karim')
+    await screen.findByText('Amira Ben Salah')
+    expect(screen.getByText('Monthly inputs · January 2027')).toBeInTheDocument()
+    expect(heading()).toHaveTextContent('Correction 1')
+    expect(screen.getByText(/January 2027 is approved\. Correction 1 is open/)).toBeInTheDocument()
+    expect(screen.getByText(/Reason: Bonus and overtime typed wrong/)).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /^Edit /i })).toHaveLength(2)
+    expect(screen.queryByRole('button', { name: 'Add Sarra Mejri' })).not.toBeInTheDocument()
+    expect(row('Sarra Mejri')).toHaveTextContent('Unpaid absence2 days')
+  })
+
+  it('saves a new value and shows what it was', async () => {
+    const fetchMock = stubCorrectionInputs()
+    renderApp('/hr/inputs/2027-01', 'karim')
+    await screen.findByText('Amira Ben Salah')
+    await userEvent.click(screen.getByRole('button', { name: 'Edit Amira Ben Salah Bonus' }))
+    const field = screen.getByLabelText('Bonus')
+    await userEvent.clear(field)
+    await userEvent.type(field, '700')
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(row('Amira Ben Salah')).toHaveTextContent('Bonuswas 500.000700.000'))
+    const put = fetchMock.mock.calls.find(([, init]) => init?.method === 'PUT')!
+    expect(put[0]).toBe('/api/runs/2027-01/corrections/1/inputs/0042/BONUS')
+    expect(JSON.parse(String(put[1]?.body))).toEqual({ value: '700' })
+  })
+
+  it('checks the value before sending it', async () => {
+    const fetchMock = stubCorrectionInputs()
+    renderApp('/hr/inputs/2027-01', 'karim')
+    await screen.findByText('Youssef Gharbi')
+    await userEvent.click(screen.getByRole('button', { name: 'Edit Youssef Gharbi Overtime' }))
+    const field = screen.getByLabelText('Overtime')
+    await userEvent.clear(field)
+    await userEvent.type(field, 'abc')
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'PUT')).toBe(false)
   })
 })

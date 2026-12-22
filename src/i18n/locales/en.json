@@ -397,6 +397,7 @@
     "PAYMENT_FILE_CREATED": "Bank file downloaded, <total/>",
     "PAID": "Paid on {{date}}",
     "CORRECTION_OPENED": "Correction {{number}} opened: “{{reason}}”",
+    "CORRECTION_INPUTS_CHANGED": "Inputs changed: {{name}}, {{what}}",
     "correctionOf": "Correction {{number}}: "
   },
   "myDetails": {
@@ -501,6 +502,10 @@
     "count_other": "<strong>{{count}}</strong> inputs",
     "months": "Month",
     "locked": "{{month}} is approved and locked.",
+    "correctionKicker": "Monthly inputs · {{month}}",
+    "correctionBanner": "{{month}} is approved. Correction {{number}} is open: change the inputs of the people not greyed out.",
+    "correctionReason": "Reason: {{reason}}",
+    "was": "was",
     "leaves": "Leaves {{date}}",
     "joined": "Joined {{date}}",
     "edit": "Edit",
