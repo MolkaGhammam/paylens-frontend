@@ -17,8 +17,8 @@ export interface Payment {
   paidOn: string | null
 }
 
-/** base is the run or correction path, like /api/runs/2027-01. */
-export const usePayment = (base: string) => useApi<Payment>(`${base}/payment`)
+/** base is the run or correction path, like /api/runs/2027-01; null reads nothing. */
+export const usePayment = (base: string | null) => useApi<Payment>(base && `${base}/payment`)
 
 export const markPaid = (base: string, paidOn: string) =>
   api<Payment>(`${base}/payment`, { body: { paidOn } })

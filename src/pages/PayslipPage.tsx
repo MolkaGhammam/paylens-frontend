@@ -238,7 +238,10 @@ export function PayslipPage() {
               <MoneyAmount amount={payslip.netPay} />
             </div>
             <div className="door__sub">
-              {payslip.paidOn && t('payslip.paid', { date: formatDayLongMonth(t, payslip.paidOn) })}
+              {payslip.paidOn &&
+                t(payslip.paid === false ? 'payslip.payDay' : 'payslip.paid', {
+                  date: formatDayLongMonth(t, payslip.paidOn),
+                })}
             </div>
           </>
         ) : (

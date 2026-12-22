@@ -12,10 +12,11 @@ interface Props {
   onPaid: () => void
   /** Rendered before the button, like Back in the run's two-step card. */
   before?: ReactNode
+  label?: string
 }
 
 /** The day the bank paid, checked here for a quick answer and again by the server. */
-export function PaidOnForm({ base, payment, onPaid, before }: Props) {
+export function PaidOnForm({ base, payment, onPaid, before, label }: Props) {
   const { t } = useTranslation()
   const { today } = payment
   const [paidOn, setPaidOn] = useState(today)
@@ -41,7 +42,7 @@ export function PaidOnForm({ base, payment, onPaid, before }: Props) {
   return (
     <div className="pay__date">
       <label className="pay__date-field">
-        <span className="pay__label">{t('pay.paidOnLabel')}</span>
+        <span className="pay__label">{label ?? t('pay.paidOnLabel')}</span>
         <input type="date" value={paidOn} max={today} onChange={(e) => setPaidOn(e.target.value)} />
       </label>
       <div className="pay__date-actions">

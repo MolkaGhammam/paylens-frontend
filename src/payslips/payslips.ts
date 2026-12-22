@@ -20,6 +20,8 @@ export interface PayslipRow {
   netPay: string | null
   paidOn: string | null
   comparison: Comparison | null
+  /** False while the month is approved but not paid yet: paidOn is then the pay day. */
+  paid?: boolean | null
 }
 
 /** A stored line. inputs hold exact decimal strings, as saved at calculation time. */
@@ -52,6 +54,8 @@ export interface Payslip {
   employerCost: string | null
   taxes: string | null
   paidOn: string | null
+  /** False while the month is approved but not paid yet: paidOn is then the pay day. */
+  paid?: boolean | null
   ruleVersion: string | null
   ruleValidFrom: string | null
   calculatedAt: string | null

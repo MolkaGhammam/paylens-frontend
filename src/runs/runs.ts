@@ -10,6 +10,8 @@ export interface RunRow {
   period: string
   status: RunStatus
   approvedAt: string | null
+  /** The day the bank paid; absent or null until the run is paid. */
+  paidOn?: string | null
   totalNet: string | null
   toFix: number
 }
