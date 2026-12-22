@@ -121,7 +121,8 @@
     "notReady": "غير جاهز بعد",
     "vs": "<diff/> مقابل {{month}}",
     "sameAs": "مثل {{month}}",
-    "open": "فتح"
+    "open": "فتح",
+    "corrected": "صُحّح في {{date}}"
   },
   "payslip": {
     "steps": {
@@ -154,7 +155,31 @@
     "months": "الشهر",
     "doorTopPhone": "{{period}} · الأجر الصافي، {{currency}}",
     "afterTax": "بعد الضريبة",
-    "payDay": "يوم الدفع {{date}}"
+    "payDay": "يوم الدفع {{date}}",
+    "paidMany": "دُفع يوم {{dates}}",
+    "version": {
+      "label": "النسخة",
+      "original": "الأصلية {{date}}",
+      "corrected": "المصحّحة {{date}}"
+    },
+    "originalNote": "هذا كشف الأجر الأصلي بتاريخ {{date}}. جرى تصحيحه في {{corrected}}.",
+    "change": {
+      "CHANGED": "{{item}} لديك هو {{to}} وليس {{from}}",
+      "ADDED": "أُضيف {{item}} بقيمة {{to}}",
+      "REMOVED": "حُذف {{item}} بقيمة {{from}}"
+    },
+    "corrected": {
+      "paid": "صُحّح في {{date}}: {{changes}}. الفرق، <diff/>، دُفع يوم {{paidOn}}.",
+      "unpaid": "صُحّح في {{date}}: {{changes}}. الفرق، <diff/>، لم يُدفع بعد.",
+      "lowered": "صُحّح في {{date}}: {{changes}}. الفرق هو <diff/>. ستخبرك الموارد البشرية بما سيحدث بعد ذلك."
+    },
+    "which": {
+      "original": "كشف الأجر الأصلي",
+      "correction": "كشف أجر التصحيح {{number}}"
+    },
+    "wasOn": "كان {{amount}} في {{which}}",
+    "changedTitle": "ما الذي تغيّر",
+    "netLine": "صافي الأجر"
   },
   "why": {
     "MONTHLY_SALARY": "الأجر الشهري في عقدك",

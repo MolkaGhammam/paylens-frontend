@@ -121,7 +121,8 @@
     "notReady": "Not ready yet",
     "vs": "<diff/> vs {{month}}",
     "sameAs": "same as {{month}}",
-    "open": "Open"
+    "open": "Open",
+    "corrected": "corrected {{date}}"
   },
   "payslip": {
     "steps": {
@@ -154,7 +155,31 @@
     "months": "Month",
     "doorTopPhone": "{{period}} · net pay, {{currency}}",
     "afterTax": "After tax",
-    "payDay": "Pay day {{date}}"
+    "payDay": "Pay day {{date}}",
+    "paidMany": "Paid {{dates}}",
+    "version": {
+      "label": "Version",
+      "original": "Original {{date}}",
+      "corrected": "Corrected {{date}}"
+    },
+    "originalNote": "This is the original payslip of {{date}}. It was corrected on {{corrected}}.",
+    "change": {
+      "CHANGED": "your {{item}} is {{to}}, not {{from}}",
+      "ADDED": "a {{item}} of {{to}} was added",
+      "REMOVED": "your {{item}} of {{from}} was removed"
+    },
+    "corrected": {
+      "paid": "Corrected on {{date}}: {{changes}}. The difference, <diff/>, was paid on {{paidOn}}.",
+      "unpaid": "Corrected on {{date}}: {{changes}}. The difference, <diff/>, has not been paid yet.",
+      "lowered": "Corrected on {{date}}: {{changes}}. The difference is <diff/>. HR will tell you what happens next."
+    },
+    "which": {
+      "original": "original payslip",
+      "correction": "payslip of correction {{number}}"
+    },
+    "wasOn": "Was {{amount}} on the {{which}}",
+    "changedTitle": "What changed",
+    "netLine": "Net pay"
   },
   "why": {
     "MONTHLY_SALARY": "Monthly salary in your contract",

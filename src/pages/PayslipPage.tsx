@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { Arch } from '../components/Arch'
 import { Door } from '../components/Door'
@@ -20,12 +20,14 @@ import { formatMoney } from '../i18n/formatMoney'
 import { useLanguage } from '../i18n/useLanguage'
 import { afterTaxOf } from '../payslips/lines'
 import { stepsOf, useMyPayslip, useMyPayslips, type Payslip } from '../payslips/payslips'
+import { ChangedLines, VersionNote, VersionSwitch } from '../payslips/VersionParts'
 import { PHONE_MAX_WIDTH, useViewportWidth } from '../i18n/useViewportWidth'
 import { NotFoundPage } from './NotFoundPage'
 import './PayslipPage.css'
 
 function Comparison({ payslip, phone }: { payslip: Payslip; phone: boolean }) {
   const { t } = useTranslation()
+  if ((payslip.versions?.length ?? 0) > 1) return <VersionNote payslip={payslip} />
   const c = payslip.comparison
   if (!c) return null
   const previous = parsePeriod(c.previousPeriod)
@@ -123,14 +125,23 @@ export function PayslipPage() {
   const phone = width <= PHONE_MAX_WIDTH
   const [selected, setSelected] = useState(() => (window.innerWidth <= PHONE_MAX_WIDTH ? -1 : 2))
   const parts = parsePeriod(period)
-  const { data: payslip, error } = useMyPayslip(period)
+  const [search, setSearch] = useSearchParams()
+  const asked = search.get('version')
+  const { data: payslip, error } = useMyPayslip(period, asked === null ? null : Number(asked))
   const { data: rows = [] } = useMyPayslips()
+  const pickVersion = (version: number) => {
+    const latest = payslip?.versions?.[0]?.version
+    setSearch(version === latest ? {} : { version: String(version) })
+  }
 
   if (!parts || error) return <NotFoundPage />
   if (!payslip) return phone ? <div className="phone" /> : <AppShell>{null}</AppShell>
 
   const ready = payslip.status === 'APPROVED' && payslip.netPay !== null
   const steps = stepsOf(payslip)
+  const paidDates = payslip.version
+    ? (payslip.payments ?? []).flatMap((p) => (p.paidOn ? [p.paidOn] : []))
+    : []
   const month = capitalize(monthName(t, parts.month))
   const step = steps[selected]
   const togglePeriods = rows
@@ -165,6 +176,7 @@ export function PayslipPage() {
           </Link>
         </div>
         <div className="phone__body">
+          <VersionSwitch payslip={payslip} onPick={pickVersion} />
           <Door width={doorWidth} height={300} textTop={120} compact tone={ready ? 'blue' : 'muted'}>
             {ready && payslip.netPay ? (
               <>
@@ -217,6 +229,7 @@ export function PayslipPage() {
                   </div>
                 ))}
               </div>
+              <ChangedLines payslip={payslip} />
               <AfterTax payslip={payslip} />
               <p className="phone__hint">{t('payslip.tapHint', { version: payslip.ruleVersion })}</p>
             </>
@@ -238,10 +251,12 @@ export function PayslipPage() {
               <MoneyAmount amount={payslip.netPay} />
             </div>
             <div className="door__sub">
-              {payslip.paidOn &&
-                t(payslip.paid === false ? 'payslip.payDay' : 'payslip.paid', {
-                  date: formatDayLongMonth(t, payslip.paidOn),
-                })}
+              {paidDates.length > 0
+                ? t('payslip.paidMany', { dates: paidDates.map((d) => formatDayMonth(t, d)).join(' + ') })
+                : payslip.paidOn &&
+                  t(payslip.paid === false ? 'payslip.payDay' : 'payslip.paid', {
+                    date: formatDayLongMonth(t, payslip.paidOn),
+                  })}
             </div>
           </>
         ) : (
@@ -259,6 +274,7 @@ export function PayslipPage() {
           </h1>
           {monthToggle}
         </div>
+        <VersionSwitch payslip={payslip} onPick={pickVersion} />
         {ready && step !== undefined ? (
           <>
             <Comparison payslip={payslip} phone={false} />
@@ -289,6 +305,7 @@ export function PayslipPage() {
               version={payslip.ruleVersion}
               validFrom={payslip.ruleValidFrom}
             />
+            <ChangedLines payslip={payslip} />
             <AfterTax payslip={payslip} />
             <RuleLine payslip={payslip} />
           </>

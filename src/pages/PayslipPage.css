@@ -240,3 +240,34 @@ html[lang='ar'] .payslip__tile-label {
   color: var(--muted);
   text-align: center;
 }
+
+.payslip__versions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.payslip__version {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 99px;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+
+.payslip__version[aria-pressed='true'] {
+  background: var(--lavender);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.payslip__changed {
+  margin-block-start: 14px;
+}
