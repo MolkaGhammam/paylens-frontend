@@ -1,5 +1,5 @@
 import { Trans, useTranslation } from 'react-i18next'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ApiError } from '../api'
 import { AppShell } from '../components/AppShell'
@@ -8,7 +8,7 @@ import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
 import { StatusPill } from '../components/StatusPill'
 import { formatDayMonth, localTime, monthName, parsePeriod, periodLabel, shiftPeriod } from '../i18n/dates'
-import { openRun, useRuns, type RunRow } from '../runs/runs'
+import { openRun, useRuns, type CorrectionSummary, type RunRow } from '../runs/runs'
 import './PayrollRunsPage.css'
 
 export function PayrollRunsPage() {
@@ -40,7 +40,12 @@ export function PayrollRunsPage() {
         {error && <ErrorLine code={error.code} />}
         <div className="card">
           {runs.map((run) => (
-            <RunLink key={run.period} run={run} />
+            <Fragment key={run.period}>
+              <RunLink run={run} />
+              {run.corrections?.map((c) => (
+                <CorrectionLink key={c.number} period={run.period} correction={c} />
+              ))}
+            </Fragment>
           ))}
         </div>
         <p className="runs__note">{t('runs.note')}</p>
@@ -100,6 +105,40 @@ function RunLink({ run }: { run: RunRow }) {
       )}
       <span className="runs__net numeric-end">
         {run.totalNet ? <MoneyAmount amount={run.totalNet} /> : t('runs.draftNet')}
+      </span>
+    </Link>
+  )
+}
+
+/** A correction sits under its month: its changed items, its state and the difference it pays. */
+function CorrectionLink({ period, correction }: { period: string; correction: CorrectionSummary }) {
+  const { t } = useTranslation()
+  const items = correction.items.map((code) => t(`inputs.item.${code}`).toLowerCase()).join(', ')
+  const settled = correction.status === 'APPROVED' || correction.status === 'PAID'
+  return (
+    <Link to={`/payroll/runs/${period}/corrections/${correction.number}`} className="row runs__correction">
+      <span className="runs__period">
+        {items
+          ? t('runs.correctionItems', { number: correction.number, items })
+          : t('correction.title', { number: correction.number })}
+      </span>
+      {settled ? (
+        <StatusPill tone="ready">
+          {correction.paidOn
+            ? t('runs.paid', { date: formatDayMonth(t, correction.paidOn) })
+            : t('runs.approvedNotPaid', { date: formatDayMonth(t, localTime(correction.approvedAt ?? '')) })}
+        </StatusPill>
+      ) : (
+        <StatusPill tone="neutral">
+          {t(correction.status === 'CALCULATED' ? 'runs.calculated' : 'runs.draft')}
+        </StatusPill>
+      )}
+      <span className="runs__net numeric-end">
+        {correction.difference ? (
+          <MoneyAmount amount={correction.difference} sign="difference" />
+        ) : (
+          t('runs.draftNet')
+        )}
       </span>
     </Link>
   )

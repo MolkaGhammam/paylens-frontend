@@ -60,6 +60,7 @@ export function RunPage() {
   const { data: live, error, reload } = useRun(period)
   // An approved run is final: it always opens on the last step, where it gets paid.
   const approved = live?.status === 'APPROVED' || live?.status === 'PAID'
+  const ongoing = live?.corrections?.find((c) => c.status === 'DRAFT' || c.status === 'CALCULATED')
   const { data: payment, reload: reloadPayment } = usePayment(approved ? `/api/runs/${period}` : null)
 
   const parts = parsePeriod(period)
@@ -258,9 +259,15 @@ export function RunPage() {
             {payment.paidOn && (
               <div className="pay__more">
                 <span>{t('pay.mistake', { month: monthName(t, parts.month) })}</span>
-                <Button variant="secondary" to={`/payroll/runs/${period}/corrections/new`}>
-                  {t('pay.openCorrection')}
-                </Button>
+                {ongoing ? (
+                  <Button to={`/payroll/runs/${period}/corrections/${ongoing.number}`}>
+                    {t('pay.continueCorrection', { number: ongoing.number })}
+                  </Button>
+                ) : (
+                  <Button variant="secondary" to={`/payroll/runs/${period}/corrections/new`}>
+                    {t('pay.openCorrection')}
+                  </Button>
+                )}
               </div>
             )}
           </>

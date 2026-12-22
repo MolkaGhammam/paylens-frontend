@@ -84,3 +84,64 @@ describe('Payroll runs screen', () => {
     expect(JSON.parse(String(post[1]!.body))).toEqual({ period: '2027-01' })
   })
 })
+
+describe('Payroll runs screen, January paid with corrections', () => {
+  const january = (corrections: unknown[]) => [
+    {
+      period: '2027-01',
+      status: 'PAID',
+      approvedAt: '2027-01-28T09:20:00Z',
+      paidOn: '2027-01-31',
+      totalNet: '12760.198',
+      toFix: 0,
+      corrections,
+    },
+  ]
+
+  it('shows each correction under its month with its items, state and difference', async () => {
+    stubApi({
+      'GET /api/runs': {
+        body: january([
+          {
+            number: 1,
+            status: 'PAID',
+            items: ['BONUS', 'OVERTIME'],
+            difference: '209.498',
+            paidOn: '2027-02-05',
+            approvedAt: '2027-02-04T10:20:00Z',
+          },
+          { number: 2, status: 'DRAFT', items: [], difference: null, paidOn: null, approvedAt: null },
+        ]),
+      },
+    })
+    renderApp('/payroll/runs', 'leila')
+    const month = await screen.findByRole('link', { name: /January 2027/ })
+    expect(month).toHaveTextContent('Paid 31 Jan')
+    expect(month).toHaveTextContent('12,760.198')
+    const first = screen.getByRole('link', { name: /Correction 1/ })
+    expect(first).toHaveTextContent('Correction 1 · bonus, overtime')
+    expect(first).toHaveTextContent('Paid 5 Feb')
+    expect(first).toHaveTextContent('+209.498')
+    expect(first).toHaveAttribute('href', '/payroll/runs/2027-01/corrections/1')
+    expect(screen.getByRole('link', { name: /Correction 2/ })).toHaveTextContent('Draft')
+  })
+
+  it('shows a negative difference with its minus', async () => {
+    stubApi({
+      'GET /api/runs': {
+        body: january([
+          {
+            number: 1,
+            status: 'CALCULATED',
+            items: ['UNPAID_ABSENCE'],
+            difference: '-49.227',
+            paidOn: null,
+            approvedAt: null,
+          },
+        ]),
+      },
+    })
+    renderApp('/payroll/runs', 'leila')
+    expect(await screen.findByRole('link', { name: /Correction 1/ })).toHaveTextContent('−49.227')
+  })
+})
