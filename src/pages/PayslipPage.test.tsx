@@ -256,6 +256,18 @@ describe('Payslip screen, January corrected', () => {
     expect(screen.getByText('Paid 31 January')).toBeInTheDocument()
   })
 
+  it('offers the corrected payslip as a PDF and the original as another', async () => {
+    renderApp('/me/payslips/2027-01', 'amira')
+    const download = await screen.findByRole('link', { name: 'Download PDF' })
+    expect(download).toHaveAttribute('href', '/me/payslips/2027-01/print?version=1&print=1')
+    await userEvent.click(screen.getByRole('button', { name: 'Original 28 Jan' }))
+    await screen.findByText('2,447.226')
+    expect(screen.getByRole('link', { name: 'Download PDF' })).toHaveAttribute(
+      'href',
+      '/me/payslips/2027-01/print?version=0&print=1',
+    )
+  })
+
   it('has no switch when the month was never corrected', async () => {
     stubPayslips()
     renderApp('/me/payslips/2026-11', 'amira')

@@ -67,3 +67,23 @@ describe('Payslip document (print or save as PDF)', () => {
     expect(await screen.findByText('Page not found')).toBeInTheDocument()
   })
 })
+
+describe('Payslip document, opened from "Download PDF"', () => {
+  afterEach(() => vi.restoreAllMocks())
+
+  it('opens the print dialog once, when the sheet is on screen', async () => {
+    stubDocument()
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {})
+    renderApp('/me/payslips/2027-01/print?version=1&print=1', 'amira')
+    expect(await screen.findByText('Correction 1, 4 Feb 2027')).toBeInTheDocument()
+    await waitFor(() => expect(print).toHaveBeenCalledTimes(1))
+  })
+
+  it('does not print by itself when opened without print=1', async () => {
+    stubDocument()
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {})
+    renderApp('/me/payslips/2027-01/print', 'amira')
+    expect(await screen.findByText('Correction 1, 4 Feb 2027')).toBeInTheDocument()
+    expect(print).not.toHaveBeenCalled()
+  })
+})
