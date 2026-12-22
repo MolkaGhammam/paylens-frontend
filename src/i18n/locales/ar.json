@@ -309,12 +309,13 @@
     "continue": "متابعة {{month}}",
     "approved": "اعتُمدت في {{date}}",
     "draftNet": "—",
-    "note": "مجموع الأجور الصافية بالدينار. يُفتح الشهر بعد اعتماد الشهر الذي قبله.",
+    "note": "مجموع الأجور الصافية بالدينار. يُفتح الشهر بعد اعتماد الشهر الذي قبله. يُظهر التصحيح الفرق الذي يدفعه.",
     "draft": "مسودة",
     "calculated": "محسوبة",
     "open": "فتح {{month}}",
     "paid": "دُفعت {{date}}",
     "approvedNotPaid": "اعتُمدت {{date}} · لم تُدفع",
+    "correctionItems": "التصحيح {{number}} · {{items}}",
     "pay": "دفع {{month}}"
   },
   "run": {
@@ -669,7 +670,8 @@
     "employeesSee_many": "يرى {{count}} موظفًا «دُفع {{date}}» في كشف أجرهم.",
     "employeesSee_other": "يرى {{count}} موظف «دُفع {{date}}» في كشف أجرهم.",
     "mistake": "هل وجدت خطأً في {{month}}؟",
-    "openCorrection": "فتح تصحيح"
+    "openCorrection": "فتح تصحيح",
+    "continueCorrection": "متابعة التصحيح {{number}}"
   },
   "print": {
     "version": "النسخة",

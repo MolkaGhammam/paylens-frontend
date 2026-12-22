@@ -303,12 +303,13 @@
     "continue": "Continuer {{month}}",
     "approved": "Approuvée le {{date}}",
     "draftNet": "—",
-    "note": "Total du net à payer en TND. Un mois s'ouvre une fois le précédent approuvé.",
+    "note": "Total du net à payer en TND. Un mois s'ouvre une fois le précédent approuvé. Une correction montre la différence qu'elle paie.",
     "draft": "Brouillon",
     "calculated": "Calculé",
     "open": "Ouvrir {{month}}",
     "paid": "Payée le {{date}}",
     "approvedNotPaid": "Approuvée le {{date}} · non payée",
+    "correctionItems": "Correction {{number}} · {{items}}",
     "pay": "Payer {{month}}"
   },
   "run": {
@@ -615,7 +616,8 @@
     "employeesSee_many": "{{count}} employés voient « Payé le {{date}} » sur leur bulletin.",
     "employeesSee_other": "{{count}} employés voient « Payé le {{date}} » sur leur bulletin.",
     "mistake": "Une erreur en {{month}} ?",
-    "openCorrection": "Ouvrir une correction"
+    "openCorrection": "Ouvrir une correction",
+    "continueCorrection": "Continuer la correction {{number}}"
   },
   "print": {
     "version": "Version",

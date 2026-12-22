@@ -20,6 +20,11 @@
   font-weight: 600;
 }
 
+.runs__correction {
+  padding-inline-start: 44px;
+  font-size: 14px;
+}
+
 .runs__net {
   width: 110px;
   font-weight: 600;

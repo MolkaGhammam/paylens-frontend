@@ -14,6 +14,18 @@ export interface RunRow {
   paidOn?: string | null
   totalNet: string | null
   toFix: number
+  /** Phase 3: the month's corrections, oldest first. */
+  corrections?: CorrectionSummary[]
+}
+
+/** A correction in short: the items HR changed and the net difference once calculated. */
+export interface CorrectionSummary {
+  number: number
+  status: RunStatus
+  items: ItemCode[]
+  difference: string | null
+  paidOn: string | null
+  approvedAt: string | null
 }
 
 export interface RunPerson {
@@ -43,7 +55,7 @@ export interface Run {
   /** Null until the run is approved. */
   approval: RunApproval | null
   /** Phase 3: the month's corrections, oldest first. */
-  corrections?: { number: number; status: string }[]
+  corrections?: CorrectionSummary[]
 }
 
 export type ChangeReason = 'JOINED' | 'LEFT' | 'INPUT' | 'SALARY_CHANGED' | 'RULE_VERSION_CHANGED' | 'OTHER'

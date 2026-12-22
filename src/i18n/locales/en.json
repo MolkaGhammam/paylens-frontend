@@ -301,12 +301,13 @@
     "continue": "Continue {{month}}",
     "approved": "Approved {{date}}",
     "draftNet": "—",
-    "note": "Total net pay in TND. A month opens once the one before is approved.",
+    "note": "Total net pay in TND. A month opens once the one before is approved. A correction shows the difference it pays.",
     "draft": "Draft",
     "calculated": "Calculated",
     "open": "Open {{month}}",
     "paid": "Paid {{date}}",
     "approvedNotPaid": "Approved {{date}} · not paid",
+    "correctionItems": "Correction {{number}} · {{items}}",
     "pay": "Pay {{month}}"
   },
   "run": {
@@ -597,7 +598,8 @@
     "employeesSee_one": "{{count}} employee sees \"Paid {{date}}\" on their payslip.",
     "employeesSee_other": "{{count}} employees see \"Paid {{date}}\" on their payslip.",
     "mistake": "Found a mistake in {{month}}?",
-    "openCorrection": "Open a correction"
+    "openCorrection": "Open a correction",
+    "continueCorrection": "Continue correction {{number}}"
   },
   "print": {
     "version": "Version",
