@@ -4,14 +4,44 @@ import { AppShell } from '../components/AppShell'
 import { Arch } from '../components/Arch'
 import { ErrorLine } from '../components/ErrorLine'
 import { MoneyAmount } from '../components/MoneyAmount'
-import { capitalize, formatDayMonthTime, localTime, monthName, parsePeriod } from '../i18n/dates'
+import {
+  capitalize,
+  formatDayLongMonth,
+  formatDayMonthTime,
+  localTime,
+  monthName,
+  parsePeriod,
+} from '../i18n/dates'
 import { useRunEvents, type RunEvent } from '../runs/runs'
 import { NotFoundPage } from './NotFoundPage'
 import './RunHistoryPage.css'
 
 function EventText({ event }: { event: RunEvent }) {
   const { t } = useTranslation()
+  const body = <EventBody event={event} />
+  if (event.correction == null || event.code === 'CORRECTION_OPENED') return body
+  return (
+    <>
+      {t('history.correctionOf', { number: event.correction })}
+      {body}
+    </>
+  )
+}
+
+function EventBody({ event }: { event: RunEvent }) {
+  const { t } = useTranslation()
   const change = event.change
+  if (event.code === 'CORRECTION_OPENED')
+    return <>{t('history.CORRECTION_OPENED', { number: event.correction, reason: event.reason })}</>
+  if (event.code === 'PAID' && event.payment?.paidOn)
+    return <>{t('history.PAID', { date: formatDayLongMonth(t, event.payment.paidOn) })}</>
+  if (event.code === 'PAYMENT_FILE_CREATED' && event.payment?.total)
+    return (
+      <Trans
+        i18nKey="history.PAYMENT_FILE_CREATED"
+        components={{ total: <MoneyAmount amount={event.payment.total} /> }}
+      />
+    )
   if (change?.from && change.to) {
     return (
       <Trans

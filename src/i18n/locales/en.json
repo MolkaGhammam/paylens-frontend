@@ -393,7 +393,11 @@
     "BACK_TO_DRAFT": "Back to draft: {{name}} salary <from/> to <to/>",
     "list": "Changes",
     "BACK_TO_DRAFT_DETAILS": "Back to draft: {{name}}'s details changed",
-    "INPUTS_CHANGED": "Back to draft: {{item}} for {{name}} changed"
+    "INPUTS_CHANGED": "Back to draft: {{item}} for {{name}} changed",
+    "PAYMENT_FILE_CREATED": "Bank file downloaded, <total/>",
+    "PAID": "Paid on {{date}}",
+    "CORRECTION_OPENED": "Correction {{number}} opened: “{{reason}}”",
+    "correctionOf": "Correction {{number}}: "
   },
   "myDetails": {
     "title": "My <strong>details</strong>",

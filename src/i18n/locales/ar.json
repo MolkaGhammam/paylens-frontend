@@ -429,7 +429,11 @@
     "BACK_TO_DRAFT": "عودة إلى المسودة: أجر {{name}} من <from/> إلى <to/>",
     "list": "التغييرات",
     "BACK_TO_DRAFT_DETAILS": "عودة إلى المسودة: تغيّرت بيانات {{name}}",
-    "INPUTS_CHANGED": "رجوع إلى المسودة: تغيّر عنصر {{item}} لـ{{name}}"
+    "INPUTS_CHANGED": "رجوع إلى المسودة: تغيّر عنصر {{item}} لـ{{name}}",
+    "PAYMENT_FILE_CREATED": "نُزّل الملف البنكي، <total/>",
+    "PAID": "دُفع يوم {{date}}",
+    "CORRECTION_OPENED": "فُتح التصحيح {{number}}: «{{reason}}»",
+    "correctionOf": "التصحيح {{number}}: "
   },
   "myDetails": {
     "title": "<strong>معطياتي</strong>",
