@@ -90,3 +90,43 @@ describe('Run history screen, November', () => {
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
   })
 })
+
+describe('Run history screen, January with a payment and a correction', () => {
+  const event = (code: string, at: string, extra = {}) => ({
+    code,
+    fullName: 'Leila Trabelsi',
+    fullNameAr: 'ليلى الطرابلسي',
+    at,
+    employees: null,
+    change: null,
+    ...extra,
+  })
+
+  it('shows the bank file, the payment and the correction in one timeline', async () => {
+    stubApi({
+      'GET /api/runs/2027-01/events': {
+        body: [
+          event('CORRECTION_OPENED', '2027-02-03T09:00:00Z', {
+            employees: 2,
+            correction: 1,
+            reason: 'Bonus typed wrong',
+          }),
+          event('PAID', '2027-01-31T14:00:00Z', {
+            payment: { transfers: null, total: null, paidOn: '2027-01-31' },
+          }),
+          event('PAYMENT_FILE_CREATED', '2027-01-31T08:30:00Z', {
+            payment: { transfers: 7, total: '12760.198', paidOn: null },
+          }),
+          event('CALCULATED', '2027-02-04T10:00:00Z', { employees: 2, correction: 1 }),
+          event('APPROVED', '2027-01-28T09:20:00Z'),
+        ],
+      },
+    })
+    renderApp('/payroll/runs/2027-01/history', 'leila')
+    const items = await within(screen.getByRole('list', { name: 'Changes' })).findAllByRole('listitem')
+    expect(items[0]).toHaveTextContent('Correction 1 opened: “Bonus typed wrong”')
+    expect(items[1]).toHaveTextContent('Paid on 31 January')
+    expect(items[2]).toHaveTextContent('Bank file downloaded, 12,760.198')
+    expect(items[3]).toHaveTextContent('Correction 1: Calculated, 2 employees')
+  })
+})

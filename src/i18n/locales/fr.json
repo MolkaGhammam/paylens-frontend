@@ -402,7 +402,11 @@
     "BACK_TO_DRAFT": "Retour en brouillon : salaire de {{name}} de <from/> à <to/>",
     "list": "Changements",
     "BACK_TO_DRAFT_DETAILS": "Retour en brouillon : fiche de {{name}} modifiée",
-    "INPUTS_CHANGED": "Retour en brouillon : {{item}} de {{name}} modifié"
+    "INPUTS_CHANGED": "Retour en brouillon : {{item}} de {{name}} modifié",
+    "PAYMENT_FILE_CREATED": "Fichier bancaire téléchargé, <total/>",
+    "PAID": "Payé le {{date}}",
+    "CORRECTION_OPENED": "Correction {{number}} ouverte : « {{reason}} »",
+    "correctionOf": "Correction {{number}} : "
   },
   "myDetails": {
     "title": "Mes <strong>informations</strong>",
